@@ -137,3 +137,5 @@ body.is-clean{
 .is-clean .trust .al{display:none}
 .is-clean .trust ul{align-items:stretch}.is-clean .trust li{justify-content:center;align-items:center;padding:12px 10px;text-align:center}
 @media (min-width:1024px){.is-clean .trust li{text-align:right;justify-content:flex-start;padding:0 21px}}
+/* headings in ink, not grey: the gradient word stays (Mor, 20.12.2026) */
+.is-clean .h,.is-clean .say h1,.is-clean .top h1,.is-clean .trust h2{color:var(--ink)}
