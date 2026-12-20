@@ -1,0 +1,135 @@
+/* The second look, chosen in the demo bar: white, quiet, one accent. Same content and same behaviour as home.css, which stays the first look.
+   Colour: ink for what you press, FlyAll's blue for money saved and for links, grey surfaces instead of shadows. The logo keeps the only gradient.
+   home.css reads its purple tints from variables with its own values as the fallback, so most of this look is the list below. */
+body.is-clean{
+  --ink:#0E0F12; --muted:#6A6C73; --soft:#8A8C93; --face:#F4F4F6; --face2:#E9E9EC;
+  --tint:#F4F4F6; --hair:#E6E6EA; --off:#D5D5DA; --line:#E6E6EA; --sh:0,0,0; --sh2:0,0,0; --shadow:none;
+  --ds-purple:#0E0F12; --ds-gradient:linear-gradient(#0E0F12,#0E0F12); --ring:#fff,#fff; --fa-ink:#0E0F12;
+  --gap:71px;
+  background:#fff;color:var(--ink)}
+
+/* type: one weight, two tones. The line that leads is grey, the line that matters is ink */
+.is-clean .h,.is-clean .say h1,.is-clean .top h1{font-weight:700;letter-spacing:-.025em;color:var(--soft);line-height:1.04}
+.is-clean .h b,.is-clean .say h1 b,.is-clean .top h1 b{color:var(--ink)}
+.is-clean .h{font-size:clamp(22px,6.87vw,37px)}
+.is-clean .grad{background:none;color:var(--ink)}
+.is-clean .sub{color:var(--muted)}
+
+/* header */
+.is-clean .fa-header::before{inset:0;border-radius:0;background:rgba(255,255,255,.82);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+.is-clean :is(.fa-points,.fa-dh__points b){text-decoration:none}.is-clean .fa-points__value{text-decoration:none;border:0}
+.is-clean .lk:hover{color:var(--ink);opacity:.6}
+
+/* first screen */
+.is-clean #offer,.is-clean .top{background:#fff}
+.is-clean .say{text-align:right}.is-clean .say h1{font-size:clamp(35px,10.09vw,42px)}
+.is-clean #offer .ask,.is-clean .ask{margin-top:24px;border:0;background:var(--face);box-shadow:none}
+.is-clean #offer .ask:focus-within{background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.is-clean .ask button:not(.dot){background:var(--ink)}
+.is-clean .her span{color:var(--muted);font-weight:500}.is-clean .her svg{color:var(--ink)}
+.is-clean #offer .ask .dot.live{border-color:transparent;background:url(sol/live.jpg) center/cover}
+.is-clean .dot.live svg{box-shadow:0 0 0 2px var(--face)}
+.is-clean.is-two .duo:has(.ask input:placeholder-shown) .own{background:#fff;color:var(--ink)}.is-clean .own:hover{background:var(--face2)!important}
+.is-clean #offer .chips{gap:6px;margin-top:6px}
+.is-clean #offer .chips :is(button,a){padding:0 16px;background:var(--face);font-size:15px;font-weight:500}
+.is-clean #offer .chips .i:not(.go){display:none}.is-clean #offer .chips .i.go{margin:0 1px 0 -4px;color:var(--soft)}
+.is-clean #offer .chips :is(button,a):hover{background:var(--face2)}
+.is-clean #offer .chips :is(button,a)[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600;box-shadow:none}
+.is-clean .world::before{display:none}
+.is-clean .tag{background:rgba(14,15,18,.62)}.is-clean .pl.lit .tag{box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.is-clean .pl.hot .tag::after,.is-clean .week{background:var(--ds-blue);color:#fff}
+.is-clean .lot{background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.is-clean .out{box-shadow:none;background:var(--face)}
+.is-clean .lens::after{box-shadow:none;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.72) 92%)}
+.is-clean .pan{margin-top:14px;padding:18px 20px 16px;border-radius:28px;background:var(--face);--tint:#fff;--hair:#E2E2E6}
+.is-clean .p-off{border-color:#E2E2E6;color:var(--muted)}
+.is-clean :is(.cut,.p-off b,.p-place .cut dd,.p-place mark){color:var(--ds-blue)}.is-clean .pl:not(.lit) .cut{color:inherit}
+.is-clean .p-place .tot{border-color:#E2E2E6}.is-clean .p-when b{font-weight:600}
+.is-clean .fly2{background:#fff}.is-clean .orbit{background:var(--face2)}
+.is-clean .p-club [aria-pressed=true]{background:var(--face2);color:var(--ink)}
+.is-clean input[type=range]{--trk:linear-gradient(270deg,var(--ink) var(--p),#DADADF var(--p))}
+.is-clean input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--trk)}
+.is-clean input[type=range]::-moz-range-track{height:4px;background:var(--trk)}
+.is-clean input[type=range]::-webkit-slider-thumb{margin-top:-9px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.16)}
+.is-clean input[type=range]::-moz-range-thumb{border:0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.16)}
+.is-clean .soon{background:linear-gradient(100deg,#E4E4E8 35%,#F3F3F5 50%,#E4E4E8 65%) 0/300% 100%}
+
+/* the promise: a sentence, not a box */
+.is-clean .trust{padding:0;border-radius:0;background:none;text-align:right}
+.is-clean .trust h2{font-size:clamp(22px,6.87vw,37px);line-height:1.04;letter-spacing:-.025em;color:var(--soft)}.is-clean .trust h2 b{color:var(--ink)}
+.is-clean .trust>p{margin-top:14px;color:var(--muted)}.is-clean .trust a{font-weight:500;text-decoration:none}
+.is-clean .trust ul{gap:8px;margin-top:24px;padding:0;border:0}
+.is-clean .trust li{justify-content:flex-start;min-height:68px;padding:0 18px;border-radius:22px;background:var(--face);font-weight:500}.is-clean .trust li img{display:none}
+
+/* deals: flat and square to the page, no turning, no glow */
+.is-clean #deals .h{text-align:right}
+.is-clean .arc{height:392px;margin-top:22px}
+.is-clean .deal{top:0;width:min(78vw,310px);height:383px;margin-left:calc(min(78vw,310px)/-2);border:0;border-radius:28px;padding:20px;box-shadow:none;text-align:right}
+.is-clean .deal.photo::before,.is-clean .deal.crazy::before{inset:0;width:100%;height:100%;border-radius:28px;background:linear-gradient(to top,rgba(0,0,0,.82) 6%,rgba(0,0,0,.5) 42%,transparent 72%)}
+.is-clean .deal.crazy{padding:20px;background:#11121C;box-shadow:none;animation:none}
+.is-clean .deal.crazy img{inset:0;width:100%;height:100%;border-radius:28px}
+.is-clean .deal.crazy::before{background:linear-gradient(to top,rgba(0,0,0,.84) 10%,rgba(0,0,0,.45) 52%,rgba(0,0,0,.12) 74%,rgba(0,0,0,.34))}
+.is-clean .week{top:18px;left:auto;right:18px;transform:none;height:32px;padding:0 14px;background:#fff;color:var(--ink);font-size:15px;font-weight:600}
+.is-clean .mad{top:66px;right:20px;left:20px;text-align:right;font-size:38px;text-shadow:none}
+.is-clean .deal .cost{justify-content:flex-start}.is-clean .deal.cut{background:var(--face);color:var(--ink);text-align:right}
+.is-clean .deal .go,.is-clean .deal.cut .go{height:44px;border:0;border-radius:25px;background:#fff;color:var(--ink);font-weight:600}.is-clean .deal.cut .go{background:var(--ink);color:#fff}
+.is-clean .nav{border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 12px rgba(0,0,0,.14)}
+
+/* places, the Dream Store, what completes the trip */
+.is-clean :is(.d-card,.x-card){border-radius:28px;background:#11121C}.is-clean .x-row{gap:10px}
+.is-clean .x-good{border-color:var(--face);box-shadow:none}
+.is-clean .d-card::after{background:linear-gradient(transparent,rgba(0,0,0,.74) 78%)}
+.is-clean .d-say>b{letter-spacing:-.02em}
+.is-clean .d-go{background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#fff}
+.is-clean #dream .dx{margin:0 var(--gutter);border-radius:28px}
+.is-clean .dx__eye{background:none;-webkit-text-fill-color:#fff;color:#fff}.is-clean .dx__eye .dx__spk{background:#fff}
+.is-clean .dx__go{box-shadow:none;color:var(--ink)}
+.is-clean .x-good .x-art{background:none}.is-clean .x-good p{color:var(--ink)}
+.is-clean .x-add{color:var(--ink)}.is-clean .x-good .x-add[aria-pressed=false]{background:var(--face)}.is-clean .x-add[aria-pressed=true]{background:var(--ink);color:#fff}
+.is-clean .x-sum{box-shadow:0 6px 28px rgba(0,0,0,.16)}
+.is-clean:not(.is-mix) #pgA stop,.is-clean:not(.is-mix) #pgB stop,.is-clean:not(.is-mix) #pgC stop,.is-clean:not(.is-mix) #pgD stop{stop-color:#3A3C43}
+.is-clean:not(.is-mix) :is(#pgA,#pgB,#pgC,#pgD) stop:last-child{stop-color:#17181C}
+
+/* the card, Sol, questions, footer */
+.is-clean .card{background:var(--face);border-radius:28px}.is-clean .g-f{background:#fff}
+.is-clean .band{background:var(--face);border:0}
+.is-clean .call{border:0;background:url(sol/smile.jpg) center/cover;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.is-clean .faq summary{font-weight:500}.is-clean .faq summary::after{color:var(--soft)}
+.is-clean .ft{background:#fff;border-top:1px solid var(--hair)}.is-clean .ft-help a{border:0;background:var(--face)}
+
+/* windows that open over the page */
+.is-clean .st::backdrop{background:rgba(255,255,255,.82)}
+.is-clean .st-card{box-shadow:0 10px 40px rgba(0,0,0,.1)}.is-clean :is(.st-line,.st-x){box-shadow:none;background:var(--face)}.is-clean .st .st-go{box-shadow:none}
+.is-clean .menu{box-shadow:0 16px 48px rgba(0,0,0,.14)}
+.is-clean :is(.tale,.cart)::backdrop{background:rgba(0,0,0,.5)}.is-clean .tale::backdrop{background:rgba(0,0,0,.86)}
+.is-clean .t-acts .t-stay{background:#fff;color:var(--ink)}.is-clean .t-fly{background:rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.is-clean.res #offer .pan{background:none;--tint:#F4F4F6}.is-clean.res .got{background:var(--face);box-shadow:none}
+.is-clean.res :is(.bits,.next) button,.is-clean.res .p-sol .me{background:var(--face);border:0}
+
+@media (max-width:1023px){.is-clean .nav{display:none}}
+@media (min-width:1024px){
+  body.is-clean{--gap:108px}
+  .is-clean .h,.is-clean #deals .h,.is-clean .trust h2{font-size:clamp(42px,3.83vw,54px)}
+  .is-clean .say h1{font-size:clamp(47px,4.52vw,66px)}
+  .is-clean #offer .chips{margin-top:16px}.is-clean #offer .chips :is(button,a){padding:0 13px;font-size:14.5px}
+  .is-clean .pan{margin-top:24px;padding:21px 22px 19px}
+  .is-clean .trust{padding:0}.is-clean .trust ul{gap:10px}.is-clean .trust li{min-width:190px;padding:0 21px;min-height:82px}
+  .is-clean .arc{height:418px;margin-top:34px}.is-clean .deal{width:330px;margin-left:-165px;height:409px}
+}
+
+.is-clean .fa-points__value::after{display:none}
+.is-clean :is(.fa-join,.fa-dh__in){border-color:var(--ink);color:var(--ink)}
+.is-clean .fa-dh__points{color:var(--ink)}.is-clean:not(.is-mix) :is(.fa-dh__points,.fa-dh__avatar) img{filter:brightness(0)}.is-clean .fa-dh__avatar{border-color:var(--ink)}
+.is-clean :is(.far-in,.far-on button){box-shadow:0 2px 10px rgba(0,0,0,.14);background:rgba(255,255,255,.94)}
+.is-clean.is-far-on .world:not([style*=hidden]){background:#fff}
+/* a touch of colour, in the headlines only (Mor, 16.12.2026): the bold half carries FlyAll's blue to purple. Everything else here stays black and white */
+.is-clean:not(.is-mix) :is(.h,.say h1,.top h1,.trust h2) b{background:linear-gradient(270deg,#1B5ECE,#824AEA 62%,#C44BE6);-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:transparent;padding-bottom:.08em}
+.is-clean:not(.is-mix) .say h1 b{width:fit-content}
+.is-clean:not(.is-mix) .trust h2 b{width:fit-content}
+
+/* the colourful look's pink and blue sky behind the first screen (Mor, 16.12.2026). What sits on it is white, because grey looks dirty on pink */
+.is-clean:not(.is-mix) :is(#offer,.top){background:radial-gradient(60% 36% at 92% 6%,#FFE1F4,transparent 72%),radial-gradient(60% 40% at 4% 30%,#DCEBFF,transparent 72%),linear-gradient(180deg,#F4F1FF 0%,#FBF9FF 70%,#fff 100%)}
+.is-clean:not(.is-mix) #offer :is(.ask,.pan,.out),.is-clean:not(.is-mix) .top .ask{background:#fff}
+.is-clean:not(.is-mix) #offer .pan{--tint:#F4F4F6}
+.is-clean:not(.is-mix) #offer .chips :is(button,a):not([aria-pressed=true]){background:#fff}
+.is-clean:not(.is-mix).is-far-on .world:not([style*=hidden]){background:radial-gradient(90% 60% at 100% 0%,#FFE9F7,transparent 70%),radial-gradient(90% 60% at 0% 100%,#DFEBFF,transparent 70%),#F6F3FF}

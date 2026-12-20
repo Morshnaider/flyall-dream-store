@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף הבית של FlyAll, מובייל</title>
+<meta name="claude:search" content="אב-טיפוס לחיץ של דף הבית של FlyAll בגרסת מובייל, בתוך מסגרת טלפון. חנות עם מדפים בעיצוב של הדרים סטור, שתי גרסאות למסך הראשון, שלושה סוגי משתמש והערות לכל מדף. בטלפון הדף ממלא את המסך.">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#FDFDFD}
+iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
+.segs{display:none}
+@media (min-width:600px),(hover:hover) and (pointer:fine){
+  body{display:grid;grid-template-rows:minmax(0,100dvh);place-items:center;background:radial-gradient(60% 70% at 85% 0%,#FFD9F0,transparent 70%),radial-gradient(60% 70% at 10% 20%,#D2E5FF,transparent 70%),#F3EDFF}
+  body{overflow:hidden}
+  body.is-soft{background:radial-gradient(60% 70% at 85% 0%,#FFF3F9,transparent 70%),#EDF2FA}body.is-soft .phone{box-shadow:0 30px 70px rgba(24,44,92,.2)}
+  body.is-clean{background:#ECECEF}body.is-clean .phone{box-shadow:0 24px 60px rgba(0,0,0,.18)}
+  .phone{position:relative;height:min(874px,(100dvh - 24px) / var(--k,1));scale:var(--k,none);padding:15px;border-radius:51px;background:#040F21;box-shadow:0 30px 70px rgba(58,26,124,.28)}
+  iframe{width:390px;height:100%}
+  /* segment buttons beside the phone (Mor, 20.12.2026: to play with, not only the demo bar at the bottom) */
+  .segs{position:fixed;left:24px;top:50%;transform:translateY(-50%);display:grid;gap:8px;width:196px;font-family:Rubik,Arial,sans-serif;direction:rtl}
+  .segs-h{margin:0 0 2px;font:700 18px/1.2 Rubik,Arial,sans-serif;color:#040F21}.segs-n{margin:6px 0 0;font:400 13px/1.35 Rubik,Arial,sans-serif;color:#4A5165}
+  .segs button{display:grid;gap:3px;padding:10px 12px;border:1px solid rgba(130,74,234,.18);border-radius:16px;background:rgba(255,255,255,.75);text-align:right;cursor:pointer;color:#040F21;font-family:inherit;transition:background .2s,border-color .2s}
+  .segs button:hover{background:#fff}.segs b{font:700 16px/1.1 Rubik,Arial,sans-serif}.segs small{font:400 13px/1.25 Rubik,Arial,sans-serif;color:#4A5165}
+  .segs button[aria-pressed=true]{border-color:#1B5ECE;background:#fff;box-shadow:0 0 0 2px rgba(27,94,206,.25)}
+  .phone::after{content:"";position:absolute;inset:0;border:15px solid #040F21;border-radius:51px;pointer-events:none}      /* the round corners are the phone's body lying over a square page. Rounding the page itself left Chrome's white square showing. 15 and 51 go together: the page's square corner has to stay under the body */
+}
+@media (max-width:559px){.segs{display:none!important}}
+@media (min-width:560px){body.has-segs{padding-left:236px}}
+</style>
+</head>
+<body>
+<nav class="segs" aria-label="מחובר או לא">
+  <button type="button" data-w="in"><b>מחובר</b><small>הסגמנט נבחר בהדגמה</small></button>
+  <button type="button" data-w="guest"><b>לא מחובר</b><small>אורח</small></button>
+</nav>
+<div class="phone"><iframe title="דף הבית של FlyAll במובייל" allow="autoplay"></iframe></div>
+<script>
+{
+  const frame = document.querySelector('iframe'), page = 'index.html';
+  frame.src = page + (location.hash || '#a-high');
+  const fit = () => { const side = innerWidth >= 560 && matchMedia('(min-width:600px),(hover:hover) and (pointer:fine)').matches; document.body.classList.toggle('has-segs', side); const k = Math.min((innerWidth - (side ? 256 : 16)) / 420, (innerHeight - 24) / 874); k < 1 ? document.body.style.setProperty('--k', k) : document.body.style.removeProperty('--k'); };      /* a narrow or short window gets a smaller phone, not a page without one. A short one used to cut the height only, and the phone came out wide and squat (Mor, 20.12.2026) */
+  const nav = document.querySelector('.segs'), phone = document.querySelector('.phone');
+  const place = () => requestAnimationFrame(() => { nav.style.left = Math.max(16, phone.getBoundingClientRect().left - 226) + 'px'; });      /* the buttons sit just beside the phone, whatever its size */
+  fit(); place(); addEventListener('resize', () => { fit(); place(); });
+  const segs = [...document.querySelectorAll('.segs button')];
+  let lastIn = 'high';      /* only two buttons beside the phone (Mor, 20.12.2026); which signed-in segment is picked in the demo panel inside the page */
+  segs.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ seg: b.dataset.w === 'in' ? lastIn : 'guest' }, '*'));
+  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.soft === 'boolean') (e.data.who && e.data.who !== 'guest' && (lastIn = e.data.who), segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'guest') === (e.data.who === 'guest')))), document.body.classList.toggle('is-clean', !!e.data.clean), document.body.classList.toggle('is-soft', !!e.data.soft); });      /* the desk behind the phone follows the look inside it. The published page sends messages of its own, so only ours counts */
+  /* the Dream Store's logo leads to its own old home page: bring the visitor back to this one, as they left it */
+  frame.addEventListener('load', () => { try { if (frame.contentWindow.location.pathname.endsWith('/flyall-dream-store/home.html')) frame.contentWindow.location.replace(new URL(page + (sessionStorage.getItem('flyall-home') || '#a-high'), location.href)); } catch { } });
+  addEventListener('hashchange', () => { frame.src = page + location.hash; });
+}
+</script>
+</body>
+</html>

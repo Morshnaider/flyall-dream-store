@@ -1,0 +1,39 @@
+/* The colourful look with the volume down (Mor, 16.12.2026: the colourful one is a little too colourful, and the clean one too bare).
+   Layout, white cards and type are home.css as it is. What changes is how many colours speak at once: the planet is the colour, as it looks from space,
+   FlyAll's blue is for what you press, ink is for what you read. Pink and purple stay in three places: the logo, the ring around Sol and the week's deal. */
+body.is-soft{
+  --ds-purple:#1B5ECE; --ds-gradient:linear-gradient(#1B5ECE,#1B5ECE); --muted:#5A6272;
+  --tint:#F2F5FB; --hair:#E2E7F1; --line:#E8ECF4; --sh:24,44,92; --sh2:24,44,92}
+
+/* the sky: still there, half as loud */
+body.is-soft,.is-soft :is(#offer,.top){background:radial-gradient(60% 420px at 96% 0,#FFF1F8,transparent 74%),radial-gradient(70% 520px at 0 240px,#E9F2FF,transparent 76%),linear-gradient(#FAFBFF,#FEFEFF)}
+.is-soft .world::before{background:radial-gradient(closest-side,rgba(24,44,92,.26),transparent)}
+body.is-soft.is-far-on .world:not([style*=hidden]){background:radial-gradient(90% 60% at 100% 0%,#FFF3F9,transparent 70%),radial-gradient(90% 60% at 0% 100%,#E9F2FF,transparent 70%),#F8FAFF}
+
+/* first screen */
+.is-soft .ask:focus-within{box-shadow:0 0 0 2px #1B5ECE,var(--shadow)}
+.is-soft #offer .chips :not([aria-pressed=true])>.i{color:var(--ink)}
+.is-soft #offer .chips :is(button,a):not([aria-pressed=true]){background:rgba(24,44,92,.06)}
+.is-soft .p-row b,.is-soft .p-off b{color:var(--ink)}
+.is-soft .p-one{background:var(--tint)}
+.is-soft .lot{background:rgba(6,18,44,.8)}
+.is-soft input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(270deg,#1B5ECE var(--p),#DDE4F0 var(--p))}
+.is-soft input[type=range]::-moz-range-track{background:linear-gradient(270deg,#1B5ECE var(--p),#DDE4F0 var(--p))}
+.is-soft input[type=range]::-webkit-slider-thumb{box-shadow:0 3px 9px rgba(24,44,92,.3),inset 0 0 0 5.5px #1B5ECE}
+.is-soft input[type=range]::-moz-range-thumb{box-shadow:0 3px 9px rgba(24,44,92,.3)}
+.is-soft .soon{background-image:linear-gradient(100deg,#E6ECF6 35%,#F8FAFF 50%,#E6ECF6 65%)}
+.is-soft .cards .orbit{background:radial-gradient(90% 120% at 90% 0%,#7FB0F5,transparent 62%),#1B5ECE}
+
+/* down the page: one pale blue for every surface, and the photos do the rest */
+.is-soft :is(.trust,.band,.deal.cut){background:radial-gradient(70% 90% at 100% 0%,#FFF3F9,transparent 70%),#EFF4FC}
+.is-soft .trust,.is-soft .trust *{border-color:#DCE4F1}
+.is-soft .deal.crazy{background:conic-gradient(from var(--turn),#1B5ECE,#824AEA 30%,#1B5ECE 55%,#6FA4F2 75%,#1B5ECE);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 18px 48px rgba(24,44,92,.28)}
+.is-soft .deal.crazy::before{background:linear-gradient(to top,rgba(5,14,38,.95) 10%,rgba(8,20,52,.58) 48%,rgba(10,24,60,.08) 72%,rgba(8,20,52,.4))}
+.is-soft .mad{text-shadow:0 2px 22px rgba(6,18,44,.55)}
+
+.is-soft .hfa-too{background:#EFF4FC}
+.is-soft .ft{background:#F4F7FC}
+
+/* the calendar and the menu */
+.is-soft .st-cal .is-go{background:linear-gradient(to left,transparent 50%,#E9F0FB 50%)}.is-soft .st-cal .is-b{background:linear-gradient(to right,transparent 50%,#E9F0FB 50%)}.is-soft .st-cal .is-mid{background:#E9F0FB}
+.is-soft .mn-who{background:#F2F5FB}.is-soft .mn nav svg{stroke:var(--ink)}.is-soft .mn-acc small{color:#1B5ECE}.is-soft .mn em{background:#1B5ECE}

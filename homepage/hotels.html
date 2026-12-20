@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מלונות, FlyAll</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="hotels.css">
+<link rel="stylesheet" href="sol.css">
+</head>
+<body>
+<header class="hh">
+  <div class="hh-me"><button class="av" type="button" aria-label="החשבון שלי והתפריט" aria-haspopup="dialog" aria-expanded="false"></button><a class="hh-pts" data-go="points" href="index.html"></a></div>
+  <a class="hh-logo" data-go="home" href="index.html" aria-label="FlyAll, לדף הבית"><img src="../assets/header-desktop/logo.svg" alt=""></a>
+</header>
+<div class="hero"><img alt=""><div class="hero-in"><a class="home" data-go="home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>לדף הבית</a></div><h1></h1></div>
+<main>
+  <section class="what"><div><h2></h2><p></p></div><button type="button" class="slf" aria-label="לשאול את סול על המלונות"><img src="sol/smile.jpg" alt=""><span>סול</span></button><button type="button" class="pen" aria-label="עריכת החיפוש" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500"/></svg></button><div class="sl-slot"></div></section>
+  <p class="now" role="status"><i aria-hidden="true"></i><span></span></p>
+  <button type="button" class="sol" aria-live="polite"><span class="face"><img src="sol/smile.jpg" alt=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/></svg></span><div><b></b><small></small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="cut"></div>
+  <div class="list"></div>
+</main>
+<button type="button" class="slh" aria-label="לדבר עם סול"><img src="sol/smile.jpg" alt=""></button>
+<dialog class="ed" aria-labelledby="edh"><form method="dialog"><h2 id="edh"></h2>
+  <div class="ed-2"><label>כניסה<input type="date" name="from" required></label><label>יציאה<input type="date" name="to" required></label></div>
+  <div class="ed-n"><span>מבוגרים</span><div><button type="button" data-n="adults" data-d="-1" aria-label="פחות מבוגרים">−</button><output></output><button type="button" data-n="adults" data-d="1" aria-label="עוד מבוגרים">+</button></div></div>
+  <div class="ed-n"><span>ילדים</span><div><button type="button" data-n="children" data-d="-1" aria-label="פחות ילדים">−</button><output></output><button type="button" data-n="children" data-d="1" aria-label="עוד ילדים">+</button></div></div>
+  <button class="ed-go" value="go">עדכון החיפוש</button><a class="ed-to" data-go="home" href="index.html">יעד אחר</a></form></dialog>
+<p class="toast" role="status"></p>
+<script src="menu.js"></script>
+<script src="sol.js"></script>
+<script src="hotels.js"></script>
+</body>
+</html>

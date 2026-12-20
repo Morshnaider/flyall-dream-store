@@ -1,0 +1,49 @@
+/* The third look in the demo bar: the quiet layout of clean.css in FlyAll's colours (Mor, 16.12.2026).
+   The first try had a colour for everything and felt busier than the colourful look (Mor). So the rules are strict:
+   one tint for every surface, one accent (FlyAll's blue) for what you press, ink for everything you read.
+   The brand gradient is kept for the main button, the slider, one promise and the ring of the week's deal. The planet brings the rest of the colour.
+   The body carries both classes, is-clean and is-mix, so everything clean.css does holds here unless this file says otherwise. */
+body.is-clean.is-mix{
+  --ink:#040F21; --muted:#5B6170; --soft:#6B7280; --face:#F4F3FD; --face2:#EAE8FA;
+  --tint:#F4F3FD; --hair:#E5E3F4; --off:#D3D1E6; --line:#E5E3F4;
+  --ds-purple:#1B5ECE; --ds-gradient:linear-gradient(90deg,#1B5ECE 0%,#824AEA 50%,#F63DE4 100%); --ring:#1B5ECE,#824AEA 50%,#F63DE4; --fa-ink:#040F21}
+
+/* type: the same ink all through, light leads and bold lands. No grey headlines */
+.is-clean.is-mix :is(.h,.say h1,.top h1,.trust h2){font-weight:300;letter-spacing:-.015em;color:var(--ink)}
+.is-clean.is-mix :is(.h,.say h1,.top h1,.trust h2) b{font-weight:700}
+.is-clean.is-mix .trust h2 b{width:fit-content;background:linear-gradient(270deg,#1B5ECE,#824AEA 60%,#F63DE4);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* first screen: a faint wash, and the planet is the colour */
+.is-clean.is-mix #offer{background:radial-gradient(70% 380px at 100% 0,#FFF0FA,transparent 74%),radial-gradient(80% 480px at 0 260px,#EDF3FF,transparent 76%),#fff}
+.is-clean.is-mix #offer .ask{background:#fff;box-shadow:0 6px 28px rgba(40,40,120,.1)}
+.is-clean.is-mix #offer .ask:focus-within{box-shadow:0 0 0 2px #1B5ECE}
+.is-clean.is-mix .ask button:not(.dot){background:var(--ds-gradient)}
+.is-clean.is-mix .her svg{color:#1B5ECE}.is-mix .dot.live svg{box-shadow:0 0 0 2px #fff}
+.is-clean.is-mix #offer .chips :is(button,a){background:var(--face)}
+.is-clean.is-mix #offer .chips :is(button,a):hover{background:var(--face2)}
+.is-clean.is-mix #offer .chips :is(button,a)[aria-pressed=true]{background:#1B5ECE;color:#fff}
+.is-clean.is-mix .pl:not(.lit) .tag{background:rgba(22,20,80,.6)}
+.is-clean.is-mix :is(.far-in,.far-on button){color:#1B5ECE}
+.is-clean.is-mix .pan{--hair:#E0DEF2}.is-clean.is-mix :is(.p-off,.p-place .tot){border-color:#E0DEF2}
+.is-mix .pan .p-row b{color:var(--ink)}
+.is-clean.is-mix input[type=range]{--trk:linear-gradient(270deg,#1B5ECE,#824AEA calc(var(--p)*.6),#F63DE4 var(--p),#DAD8EE var(--p))}
+.is-clean.is-mix input[type=range]::-webkit-slider-runnable-track{height:6px}.is-clean.is-mix input[type=range]::-moz-range-track{height:6px}
+.is-clean.is-mix input[type=range]::-webkit-slider-thumb{margin-top:-8px}
+
+/* deals: only the week's deal has the ring that turns */
+.is-clean.is-mix .deal.crazy{background:conic-gradient(from var(--turn),#F63DE4,#824AEA 25%,#1B5ECE 50%,#824AEA 75%,#F63DE4);animation:turn 7s linear infinite}
+.is-clean.is-mix .deal.crazy>img,.is-clean.is-mix .deal.crazy::before{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:24px}
+.is-clean.is-mix .deal.cut .go{background:#1B5ECE;color:#fff}
+
+/* what completes the trip, the card, Sol, footer: one tint. FlyAll's own products bring their own colours */
+.is-clean.is-mix .d-go{background:#fff;color:#1B5ECE;-webkit-backdrop-filter:none;backdrop-filter:none}
+.is-clean.is-mix .x-add{color:#1B5ECE}.is-clean.is-mix .x-add[aria-pressed=true]{background:#1B5ECE;color:#fff}
+.is-clean.is-mix .call{border:3px solid transparent;background:url(sol/smile.jpg) center/cover padding-box,linear-gradient(135deg,var(--ring)) border-box;box-shadow:0 6px 20px rgba(40,40,120,.2)}
+.is-clean.is-mix .faq summary::after{color:#1B5ECE}
+.is-clean.is-mix .ft{background:var(--face);border:0}.is-clean.is-mix .ft-help a{background:#fff}
+
+/* header and the windows over the page */
+.is-clean.is-mix :is(.fa-join,.fa-dh__in,.fa-dh__avatar){border-color:#1B5ECE}.is-clean.is-mix :is(.fa-join,.fa-dh__in){color:#1B5ECE}
+.is-clean.is-mix .lk:hover{color:#1B5ECE;opacity:1}
+.is-clean.is-mix .st::backdrop{background:rgba(244,243,253,.88)}
+.is-clean.is-mix .t-acts .t-stay{background:var(--ds-gradient);color:#fff}

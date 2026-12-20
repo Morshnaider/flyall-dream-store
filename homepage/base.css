@@ -1,0 +1,479 @@
+/* Generated from ../home.html: tokens, header, footer and the Dream Store banner, unchanged. Edit home.css, not this file. */
+/* ---- brand face ---- */
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-ultralight-aaa.otf') format('opentype');font-weight:200;font-display:swap}
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-light-aaa.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-regular-aaa.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-medium-aaa.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-demibold-aaa.otf') format('opentype');font-weight:600;font-display:swap}
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-bold-aaa.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-ultrabold-aaa.otf') format('opentype');font-weight:800;font-display:swap}
+@font-face{font-family:'Ploni';src:url('../assets/fonts/ploni-black-aaa.otf') format('opentype');font-weight:900;font-display:swap}
+
+/* ============================================================
+   FLYALL DESIGN SYSTEM — tokens (Figma: FlyAll – New Design / Design System)
+   ============================================================ */
+@font-face{font-family:'Almoni';src:url('../assets/fonts/almoni-dl-aaa-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Almoni';src:url('../assets/fonts/almoni-dl-aaa-700.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{
+  /* colours */
+  --ds-blue:#1B5ECE;  --ds-blue-hover:#3D76D5;  --ds-blue-press:#1855B9;
+  --ds-purple:#824AEA; --ds-pink:#F63DE4;
+  --ds-gradient:linear-gradient(90deg,#1B5ECE 0%,#824AEA 50.481%,#F63DE4 100%);
+  --ds-black:#040F21; --ds-white:#FFFFFF; --ds-gray:#818790;
+  --ds-light-blue-1:#F0F8FF; --ds-light-blue-2:#E3F2FF;
+  --ds-bg:#FDFDFD; --ds-cal-blue:#1E5CB3; --ds-step-off:#E6E7E9;
+
+  /* fonts — text styles are Almoni, buttons are Ploni */
+  --ds-font:'Almoni','Ploni',system-ui,sans-serif;
+  --ds-font-btn:'Ploni',system-ui,sans-serif;
+
+  /* type scale (Mobile) — use as  font: var(--ds-body3);  */
+  --ds-body1:      400 12px/normal var(--ds-font);
+  --ds-body1-demi: 600 12px/normal var(--ds-font);
+  --ds-body1-bold: 700 12px/normal var(--ds-font);
+  --ds-body2:      400 14px/16px   var(--ds-font);
+  --ds-body2-demi: 600 14px/normal var(--ds-font);
+  --ds-body2-bold: 700 14px/normal var(--ds-font);
+  --ds-body3:      400 16px/20px   var(--ds-font);
+  --ds-body3-demi: 600 16px/16px   var(--ds-font);
+  --ds-body3-bold: 700 16px/normal var(--ds-font);
+  --ds-body4:      400 18px/20px   var(--ds-font);
+  --ds-body4-demi: 600 18px/18px   var(--ds-font);
+  --ds-body4-bold: 700 18px/normal var(--ds-font);
+  --ds-body5:      400 20px/24px   var(--ds-font);
+  --ds-h1:         700 26px/normal var(--ds-font);
+  --ds-h2:         600 24px/normal var(--ds-font);
+  --ds-h3:         700 20px/22px   var(--ds-font);
+  --ds-20-demi:    600 20px/22px   var(--ds-font);
+  --ds-btn:        700 18px/20px   var(--ds-font-btn);
+}
+
+/* ---- buttons ---- */
+.ds-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:44px; padding:6px 16px; border-radius:22px; border:0;
+  font:var(--ds-btn); color:#fff; white-space:nowrap; text-decoration:none;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.ds-btn--block{ display:flex; width:100%; }
+/* Primary 1 — gradient */
+.ds-btn--primary{ background-image:var(--ds-gradient); }
+.ds-btn--primary:hover{ background-image:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15)),var(--ds-gradient); }
+.ds-btn--primary:active{ background-image:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1)),var(--ds-gradient); }
+/* Primary 2 — solid blue */
+.ds-btn--blue{ background:var(--ds-blue); }
+.ds-btn--blue:hover{ background-image:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15)); }
+.ds-btn--blue:active{ background-image:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1)); }
+/* Secondary — white, 1.5px blue outline */
+.ds-btn--secondary{ background:#fff; border:1.5px solid var(--ds-blue); color:var(--ds-blue); }
+.ds-btn--secondary:hover{ border-color:var(--ds-blue-hover); color:var(--ds-blue-hover); }
+.ds-btn--secondary:active{ border-color:var(--ds-blue-press); color:var(--ds-blue-press); }
+/* Secondary · gradient stroke (Figma 4691:357424) — white fill, 1.5px brand-gradient border, blue label */
+.ds-btn--secondary-grad{ border:1.5px solid transparent; color:var(--ds-blue);
+  background:linear-gradient(#fff,#fff) padding-box, var(--ds-gradient) border-box; }
+.ds-btn--secondary-grad:hover{ color:var(--ds-blue-hover); }
+.ds-btn--secondary-grad:active{ color:var(--ds-blue-press); }
+.ds-btn:disabled,.ds-btn[aria-disabled="true"]{ opacity:.5; pointer-events:none; }
+.ds-btn svg{ width:16px; height:16px; flex:none; }
+
+/* Outline / text link — "הצג הכל" + 16px chevron, 4px gap */
+.ds-link{
+  display:inline-flex; align-items:center; gap:4px;
+  font:var(--ds-body3-bold); color:var(--ds-blue); text-decoration:none;
+  background:none; border:0; padding:0; cursor:pointer;
+}
+.ds-link:hover{ color:var(--ds-blue-hover); text-decoration:underline; }
+.ds-link:active{ color:var(--ds-blue-press); text-decoration:underline; }
+.ds-link svg{ width:16px; height:16px; flex:none; }
+
+/* Chip — Filter & Sort */
+.ds-chip{
+  display:inline-flex; align-items:center; gap:4px;
+  height:32px; padding:8px 12px; border-radius:60px;
+  border:1px solid var(--ds-blue); background:#fff;
+  font:var(--ds-body3); color:var(--ds-black); white-space:nowrap;
+}
+.ds-chip.is-on{ background:var(--ds-light-blue-1); }
+.ds-chip--ai{
+  border:1.5px solid var(--ds-black); gap:2px;
+  background-image:linear-gradient(90deg,rgba(27,94,206,.15),rgba(130,74,234,.15) 50.481%,rgba(246,61,228,.15)),linear-gradient(#fff,#fff);
+}
+
+/* Step indicator — 24px circle, Ploni Bold 12 digit, Body1 label */
+.ds-step{ width:24px; height:24px; border-radius:75px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--ds-step-off); color:var(--ds-gray); font:700 12px/normal var(--ds-font-btn); }
+.ds-step.is-on,.ds-step.is-done{ background:var(--ds-blue); color:#fff; }
+
+/* ============================================================
+   FLYALL — TOP NAVIGATION BAR
+   Reference: Hader.svg, authored at 390 x 123 (iPhone 13/14 logical width).
+   Every number below is traced from that file.
+   ============================================================ */
+
+:root {
+  --fa-font: 'Ploni', system-ui, sans-serif;
+  --fa-ink: #1B5ECE;                 /* single UI colour: logo, avatar, points, menu */
+  --fa-grad-a: #1B5ECE;
+  --fa-grad-b: #824AEA;              /* stop at 50.48% */
+  --fa-grad-c: #F63DE4;
+
+  --fa-bar-h: 64px;                  /* fixed: bar height does NOT scale */
+  --fa-bar-radius: 16px;
+  --fa-pad: 20px;                    /* physical side padding */
+
+  --fa-notch-w: 33.846%;             /* 132 / 390 — scales with viewport width */
+  --fa-notch-ratio: 132 / 42.9006;   /* 63.7988 -> 106.6994 */
+  --fa-notch-top: 63.8px;            /* meets the bar's bottom edge */
+
+  --fa-orb-size: 25.7576%;           /* 34 / 132 of the notch — scales with it.
+                                        To pin the orb at a fixed 34px instead,
+                                        set: --fa-orb-size: 34px */
+  --fa-orb-left: 36.29%;             /* 47.903 / 132 */
+  --fa-orb-top: 3.651%;              /* 1.5664 / 42.9006 */
+
+  /* type trims, measured against Hader.svg with Ploni */
+  --fa-points-nudge: -0.767px;
+  --fa-points-baseline: 13px;        /* box top -> baseline, at 16.3px/1 */
+  --fa-avatar-nudge: 0.13px;
+  --fa-z: 100;
+}
+
+/* ---- shell ------------------------------------------------ */
+.fa-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--fa-z);
+  height: var(--fa-bar-h);
+  direction: ltr;                    /* the bar is NOT mirrored in RTL */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---- layer 0 : ambient glow + stars (behind the white bar) -- */
+.fa-header__decor {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.fa-header__decor svg { display: block; width: 100%; height: auto; }
+
+/* ---- layer 1 : the white silhouette (bar + notch share one shadow) ---- */
+.fa-header__shape {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 1;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .25));
+  pointer-events: none;
+}
+.fa-header__bar {
+  height: var(--fa-bar-h);
+  background: #fff;
+  border-radius: 0 0 var(--fa-bar-radius) var(--fa-bar-radius);
+}
+.fa-header__notch {
+  position: absolute;
+  top: var(--fa-notch-top);
+  left: 50.128%;                     /* the traced shape sits 0.5px right of centre */
+  transform: translateX(-50%);
+  width: var(--fa-notch-w);
+  aspect-ratio: var(--fa-notch-ratio);
+}
+.fa-header__notch svg { display: block; width: 100%; height: 100%; }
+
+/* the orb needs its own stacking layer: translateX(-50%) on .fa-header__notch
+   makes it a stacking context, so a z-index on the child alone stays trapped inside */
+.fa-header__notch--orb { z-index: 3; pointer-events: none; }
+
+/* ---- layer 2 : controls ------------------------------------ */
+.fa-header__content {
+  position: relative;
+  z-index: 2;
+  height: var(--fa-bar-h);
+}
+
+.fa-header__left {
+  position: absolute;
+  left: 20.4px;
+  top: 0;
+  height: var(--fa-bar-h);
+  display: flex;
+  align-items: center;
+}
+
+/* avatar — 24px circle + 1.2px ring (outer 25.2) */
+.fa-avatar {
+  width: 25.2px;                     /* 24 + 1.2 ring, matching the SVG stroke */
+  height: 25.2px;
+  box-sizing: border-box;
+  border: 1.2px solid var(--fa-ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--fa-ink);
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+/* traced ink: 14.590 x 7.482, centred on the circle, baseline y 35.732 */
+.fa-avatar__txt {
+  font: 700 11.79px/1 var(--fa-font);
+  transform: translateY(var(--fa-avatar-nudge));
+}
+
+/* points — the underline means it is a link */
+.fa-points {
+  margin-left: 10.07px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--fa-ink);
+  cursor: pointer;
+}
+.fa-points__value {
+  /* traced: ink 20.808 x 8.620 at (56.484, 27.465) · baseline y 36.085
+              underline 22.320 x 0.641 at (55.674, 38.031)
+     min-width pins the underline (and the coin icon after it) to the traced
+     box; longer balances simply grow past it. */
+  font: 700 16.3px/1 var(--fa-font);
+  display: inline-block;
+  position: relative;
+  min-width: 22.32px;
+  text-align: center;
+  transform: translateY(var(--fa-points-nudge));
+}
+/* the underline is hung off the baseline, not off the box, so a font swap
+   moves it correctly instead of silently drifting */
+.fa-points__value::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--fa-points-baseline) + 1.946px);
+  height: .641px;
+  background: currentColor;
+}
+
+.fa-points__coins {
+  margin-left: 4.63px;
+  width: 18.75px;
+  height: 13.75px;
+  display: block;
+  fill: var(--fa-ink);
+}
+
+/* logo — centred on the page, not between its neighbours */
+.fa-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 18.998px;
+  width: 88.889px;
+  height: 26.009px;
+  display: block;
+}
+
+/* menu — 24 x 17.5 visual box, 20px from the right edge */
+.fa-menu {
+  position: absolute;
+  right: var(--fa-pad);
+  top: 22.498px;
+  width: 24px;
+  height: 17.5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fa-menu svg { display: block; width: 100%; height: 100%; }
+
+/* generous touch targets without changing the visuals */
+.fa-avatar::after, .fa-menu::after, .fa-points::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
+.fa-avatar, .fa-points { position: relative; }   /* .fa-menu is already absolute */
+
+/* ---- layer 3 : the orb (SOL) ------------------------------- */
+.fa-orb {
+  position: absolute;
+  pointer-events: auto;
+  left: var(--fa-orb-left);
+  top: var(--fa-orb-top);
+  width: var(--fa-orb-size);
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff url("../assets/orb.png") center / cover no-repeat;
+  box-shadow: 0 1px 7.6px rgba(136, 73, 234, .5),
+              inset 0 -1px 38.2px rgba(27, 94, 206, .11);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fa-orb { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .fa-orb:active { transform: scale(.92); }
+}
+
+.fa-sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+
+
+/* ============================================================
+   RESPONSIVE — header only for now, same lines as the lobby (pov-reels-v2.html):
+   below 1024px the mobile header, 1024px and up the design system's desktop bar
+   ============================================================ */
+.fa-dh{display:none}
+@media (min-width:600px) and (max-width:1023px){
+  :root{ --fa-notch-w:132px; }                 /* the tongue stops growing with the screen */
+  .fa-header__decor{left:50%;width:390px;transform:translateX(-50%)}
+}
+@media (min-width:1024px){
+  /* header — the design system's desktop bar replaces the traced mobile one.
+     Figma: Header / Desktop / "Header - Login + Points" (1440 wide, bar 78 tall).
+     Every number is from that node; the side padding and the two gaps close in
+     from 140 / 88 at 1440 to 40 / 32 at 1024 so the points line still fits. */
+  :root{ --fa-bar-h:78px; }
+  .fa-header__decor,.fa-header__shape,.fa-header__content,.fa-header__notch--orb{display:none}
+  .fa-dh{display:block;position:relative;height:78px}
+  .fa-dh__bar{position:relative;z-index:2;height:78px;box-sizing:border-box;
+    display:flex;align-items:center;justify-content:center;
+    gap:clamp(32px, calc((100vw - 1024px) * .134 + 32px), 88px);
+    padding:18px clamp(40px, calc((100vw - 1024px) * .24 + 40px), 140px);
+    background:#fff;border-radius:0 0 16px 16px;filter:drop-shadow(0 4px 10px rgba(38,48,61,.15))}
+  .fa-dh__start{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:24px}
+  .fa-dh__end{flex:1 1 0;min-width:0;height:40px;display:flex;align-items:center;justify-content:flex-end}
+  .fa-dh__logo{flex:none;width:147px;display:flex}
+  .fa-dh__logo img,.fa-dh__points img{display:block}
+  /* avatar: a 31.5 ring (1.969 stroke) centred in its 42 box */
+  .fa-dh__avatar{flex:none;position:relative;width:31.5px;height:31.5px;margin:5.25px;padding:0;box-sizing:border-box;
+    border:1.969px solid var(--ds-blue);border-radius:32.484px;background:#fff;cursor:pointer}
+  .fa-dh__avatar img{position:absolute;left:3.31px;top:7.87px}
+  /* the 42px divider is drawn horizontal in the file and stood on its end */
+  .fa-dh__rule{align-self:stretch;width:0;position:relative;flex:none}
+  .fa-dh__rule img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
+  .fa-dh__points{display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;
+    color:var(--ds-blue);font:400 16px/20px var(--ds-font)}
+  .fa-dh__points b{font-weight:600;line-height:16px;text-decoration:underline;text-underline-position:from-font}
+  .fa-dh__menu{width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+  .fa-dh__menu span{position:relative;display:block;width:31.5px;height:21px}
+  .fa-dh__menu img{position:absolute;left:0;bottom:0}
+  /* the tongue and the orb hang under the bar, 2.5px left of centre as drawn */
+  .fa-dh__notch{position:absolute;z-index:3;top:78px;left:calc(50% - 2.5px);transform:translateX(-50%);
+    width:240.997px;height:78.788px;pointer-events:none}
+  .fa-dh__union{position:absolute;left:.58px;top:0;width:297.33px;height:78.892px;
+    display:flex;align-items:center;justify-content:center}
+  .fa-dh__union img{flex:none;transform:rotate(90deg)}
+  .fa-dh__orb{position:absolute;left:91.04px;top:13px;width:55px;height:55px;padding:0;border:0;
+    border-radius:37.206px;pointer-events:auto;cursor:pointer;
+    background:#fff url("../assets/orb.png") center / cover no-repeat;
+    box-shadow:0 1.618px 12.294px rgba(136,73,234,.5), inset 0 -1.618px 61.794px rgba(27,94,206,.11);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .fa-dh__orb:active{transform:scale(.94)}
+  /* the soft bloom behind the tongue: a 314 × 170.57 box whose art bleeds 37.37% / 20.3% out */
+  .fa-dh__glow{position:absolute;z-index:1;top:-66.74px;left:calc(50% - 215.24px);
+    width:441.492px;height:298.06px;max-width:none;pointer-events:none}
+
+}
+/* ---------- footer (from pov-reels) ---------- */
+.foot{position:relative;z-index:1}
+.foot{--pf:'Ploni',system-ui,sans-serif;background:#F4F7FD;padding:40px 16px;
+ display:flex;flex-direction:column;gap:40px;color:var(--ink);font-family:var(--pf)}
+.foot a{text-decoration:none;color:inherit}
+.foot__groups{display:flex;flex-direction:column;gap:32px}
+.foot__group{display:flex;flex-direction:column;text-align:right}
+.foot__group h4,.foot__group > a,.foot__note,.foot__legal{text-box:trim-both cap alphabetic}
+.foot__group h4{margin:0;padding:16px 20px;font:600 18px/normal var(--pf)}
+.foot__group > a{display:block;padding:12px 20px;font:400 18px/normal var(--pf)}
+.foot__note{margin:0;padding:2px 20px;font:400 14px/18px var(--pf);color:#363636}
+.foot__note span{display:block;width:227px}
+.foot__social{display:flex;gap:16px;padding:12px 20px}
+.foot__social a{flex:none;transition:transform .2s var(--ease)}
+.foot__social a:active{transform:scale(.92)}
+.foot__social img{display:block;width:40px;height:40px}
+.foot__rule{display:block;width:100%;height:1px}
+.foot__legal{margin:0 auto;width:338px;max-width:100%;text-align:center;
+ font:400 16px/16px var(--pf)}
+@media (min-width:1024px){
+  .foot{padding:64px var(--gutter) 40px}
+  .foot__groups{flex-direction:row;gap:clamp(48px,8vw,120px)}
+  .foot__legal{width:auto;max-width:900px}
+}
+
+/* ===== 18.10: the Dream Store banner: dark, cinematic, POV films changing like stories (the store's own reels) ===== */
+.dx{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:28px;min-height:560px;color:#fff;text-decoration:none;background:#06070F;
+  box-shadow:0 24px 60px rgba(58,26,124,.35)}
+.dx__film,.dx__film video{position:absolute;inset:0;width:100%;height:100%}
+.dx__film{z-index:-2}
+.dx__film video{object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s ease,transform 6s ease}
+.dx__film video.on{opacity:1;transform:scale(1)}
+.dx__shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,rgba(6,7,16,.96) 0%,rgba(6,7,16,.72) 38%,rgba(6,7,16,.12) 70%,rgba(6,7,16,.35) 100%),
+             radial-gradient(60% 40% at 100% 100%,rgba(246,61,228,.35),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(27,94,206,.4),transparent 70%)}
+.dx__bars{position:absolute;top:14px;inset-inline:16px;display:flex;gap:6px}
+.dx__bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.dx__bars b{display:block;height:100%;width:0;background:#fff}
+.dx__bars i.done b{width:100%}
+.dx__bars i.on b{animation:dxFill 5s linear forwards}
+@keyframes dxFill{to{width:100%}}
+.dx__in{position:absolute;inset:auto 0 0 0;padding:0 20px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.dx__tag{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;font:700 11px/1 var(--ds-font-btn);letter-spacing:.06em;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dx__spk{width:12px;height:12px;background:linear-gradient(90deg,#C6D8FF,#E4D0FF 50%,#FFC8F8);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 5Q11.53 12.47 19 14Q11.53 15.53 10 23Q8.47 15.53 1 14Q8.47 12.47 10 5ZM19 .5Q19.77 4.23 23.5 5Q19.77 5.77 19 9.5Q18.23 5.77 14.5 5Q18.23 4.23 19 .5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 5Q11.53 12.47 19 14Q11.53 15.53 10 23Q8.47 15.53 1 14Q8.47 12.47 10 5ZM19 .5Q19.77 4.23 23.5 5Q19.77 5.77 19 9.5Q18.23 5.77 14.5 5Q18.23 4.23 19 .5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.dx__h{margin:0;font:300 38px/1.05 'Ploni',var(--ds-font-btn)}
+.dx__h b{display:block;font-weight:700;background:linear-gradient(90deg,#9DBBFF 0%,#D2B4FF 50%,#FFB2F2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dx__sub{margin:0;max-width:30em;font:400 15px/1.45 var(--ds-font);color:rgba(255,255,255,.82)}
+.dx__nows{position:relative;width:100%;height:44px}
+.dx__now{position:absolute;inset:0;margin:0;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.dx__now.on{opacity:1;transform:none}
+.dx__lg{display:flex;gap:6px;align-items:center}
+.dx__lg img{height:30px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.dx__now b{font:700 18px/1 var(--ds-font)}
+.dx__now small{font:400 13px/1 var(--ds-font);color:rgba(255,255,255,.7)}
+.dx__go{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:26px;background:#fff;color:var(--ds-blue);
+  font:700 17px/1 var(--ds-font-btn);box-shadow:0 10px 30px rgba(130,74,234,.45);transition:transform .2s}
+.dx__go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dx:hover .dx__go{transform:translateY(-2px)}
+@media (min-width:1024px){
+  .dx{min-height:520px;border-radius:36px}
+  .dx__shade{background:linear-gradient(to left,rgba(6,7,16,.94) 0%,rgba(6,7,16,.7) 36%,rgba(6,7,16,.08) 70%),
+     radial-gradient(40% 60% at 100% 100%,rgba(246,61,228,.35),transparent 70%),radial-gradient(40% 60% at 100% 0%,rgba(27,94,206,.4),transparent 70%)}
+  .dx__bars{inset-inline-start:56px;inset-inline-end:auto;width:280px;top:32px}
+  .dx__in{inset:0 0 0 auto;width:min(660px,52%);padding:56px 56px 52px;justify-content:center;gap:16px}
+  .dx__h{font-size:64px}
+  .dx__sub{font-size:18px}
+  .dx__go{width:auto;padding:0 34px;height:56px;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){ .dx__film video,.dx__now{transition:none} .dx__bars i.on b{animation:none;width:100%} }
+/* 18.10: "חדש ב־FlyAll" stands out: its own bright gradient badge, with a soft glow that breathes */
+.dx__badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dx__new{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:999px;background:var(--ds-gradient);color:#fff;
+  font:800 14px/1 var(--ds-font-btn);box-shadow:0 0 0 0 rgba(246,61,228,.55);animation:dxGlow 2.4s ease-in-out infinite}
+.dx__new .dx__spk{background:#fff}
+@keyframes dxGlow{0%,100%{box-shadow:0 0 0 0 rgba(246,61,228,.5),0 8px 22px rgba(130,74,234,.45)}50%{box-shadow:0 0 0 8px rgba(246,61,228,0),0 8px 22px rgba(130,74,234,.6)}}
+@media (prefers-reduced-motion:reduce){ .dx__new{animation:none} }
+@media (min-width:1024px){ .dx__new{height:36px;font-size:16px;padding:0 16px} }
+/* 18.10: the message in one read: "new in FlyAll" as an eyebrow, the store's name as the headline, the promise under it */
+.dx__eye{margin:0;display:inline-flex;align-items:center;gap:8px;font:800 15px/1 var(--ds-font-btn);letter-spacing:.02em;
+  background:linear-gradient(90deg,#9DBBFF,#D2B4FF 50%,#FFB2F2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dx__mark{display:block;text-align:right;font:700 46px/1 'Ploni',var(--ds-font-btn);color:#fff;letter-spacing:-.01em}
+.dx__h b{margin-top:8px;font:400 26px/1.15 'Ploni',var(--ds-font-btn)}
+@media (min-width:1024px){ .dx__eye{font-size:18px} .dx__mark{font-size:84px} .dx__h b{font-size:36px;margin-top:10px} }
+/* 18.10: sound on demand: a round glass button; each story brings its own track (Mixkit, free licence) */
+.dx__snd{position:absolute;z-index:3;top:28px;inset-inline-end:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dx__snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dx__snd .on,.dx__snd[aria-pressed="true"] .off{display:none}
+.dx__snd[aria-pressed="true"] .on{display:block}
+.dx__snd[aria-pressed="false"]::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:dxPing 2s ease-out infinite}
+@keyframes dxPing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){ .dx__snd::after{animation:none} }
+@media (min-width:1024px){ .dx__snd{top:24px;inset-inline-end:28px;width:46px;height:46px} }

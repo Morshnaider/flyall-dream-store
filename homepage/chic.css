@@ -1,0 +1,56 @@
+/* Fly Fashion: the first screen becomes a magazine cover. Black page, the masthead behind the planet the way a cover star stands in front of it, tall photographs.
+   No catwalk, flashes, silk or needles: Mor rejected those. The planet itself does not change. The same in every look, so it comes last. */
+.mast{display:none}
+#offer{transition:background-color .5s}
+body.is-chic #offer#offer{background:#0B0B0D}
+.is-chic .say :is(h1,h1 b,.lead){background:none!important;color:#fff!important}
+
+/* header, until the page moves under it */
+.is-chic .fa-header:not(.glass){--fa-ink:#fff;color:#fff}
+.is-chic .fa-header:not(.glass)::before{opacity:0}
+.is-chic .fa-header:not(.glass) :is(.lk,.fa-points__value,.fa-dh__points,.fa-points){color:#fff}
+.is-chic .fa-header:not(.glass) :is(.fa-logo,.fa-dh__logo img,.fa-dh__points img){filter:brightness(0) invert(1)}
+.is-chic .fa-header:not(.glass) :is(.fa-join,.fa-dh__in,.fa-dh__avatar){border-color:rgba(255,255,255,.6);background:none;color:#fff}
+
+body.is-chic #offer#offer .ask{border:0;background:#1D1D21;box-shadow:none}
+body.is-chic #offer .ask input{color:#fff}body.is-chic #offer .ask input::placeholder{color:#B4B4BC}
+body.is-chic #offer .her :is(span,svg){color:#fff}
+body.is-chic #offer#offer .chips :is(button,a){background:#1D1D21;color:#fff;box-shadow:none}
+body.is-chic #offer#offer .chips .i{color:#fff}
+body.is-chic #offer#offer .chips :is(button,a)[aria-pressed=true]{background:#fff;color:#0B0B0D}body.is-chic #offer#offer .chips [aria-pressed=true] .i{color:#0B0B0D}
+
+/* the cover */
+body.is-chic .world:not([style*=hidden]){container-type:inline-size}
+body.is-chic:not(.is-far) .world{margin-top:54px}
+body.is-chic .world::before{display:none}
+body.is-chic .mast{display:block;position:absolute;left:50%;top:-50px;margin:0;transform:translateX(-50%);color:#fff;font:400 21.2cqw/.8 'Didot','Bodoni 72','Bodoni MT','Playfair Display',Georgia,serif;letter-spacing:-.015em;white-space:nowrap;pointer-events:none;animation:mast .9s var(--ease)}
+@keyframes mast{from{opacity:0;transform:translate(-50%,46%)}}
+body.is-chic :is(#offer[data-mode=place],#offer[data-mode=sol]) .mast,body.is-far .mast{display:none}
+body.is-chic.is-far-on .world:not([style*=hidden]){background:#0B0B0D}
+
+/* the stories */
+body.is-chic #offer#offer .pan:has(.p-set:not([hidden])){margin-top:0;padding:0;background:none;box-shadow:none;color:#fff}
+body.is-chic .p-set h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.is-chic .p-by{margin:14px 0 18px;color:#fff;font:300 22px/1.2 var(--pf)}
+body.is-chic .p-set .p-wait{margin-top:-10px;color:#B4B4BC}
+body.is-chic .p-set .cards{gap:10px;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter);scroll-snap-type:x proximity;scroll-padding:0 var(--gutter)}
+body.is-chic .p-set .cards button{position:relative;width:244px;height:350px;padding:0 18px 18px;justify-content:flex-end;overflow:hidden;border-radius:4px;background:#1D1D21;color:#fff;scroll-snap-align:start}
+body.is-chic .p-set .cards img{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;transition:opacity .4s,transform 1.2s var(--ease)}
+body.is-chic .p-set .cards button::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82) 82%)}
+body.is-chic .p-set .cards :is(b,small,em){position:relative;z-index:1}
+body.is-chic .p-set .cards b{font:300 32px/1 var(--pf);letter-spacing:-.01em}
+body.is-chic .p-set .cards small{margin-top:8px;font-size:15px;color:#fff}
+body.is-chic .p-set .cards em{margin-top:4px;font-size:17px}body.is-chic .p-set .cards em i{display:inline;margin:0 5px 0 0;font-size:15px;color:#fff}
+@media(hover:hover){body.is-chic .p-set .cards button:hover img{transform:scale(1.04)}}
+body.is-chic .p-club{margin-top:22px;padding:18px 0 0;border-top:1px solid #34343A;border-radius:0;background:none}
+body.is-chic .p-club b{font-size:18px}body.is-chic .p-club small{font-size:15px;color:#B4B4BC}
+body.is-chic #offer .p-club button{height:46px;padding:0 22px;border-radius:23px;background:#fff;color:#0B0B0D}body.is-chic #offer .p-club [aria-pressed=true]{background:#34343A;color:#fff}
+body.is-chic #offer#offer{padding-bottom:40px;margin-bottom:var(--gap)}
+@media (min-width:1024px){
+  body.is-chic:not(.is-far) .world{margin-top:74px;height:clamp(480px,70svh,690px)}body.is-chic .mast{top:-70px}
+  body.is-chic .p-set .cards{margin:0;padding:0}body.is-chic .p-set .cards button{width:auto;flex:1 1 0;min-width:0;height:300px;padding:0 14px 14px}body.is-chic .p-set .cards b{font-size:24px}
+}
+/* the planet stands in front of the masthead, and the way back keeps off its last letter */
+body.is-chic .mast{top:-36px}body.is-chic:not(.is-far) #offer[data-mode=set] .out{top:64px}
+.is-chic .fa-header.glass::before{background:rgba(255,255,255,.94)}
+@media (min-width:1024px){body.is-chic .mast{top:-46px}body.is-chic:not(.is-far) #offer[data-mode=set] .out{top:auto;bottom:24px;left:0}}
