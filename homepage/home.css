@@ -531,7 +531,7 @@ body.is-far-on .world:not([style*=hidden]){background:radial-gradient(90% 60% at
 body.is-far .lot{left:50%;right:auto;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%)}
 
 /* the colourful look on white (demo bar): only the page itself loses its colour; cards, buttons and the planet keep theirs */
-body.is-white,.is-white :is(#offer,.top,.ft){background:#fff}.is-white .ft{border-top:1px solid #ECECF3}
+body.is-white,.is-white :is(#offer,.ft),.is-white:not(.is-fan) .top{background:#fff}   /* fashion keeps its dark photo top */.is-white .ft{border-top:1px solid #ECECF3}
 body.is-white.is-far-on .world:not([style*=hidden]){background:#fff}
 
 /* --- the calm entrance, the one that opens first (Mor, 16.12.2026: the first screen felt like too much at once). One sentence, one picture, one thing to move:
