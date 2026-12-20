@@ -19,9 +19,10 @@
 /* line icons in the thin gradient */
 .is-thin .tk-add .tk-ic{stroke:url(#thin-g);stroke-width:1.4}
 
-/* the soft background of the Dream Store's "הכרטיס שלכם" card (.lcl__box): pink glow top right, blue bottom left (Mor, 20.12.2026) */
-.is-thin{--thin-bg:radial-gradient(80% 70% at 100% 0%,#FBEAF8,transparent 70%),radial-gradient(80% 70% at 0% 100%,#E8F0FF,transparent 70%),#fff}
-.is-thin .search,.is-thin .tk-add{background:var(--thin-bg);border:1px solid #EEEAF6}
-.is-thin .x-card:has(.x-ico){background:radial-gradient(80% 70% at 100% 0%,#FBEAF8,transparent 70%) padding-box,radial-gradient(80% 70% at 0% 100%,#E8F0FF,transparent 70%) padding-box,linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box}
-.is-thin .x-card:has(.x-ico)::after{display:none}   /* the photo tiles' dark shade, grey on white */
-.is-thin .x-card:has(.x-ico) .x-bar{background:rgba(255,255,255,.72)}
+/* the photo tiles' dark shade turns grey on a white tile */
+.is-thin .x-card:has(.x-ico)::after{display:none}
+
+/* the page background: the soft glow of the Dream Store's "הכרטיס שלכם" card (.lcl__box), pink top right and blue
+   bottom left, fixed to the screen so it stays behind the whole page as it scrolls (Mor, 20.12.2026) */
+.is-thin::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80% 70% at 100% 0%,#FBEAF8,transparent 70%),radial-gradient(80% 70% at 0% 100%,#E8F0FF,transparent 70%),#fff}
+.is-white.is-thin :is(#offer,.top,.ft){background:transparent}
