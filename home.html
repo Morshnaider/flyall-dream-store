@@ -450,7 +450,7 @@ document.addEventListener('click', function (e) {
 }
 
 /* ============================================================
-   FLYALL HOME (a static copy of the live homepage, 18.10), with the Dream Store banner in the slot the
+   FLYALL HOME (a static copy of the live homepage, 18.10), with the Allstars by Flyall banner in the slot the
    Christmas-markets banner holds today. Images load from flyall.co.il; nothing here searches or books.
    ============================================================ */
 *{box-sizing:border-box}
@@ -479,7 +479,7 @@ a{color:inherit}
 .search .f.dark{color:var(--ds-black);font-weight:600}
 .search .go{display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:16px;border-radius:25px;background:var(--ds-gradient);color:#fff;font:700 17px/1 var(--ds-font-btn)}
 
-/* ===== the Dream Store banner, in the Braze banner's own layout ("fa") ===== */
+/* ===== the Allstars by Flyall banner, in the Braze banner's own layout ("fa") ===== */
 .dsb{display:flex;align-items:center;width:100%;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--ds-black);
   background:linear-gradient(100deg,#FFFFFF 0%,#FBF9FF 45%,#F1EAFF 100%);box-shadow:0 10px 30px rgba(58,26,124,.08)}
 .dsb__copy{flex:1 1 54%;padding:28px 44px 28px 16px;text-align:right}
@@ -593,7 +593,7 @@ a{color:inherit}
 .fa-join,.fa-dh__join{display:none}
 .search .go,.dsb,.deal{text-decoration:none}
 
-/* ===== 18.10: the Dream Store banner: dark, cinematic, POV films changing like stories (the store's own reels) ===== */
+/* ===== 18.10: the Allstars by Flyall banner: dark, cinematic, POV films changing like stories (the store's own reels) ===== */
 .dx{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:28px;min-height:560px;color:#fff;text-decoration:none;background:#06070F;
   box-shadow:0 24px 60px rgba(58,26,124,.35)}
 .dx__film,.dx__film video{position:absolute;inset:0;width:100%;height:100%}
@@ -649,6 +649,7 @@ a{color:inherit}
 /* 18.10: the message in one read: "new in FlyAll" as an eyebrow, the store's name as the headline, the promise under it */
 .dx__eye{margin:0;display:inline-flex;align-items:center;gap:8px;font:800 15px/1 var(--ds-font-btn);letter-spacing:.02em;
   background:linear-gradient(90deg,#9DBBFF,#D2B4FF 50%,#FFB2F2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dx__mark small{display:block;margin-top:6px;font-size:.36em;font-weight:600;opacity:.85}
 .dx__mark{display:block;text-align:right;font:700 46px/1 'Ploni',var(--ds-font-btn);color:#fff;letter-spacing:-.01em}
 .dx__h b{margin-top:8px;font:400 26px/1.15 'Ploni',var(--ds-font-btn)}
 @media (min-width:1024px){ .dx__eye{font-size:18px} .dx__mark{font-size:84px} .dx__h b{font-size:36px;margin-top:10px} }
@@ -717,7 +718,7 @@ a{color:inherit}
 
       <a class="fa-join" href="#join">הצטרף ל-FlyAll</a>
       <a class="fa-points" href="#points">
-        <span class="fa-sr">יתרת הנקודות שלי:</span>
+        <span class="fa-sr">יתרת כסף Flyall שלי:</span>
         <span class="fa-points__value">2,000</span>
         <svg class="fa-points__coins" viewBox="86.625 25.125 18.75 13.75" aria-hidden="true"
              xmlns="http://www.w3.org/2000/svg"><path d="M100.375 28.9977V28.5625C100.375 26.6031 97.4195 25.125 93.5 25.125C89.5805 25.125 86.625 26.6031 86.625 28.5625V31.6875C86.625 33.3195 88.6758 34.6164 91.625 35.0047V35.4375C91.625 37.3969 94.5805 38.875 98.5 38.875C102.42 38.875 105.375 37.3969 105.375 35.4375V32.3125C105.375 30.6953 103.389 29.3969 100.375 28.9977ZM104.125 32.3125C104.125 33.3453 101.72 34.5 98.5 34.5C98.2086 34.5 97.9195 34.4898 97.6344 34.4711C99.3195 33.857 100.375 32.8594 100.375 31.6875V30.2609C102.709 30.6086 104.125 31.5523 104.125 32.3125ZM91.625 33.7383V31.8797C92.2467 31.9607 92.873 32.0009 93.5 32C94.127 32.0009 94.7533 31.9607 95.375 31.8797V33.7383C94.7542 33.83 94.1275 33.8757 93.5 33.875C92.8725 33.8757 92.2458 33.83 91.625 33.7383ZM99.125 30.5883V31.6875C99.125 32.343 98.1555 33.0469 96.625 33.4742V31.6484C97.6336 31.4039 98.4875 31.0398 99.125 30.5883ZM93.5 26.375C96.7195 26.375 99.125 27.5297 99.125 28.5625C99.125 29.5953 96.7195 30.75 93.5 30.75C90.2805 30.75 87.875 29.5953 87.875 28.5625C87.875 27.5297 90.2805 26.375 93.5 26.375ZM87.875 31.6875V30.5883C88.5125 31.0398 89.3664 31.4039 90.375 31.6484V33.4742C88.8445 33.0469 87.875 32.343 87.875 31.6875ZM92.875 35.4375V35.1117C93.0805 35.1195 93.2883 35.125 93.5 35.125C93.8031 35.125 94.0992 35.1148 94.3898 35.0977C94.7127 35.2132 95.0416 35.3113 95.375 35.3914V37.2242C93.8445 36.7969 92.875 36.093 92.875 35.4375ZM96.625 37.4883V35.625C97.2465 35.7085 97.8729 35.7503 98.5 35.75C99.127 35.7509 99.7533 35.7107 100.375 35.6297V37.4883C99.1316 37.6706 97.8684 37.6706 96.625 37.4883ZM101.625 37.2242V35.3984C102.634 35.1539 103.488 34.7898 104.125 34.3383V35.4375C104.125 36.093 103.155 36.7969 101.625 37.2242Z"/></svg>
@@ -771,7 +772,7 @@ a{color:inherit}
         <span class="fa-dh__rule" aria-hidden="true"><img src="assets/header-desktop/divider.svg" width="42" height="1" alt=""></span>
         <a class="fa-dh__join" href="#join">הצטרפות לכרטיס FlyAll</a>
         <a class="fa-dh__points" href="#points">
-          <span dir="rtl">ענת, יש לך <b>2,000 נקודות</b> שמחכות לך</span>
+          <span dir="rtl">ענת, יש לך <b>2,000 כסף Flyall</b> שמחכים לך</span>
           <img src="assets/header-desktop/coins.svg" width="32" height="32" alt="">
         </a>
       </div>
@@ -792,7 +793,7 @@ a{color:inherit}
 
 </header>
 <script>
-/* the points left after a booking in this visit (as on the Dream Store pages) */
+/* the points left after a booking in this visit (as on the Allstars by Flyall pages) */
 (function(){ try { var left = sessionStorage.getItem('flyall-left'); if (left === null) return; var n = (+left).toLocaleString('en-US');
   document.querySelectorAll('.fa-points__value').forEach(function(e){ e.textContent = n; });
   document.querySelectorAll('.fa-dh__points b').forEach(function(b){ b.innerHTML = b.innerHTML.replace(/\d[\d,]*/, n); }); } catch (e) {} })();
@@ -811,19 +812,19 @@ a{color:inherit}
     <a class="go" href="#">חיפוש מלון בחו״ל</a>
   </div>
 
-  <!-- 18.10: the Dream Store banner, in the slot of today's Christmas-markets banner: the store's own language,
+  <!-- 18.10: the Allstars by Flyall banner, in the slot of today's Christmas-markets banner: the store's own language,
        POV films that change like stories, the dream's name on them, and the way in -->
   <div class="wrap">
-    <a class="dx" href="pov-reels-v2.html" aria-label="Dream Store · חבילות חלום">
+    <a class="dx" href="pov-reels-v2.html" aria-label="Allstars by Flyall · חבילות חלום">
       <div class="dx__film" aria-hidden="true"><video class="dx__v on" muted loop playsinline preload="auto" poster="assets/posters/0_Concert_Crowd_720x1280.jpg" data-src="POV%20Videos/0_Concert_Crowd_720x1280.mp4"></video><video class="dx__v" muted loop playsinline preload="none" poster="assets/posters/0_Football_Soccer_720x1280.jpg" data-src="POV%20Videos/0_Football_Soccer_720x1280.mp4"></video><video class="dx__v" muted loop playsinline preload="none" poster="assets/posters/0_Festival_Music_Festival_720x1280.jpg" data-src="POV%20Videos/0_Festival_Music_Festival_720x1280.mp4"></video></div>
       <div class="dx__shade" aria-hidden="true"></div>
       <div class="dx__bars" aria-hidden="true"><i class="on"><b></b></i><i><b></b></i><i><b></b></i></div>
       <div class="dx__in">
         <p class="dx__eye"><i class="dx__spk"></i>חדש ב־<bdi>FlyAll</bdi></p>
-        <h3 class="dx__h"><span class="dx__mark" dir="ltr">Dream Store</span><b>החלום הבא שלכם כבר כאן.</b></h3>
-        <p class="dx__sub">הופעות, משחקים ופסטיבלים בחו״ל, עם טיסה ומלון. משלמים היום רק 20%, ואת השאר בנקודות.</p>
+        <h3 class="dx__h"><span class="dx__mark" dir="ltr">Allstars<small>by Flyall</small></span><b>החלום הבא שלכם כבר כאן.</b></h3>
+        <p class="dx__sub">הופעות, משחקים ופסטיבלים בחו״ל, עם טיסה ומלון. משלמים היום רק 20%, ואת השאר בכסף Flyall.</p>
         <div class="dx__nows" aria-live="polite"><p class="dx__now on"><span class="dx__lg"><img src="assets/logos/celine-dion.png" alt=""></span><b>סלין דיון</b><small>פריז · מאי 2027</small></p><p class="dx__now"><span class="dx__lg"><img src="assets/logos/barcelona.png" alt=""><img src="assets/logos/real-madrid.png" alt=""></span><b>אל קלאסיקו</b><small>מדריד · מאי 2027</small></p><p class="dx__now"><span class="dx__lg"><img src="assets/logos/tomorrowland.png" alt=""></span><b>Tomorrowland</b><small>בלגיה · יולי 2027</small></p></div>
-        <span class="dx__go">לחנות החלומות<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+        <span class="dx__go">ל־<bdi>Allstars</bdi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
       </div>
     </a>
   </div>
@@ -859,9 +860,9 @@ a{color:inherit}
   <section class="wrap" aria-labelledby="deals-h">
     <h2 class="sec-h" id="deals-h">המבצעים הכי חמים של החודש</h2>
     <div class="deals">
-      <a class="deal" href="pov-reels-v2.html"><img class="deal__img" src="https://flyall.co.il/uploads/CELINDION_2027_fcdd226dbd.png" alt=""><img class="deal__ic" src="https://flyall.co.il/uploads/34891_Fly_All_icon_36px_06_2_e16baeaeb9.svg" alt=""><h3>חבילות חוויה</h3><p>הופעות, משחקים, סקי ועוד חוויות בלתי נשכחות! לקוחות הכרטיס - נהנים מרכישה בנקודות</p><span>לכל חבילות החוויה</span></a>
-      <a class="deal" href="#"><img class="deal__img" src="https://flyall.co.il/uploads/new_york_300x233_b870a6c401.svg" alt=""><img class="deal__ic" src="https://flyall.co.il/uploads/card_3_flights_7d2578194f.svg" alt=""><h3>טיסות ב 999$</h3><p>טיסות לבנגקוק וניו-יורק רק ב999$ לקוחות הכרטיס - נהנים מרכישה בנקודות</p><span>לרכישת טיסה</span></a>
-      <a class="deal" href="#"><img class="deal__img" src="https://flyall.co.il/uploads/tomorrowland_thailand_300x233_1_67e13faef8.svg" alt=""><img class="deal__ic" src="https://flyall.co.il/uploads/34891_Fly_All_icon_36px_04_5_0f5fcad977.svg" alt=""><h3>טומורולנד תאילנד</h3><p>המהפכה האלקטרונית מגיעה לאסיה! לקוחות הכרטיס - נהנים מרכישה בנקודות</p><span>לרכישת כרטיסים</span></a>
+      <a class="deal" href="pov-reels-v2.html"><img class="deal__img" src="https://flyall.co.il/uploads/CELINDION_2027_fcdd226dbd.png" alt=""><img class="deal__ic" src="https://flyall.co.il/uploads/34891_Fly_All_icon_36px_06_2_e16baeaeb9.svg" alt=""><h3>חבילות חוויה</h3><p>הופעות, משחקים, סקי ועוד חוויות בלתי נשכחות! לקוחות הכרטיס - נהנים מרכישה בכסף Flyall</p><span>לכל חבילות החוויה</span></a>
+      <a class="deal" href="#"><img class="deal__img" src="https://flyall.co.il/uploads/new_york_300x233_b870a6c401.svg" alt=""><img class="deal__ic" src="https://flyall.co.il/uploads/card_3_flights_7d2578194f.svg" alt=""><h3>טיסות ב 999$</h3><p>טיסות לבנגקוק וניו-יורק רק ב999$ לקוחות הכרטיס - נהנים מרכישה בכסף Flyall</p><span>לרכישת טיסה</span></a>
+      <a class="deal" href="#"><img class="deal__img" src="https://flyall.co.il/uploads/tomorrowland_thailand_300x233_1_67e13faef8.svg" alt=""><img class="deal__ic" src="https://flyall.co.il/uploads/34891_Fly_All_icon_36px_04_5_0f5fcad977.svg" alt=""><h3>טומורולנד תאילנד</h3><p>המהפכה האלקטרונית מגיעה לאסיה! לקוחות הכרטיס - נהנים מרכישה בכסף Flyall</p><span>לרכישת כרטיסים</span></a>
       <a class="deal" href="#"><img class="deal__img" src="https://flyall.co.il/uploads/Twilight_Alpine_Christmas_Cabin_01f7cb22b3.png" alt=""><img class="deal__ic" src="https://flyall.co.il/uploads/card_1_dream_store_bd5a0bd928.svg" alt=""><h3>שווקי כריסמס 2026</h3><p>את חופשת שווקי הכריסמס הקרובה רוכשים בכסף שכבר צברתם!</p><span>לפרטים נוספים</span></a>
     </div>
   </section>
@@ -875,7 +876,7 @@ a{color:inherit}
 
   <section class="wrap faq" aria-labelledby="faq-h">
     <h2 id="faq-h">על FlyAll</h2>
-    <details><summary>מי זו בעצם FlyAll?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>מי יכול להזמין דרך FlyAll?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>איך מצטרפים למועדון FlyAll?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>איך צוברים נקודות?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>איך מממשים את הנקודות שצברתי?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>מי זו סול סוכנת הAI?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details>
+    <details><summary>מי זו בעצם FlyAll?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>מי יכול להזמין דרך FlyAll?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>איך מצטרפים למועדון FlyAll?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>איך צוברים כסף Flyall?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>איך מממשים את כסף Flyall שצברתי?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details><details><summary>מי זו סול סוכנת הAI?</summary><p>התשובה המלאה מופיעה באתר FlyAll.</p></details>
   </section>
 </main>
 

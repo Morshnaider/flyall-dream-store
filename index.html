@@ -72,7 +72,7 @@ body.is-guest .xp__deal .xp__dep .u-only,body:not(.is-guest) .xp__deal .xp__dep 
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dream Store — P.O.V. Arc</title>
+<title>Allstars by Flyall — P.O.V. Arc</title>
 <style>
 
 /* ---- brand face ---- */
@@ -1768,7 +1768,7 @@ html[data-points="enough"] .pts-earn,html:not([data-points="enough"]) .pts-enoug
 
 /* for now the header has no tongue and orb under it */
 .fa-header__notch,.fa-header__decor,.fa-dh__notch,.fa-dh__orb,.fa-dh__glow{display:none!important}
-/* the add-ons heading without the "1 נק׳ = ₪1" chip under it */
+/* the add-ons heading without the "כל 1 כסף Flyall שווה ₪1" chip under it */
 .perks__wallet{display:none!important}
 
 /* points first, the shekel value after them, small and in brackets */
@@ -2184,7 +2184,7 @@ body.xds--open .who{display:none!important}
 .reel__detail > .xd-open{pointer-events:auto;margin-top:16px}
 html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points="enough"] .xp__deal{display:none}
 
-/* 18.10: the deposit line at the same size and weight as "יש לך 2,000 נקודות קיימות" above it */
+/* 18.10: the deposit line at the same size and weight as "יש לך 2,000 כסף Flyall" above it */
 .xp__deal .xp__dep{font:700 16px/1.25 var(--ds-font);color:#fff}
 .xp__deal .xp__dep b{font-size:16px;line-height:1.25}
 
@@ -2282,6 +2282,14 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
   .reel.how-open .reel__nav{opacity:0;pointer-events:none}
   .reel.scrolled .reel__nav{opacity:0;pointer-events:none}   /* once the detail is up, they step aside */
 }
+/* 20.12: the store's new name, Allstars by Flyall, over the page's heading */
+.ast{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:0 0 14px;font:800 22px/1 'Ploni',system-ui,sans-serif;letter-spacing:-.01em}
+.ast b{background:var(--ds-gradient,linear-gradient(90deg,#3F6FE0,#E153D8));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ast span{font:600 13px/1 'Ploni',system-ui,sans-serif;color:var(--ds-gray,#6B7080)}
+/* 20.12: the swipe-up hand in blue, so the eye goes to it */
+.reel__hint{color:#2F74F0}
+.reel__hint .rh-fill{fill:rgba(47,116,240,.22)}
+.reel__hint svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.35)) drop-shadow(0 1px 4px rgba(0,0,0,.4))}
 </style>
 </head>
 <body data-opt="D">
@@ -2341,7 +2349,7 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
 
       <a class="fa-join" href="#join">הצטרף ל-FlyAll</a>
       <a class="fa-points" href="#points">
-        <span class="fa-sr">יתרת הנקודות שלי:</span>
+        <span class="fa-sr">יתרת כסף Flyall שלי:</span>
         <span class="fa-points__value">2,000</span>
         <svg class="fa-points__coins" viewBox="86.625 25.125 18.75 13.75" aria-hidden="true"
              xmlns="http://www.w3.org/2000/svg"><path d="M100.375 28.9977V28.5625C100.375 26.6031 97.4195 25.125 93.5 25.125C89.5805 25.125 86.625 26.6031 86.625 28.5625V31.6875C86.625 33.3195 88.6758 34.6164 91.625 35.0047V35.4375C91.625 37.3969 94.5805 38.875 98.5 38.875C102.42 38.875 105.375 37.3969 105.375 35.4375V32.3125C105.375 30.6953 103.389 29.3969 100.375 28.9977ZM104.125 32.3125C104.125 33.3453 101.72 34.5 98.5 34.5C98.2086 34.5 97.9195 34.4898 97.6344 34.4711C99.3195 33.857 100.375 32.8594 100.375 31.6875V30.2609C102.709 30.6086 104.125 31.5523 104.125 32.3125ZM91.625 33.7383V31.8797C92.2467 31.9607 92.873 32.0009 93.5 32C94.127 32.0009 94.7533 31.9607 95.375 31.8797V33.7383C94.7542 33.83 94.1275 33.8757 93.5 33.875C92.8725 33.8757 92.2458 33.83 91.625 33.7383ZM99.125 30.5883V31.6875C99.125 32.343 98.1555 33.0469 96.625 33.4742V31.6484C97.6336 31.4039 98.4875 31.0398 99.125 30.5883ZM93.5 26.375C96.7195 26.375 99.125 27.5297 99.125 28.5625C99.125 29.5953 96.7195 30.75 93.5 30.75C90.2805 30.75 87.875 29.5953 87.875 28.5625C87.875 27.5297 90.2805 26.375 93.5 26.375ZM87.875 31.6875V30.5883C88.5125 31.0398 89.3664 31.4039 90.375 31.6484V33.4742C88.8445 33.0469 87.875 32.343 87.875 31.6875ZM92.875 35.4375V35.1117C93.0805 35.1195 93.2883 35.125 93.5 35.125C93.8031 35.125 94.0992 35.1148 94.3898 35.0977C94.7127 35.2132 95.0416 35.3113 95.375 35.3914V37.2242C93.8445 36.7969 92.875 36.093 92.875 35.4375ZM96.625 37.4883V35.625C97.2465 35.7085 97.8729 35.7503 98.5 35.75C99.127 35.7509 99.7533 35.7107 100.375 35.6297V37.4883C99.1316 37.6706 97.8684 37.6706 96.625 37.4883ZM101.625 37.2242V35.3984C102.634 35.1539 103.488 34.7898 104.125 34.3383V35.4375C104.125 36.093 103.155 36.7969 101.625 37.2242Z"/></svg>
@@ -2395,7 +2403,7 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
         <span class="fa-dh__rule" aria-hidden="true"><img src="assets/header-desktop/divider.svg" width="42" height="1" alt=""></span>
         <a class="fa-dh__join" href="#join">הצטרפות לכרטיס FlyAll</a>
         <a class="fa-dh__points" href="#points">
-          <span dir="rtl">ענת, יש לך <b>2,000 נקודות</b> שמחכות לך</span>
+          <span dir="rtl">ענת, יש לך <b>2,000 כסף Flyall</b> שמחכים לך</span>
           <img src="assets/header-desktop/coins.svg" width="32" height="32" alt="">
         </a>
       </div>
@@ -2490,6 +2498,7 @@ function buildArc(){
   let armed = false;               /* nothing plays behind the intro */
   const root = el('div','arc');
   const lead = el('div','lead',
+    '<p class="ast" dir="ltr"><b>Allstars</b><span>by Flyall</span></p>'+
     '<h2><span class="l0">ענת,</span><span class="l1">מה החלום</span><span class="l2">שלך <b>היום?</b></span></h2>'+
     '<p class="lead__sub">הופעות, משחקי כדורגל, חופשות וחוויות<br> שמחכות להפוך למציאות</p>'+
     '<button class="ds-btn ds-btn--primary lead__cta">גלו את כל החוויות'+ARROW+'</button>');
@@ -2743,7 +2752,7 @@ function buildAsk(){
   /* guest: the same slot invites to the card instead */
   const join = el('div','ask__join',
     '<div class="ask__card" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></div>' +
-    '<div><p><strong>החלום מתחיל בכרטיס אחד</strong>כל קנייה בכרטיס FlyAll צוברת נקודות</p>' +
+    '<div><p><strong>החלום מתחיל בכרטיס אחד</strong>כל קנייה בכרטיס FlyAll צוברת כסף Flyall</p>' +
     '<a href="#join">להצטרפות לכרטיס</a></div>');
   panel.appendChild(join);
   const deck = el('div','deck');
@@ -2754,7 +2763,7 @@ function buildAsk(){
     holder.appendChild(el('h3','', c.t));
     holder.appendChild(el('span','tile__count', c.n + ' חוויות'));
     holder.appendChild(el('div','tile__foot',
-      '<span class="tile__from">החל מ־<b>' + c.from + ' נק׳</b><small>(₪' + c.from + ')</small></span>' +
+      '<span class="tile__from">החל מ־<b>' + c.from + ' כסף Flyall / ₪</b></span>' +
       '<button class="tile__go" aria-label="לחוויות ' + c.t + '">' + ARROW + '</button>'));
     t.appendChild(holder);
     /* the whole window, arrow included, opens that world's category page */
@@ -2835,9 +2844,9 @@ function buildAsk(){
 /* ================= SECTION 4 · what else the points buy ================= */
 const PERKS = [
   { v:'assets/perks/vip-transfer.mp4',   t:'העברה VIP',      s:'לנמל התעופה',
-    money:'₪390', points:'390 נק׳' },
+    money:'₪390', points:'390' },
   { v:'assets/perks/premium-lounge.mp4', t:'טרקלין Premium', s:'נמל התעופה בן גוריון',
-    money:'₪180', points:'180 נק׳' },
+    money:'₪180', points:'180' },
 ];
 /* on desktop the rail carries on past the two films into the add-ons page:
    same items, same points, same placeholder art as addons.html */
@@ -2879,9 +2888,9 @@ function buildPerks(){
   const box = el('section','perks');
   const head = el('div','perks__head',
     '<h2><span class="ln">החופשה שלכם,</span><span class="ln"><b>עד הפרט</b></span><span class="ln"><b>האחרון</b></span></h2>' +
-    '<p class="perks__sub ln">משדרגים את הדרך אל החלום, ומשלמים בנקודות, בכסף או גם וגם.</p>');
+    '<p class="perks__sub ln">משדרגים את הדרך אל החלום, ומשלמים בכסף Flyall, ב־₪ או גם וגם.</p>');
   head.appendChild(el('p','perks__wallet',
-    '<span><i aria-hidden="true"></i>הנקודות שלכם</span><em>חוסכות לכם כסף · <b>1 נק׳ = ₪1</b></em>'));
+    '<span><i aria-hidden="true"></i>כסף Flyall שלכם</span><em>חוסך לכם כסף · <b>כל 1 כסף Flyall שווה ₪1</b></em>'));
   box.appendChild(head);
 
   const rail = el('div','perks__rail');
@@ -2890,7 +2899,7 @@ function buildPerks(){
     c.appendChild(freshVideo(d.v));
     c.appendChild(el('div','perk__wash'));
     const bar = el('div','perk__bar');
-    bar.appendChild(el('div','perk__copy','<b>'+d.t+'</b><span>'+d.points+' <small class="ils">('+d.money+')</small></span>'));
+    bar.appendChild(el('div','perk__copy','<b>'+d.t+'</b><span>'+d.points+' כסף Flyall / ₪</span>'));
     const go = el('button','perk__go', ARR_L);
     go.setAttribute('aria-label', d.t);
     bar.appendChild(go);
@@ -2912,7 +2921,7 @@ function buildPerks(){
       c.appendChild(freshVideo(d.v));
       c.appendChild(el('div','perk__wash'));
       const bar = el('div','perk__bar');
-      bar.appendChild(el('div','perk__copy','<b>'+d.t+'</b><span>'+d.pts+' נק׳ <small class="ils">(₪'+d.pts+')</small></span>'));
+      bar.appendChild(el('div','perk__copy','<b>'+d.t+'</b><span>'+d.pts+' כסף Flyall / ₪</span>'));
       const go = el('button','perk__go', ARR_L);
       go.setAttribute('aria-label', d.t);
       bar.appendChild(go);
@@ -2925,7 +2934,7 @@ function buildPerks(){
     const c = el('article','perk perk--more',
       (d.isNew ? '<span class="perk__new">חדש</span>' : '') +
       '<div class="perk__art">' + PERK_ART[d.art] + '</div>' +
-      '<div class="perk__info"><b>' + d.t + '</b><span>' + d.s + '</span><em>' + d.pts + ' נק׳ <small class="ils">(₪' + d.pts + ')</small></em></div>');
+      '<div class="perk__info"><b>' + d.t + '</b><span>' + d.s + '</span><em>' + d.pts + ' כסף Flyall / ₪</em></div>');
     c.addEventListener('click', () => { location.href = faV('addons.html'); });
     rail.appendChild(c);
   });
@@ -2994,9 +3003,9 @@ function buildPerks(){
 /* ================= THE EXPERIENCE · full-frame view ================= */
 const DATES = ['12–15 במרץ', '2–5 באפריל', '9–12 במאי'];
 const PACKS = [
-  ['בסיס',  '6,000 נק׳'],
-  ['פלוס',  '7,200 נק׳'],
-  ['VIP',   '8,500 נק׳'],
+  ['בסיס',  '6,000 כסף Flyall / ₪'],
+  ['פלוס',  '7,200 כסף Flyall / ₪'],
+  ['VIP',   '8,500 כסף Flyall / ₪'],
 ];
 /* the account's balance; shown only in the "enough points" version of the page */
 /* demo: one balance everywhere, the same 500 the lobby shows; the points switch only
@@ -3011,7 +3020,7 @@ const HAVE = (() => {
   const coins = document.querySelector('.fa-points__coins');
   return '<span class="rd__have__glint"></span>'
     + '<span class="rd__have__ic">' + (coins ? coins.outerHTML.replace('fa-points__coins', '') : '') + '</span>'
-    + '<span class="rd__have__tx"><b>יש לכם ' + ENOUGH.toLocaleString('en-US') + ' נק׳</b>'
+    + '<span class="rd__have__tx"><b>יש לכם ' + ENOUGH.toLocaleString('en-US') + ' כסף Flyall</b>'
     + '<span>מספיק לחבילת ' + pack + ', בלי לצבור עוד</span></span>'
     + '<button class="rd__have__go" type="button">לרכישה</button>';
 })();
@@ -3124,12 +3133,12 @@ const HOW = [
     p: ['חופשה, הופעה או משחק שתמיד רציתם!',
         'בוחרים מועד, מזמינים עכשיו ומשלמים אחר כך'],
     note: ['20% מקדמה', 'מהסכום הסופי, והחלום מוזמן לכם למועד שבחרתם'] },
-  { art: ART_CARD, tone: 'purple', h: 'צוברים נקודות עד לחלום',
+  { art: ART_CARD, tone: 'purple', h: 'צוברים כסף Flyall עד לחלום',
     p: ['משתמשים בכרטיס אשראי FlyAll וצוברים',
-        'נקודות עד המועד שנקבע'],
-    note: ['1 נקודה = 1₪', 'כמה שיותר נקודות, ככה פחות כסף בסוף'] },
+        'כסף Flyall עד המועד שנקבע'],
+    note: ['כל 1 כסף Flyall שווה ₪1', 'כמה שיותר כסף Flyall, ככה פחות משלמים מהכיס בסוף'] },
   { art: ART_FLY,  tone: 'magenta', h: 'משלימים את היתרה ומגשימים',
-    p: ['משלימים את היתרה בנקודות, בכסף או גם וגם,',
+    p: ['משלימים את היתרה בכסף Flyall, ב־₪ או גם וגם,',
         'ויוצאים להגשים את החלום'],
     note: ['עד חודשיים לפני המועד', 'מסיימים את התשלום, והחופשה מתחילה'],
     cta: 'יוצאים לדרך' },   /* 18.10: no dates picked yet, so this leads to them, not to a purchase */
@@ -3269,8 +3278,8 @@ function xmeHTML(d){
   return '<div class="xme"><span class="xme__ring" aria-hidden="true"><svg viewBox="0 0 92 92"><defs><linearGradient id="xmeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B5ECE"/><stop offset=".5" stop-color="#824AEA"/><stop offset="1" stop-color="#F63DE4"/></linearGradient></defs>'
     + '<circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - k)) + '"/></svg>'
     + '<b class="xme__n">' + Math.round(k * 100) + '%</b></span>'
-    + '<span class="xme__tx"><b>יש לכם <span>' + nfmt(BALANCE) + '</span> נקודות קיימות</b><small>נשאר לכם לצבור עוד <em>' + nfmt(Math.max(0, price - BALANCE)) + '</em> נקודות, וכל החלום מכוסה</small><small class="xme__pp">לאדם בחדר זוגי</small></span>'
-    + '<button class="xme__calc" type="button" aria-label="מחשבון נקודות" title="מחשבון נקודות"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button></div>';
+    + '<span class="xme__tx"><b>יש לכם <span>' + nfmt(BALANCE) + '</span> כסף Flyall</b><small>נשאר לכם לצבור עוד <em>' + nfmt(Math.max(0, price - BALANCE)) + '</em> כסף Flyall, וכל החלום מכוסה</small><small class="xme__pp">לאדם בחדר זוגי</small></span>'
+    + '<button class="xme__calc" type="button" aria-label="מחשבון כסף Flyall" title="מחשבון כסף Flyall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button></div>';
 }
 /* E1 (18.10): the points card's calculator opens the booking flow's popup ("עד ההופעה"), measured against the card's dream.
    demo numbers as in the flow: the show is 7 months away, a point per ₪10 */
@@ -3288,18 +3297,18 @@ function dreamCalc(price, kind = 'ההופעה', CALC_MONTHS = 6){   /* kind: ה
   const scrim = el('div', 'cc-scrim');
   const cc = el('div', 'cc cc--cal',
       '<button class="cc__x" type="button" aria-label="סגירה">' + X_IC + '</button>'
-    + '<div class="cc__top"><span class="fa-card" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></span><h4 class="cc__h">כמה נקודות <b>תצברו עד ' + kind + '?</b></h4></div>'
+    + '<div class="cc__top"><span class="fa-card" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></span><h4 class="cc__h">כמה כסף Flyall <b>תצברו עד ' + kind + '?</b></h4></div>'
     + '<div class="cal__row"><p>ההוצאה החודשית שלי בכרטיס</p><b class="cal__amt"></b></div>'
     + '<input class="cal__range" type="range" min="' + MIN + '" max="' + MAX + '" step="500" aria-label="הוצאה חודשית בכרטיס">'
     + '<div class="cal__ends"><span>₪' + nfmt(MIN) + '</span><span>₪' + nfmt(MAX) + '</span></div>'
     + '<div class="cal__res" aria-live="polite">'
-    +   '<p class="cal__lbl">נקודות עתידיות עד חיוב היתרה · ' + CALC_MONTHS + ' חודשים</p>'
-    +   '<p class="cal__big"><b class="cal__year"></b><small>נק׳</small></p>'
-    +   '<p class="cal__eq">1 נק׳ = ₪1</p>'
+    +   '<p class="cal__lbl">כסף Flyall עתידי עד חיוב היתרה · ' + CALC_MONTHS + ' חודשים</p>'
+    +   '<p class="cal__big"><b class="cal__year"></b><small>כסף Flyall</small></p>'
+    +   '<p class="cal__eq">כל 1 כסף Flyall שווה ₪1</p>'
     +   '<p class="cal__tot"><span class="cal__with"></span><b class="cal__all"></b></p>'
     +   '<p class="cc__end"></p></div>'
     + '<a class="cc__go" href="#">לבחירת החלום</a>');
-  cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון נקודות');
+  cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון כסף Flyall');
   document.body.append(scrim, cc);
   const q = c => cc.querySelector(c), range = q('.cal__range');
   let spend = 0;
@@ -3320,13 +3329,13 @@ function dreamCalc(price, kind = 'ההופעה', CALC_MONTHS = 6){   /* kind: ה
     range.value = spend;
     range.style.setProperty('--p', ((spend - MIN) / (MAX - MIN) * 100).toFixed(1) + '%'); range.style.setProperty('--pf', ((spend - MIN) / (MAX - MIN)).toFixed(4));
     roll(q('.cal__year'), earn);
-    q('.cal__with').textContent = 'ביחד עם ' + nfmt(have()) + ' הנקודות הקיימות שלכם';
-    q('.cal__all').textContent = nfmt(tot) + ' נק׳';
+    q('.cal__with').textContent = 'ביחד עם ' + nfmt(have()) + ' כסף Flyall שכבר יש לכם';
+    q('.cal__all').textContent = nfmt(tot) + ' כסף Flyall';
     const end = q('.cc__end');
     end.classList.toggle('ok', !left);
     end.innerHTML = left
-      ? 'החלום: <b>' + nfmt(price) + ' נק׳</b> · נשאר להשלים <b>' + nfmt(left) + ' נק׳</b>, בנקודות או בכסף'
-      : 'ההוצאה החודשית הזו מכסה את כל החלום (' + nfmt(price) + ' נק׳). טסים בחינם!';
+      ? 'החלום: <b>' + nfmt(price) + ' כסף Flyall / ₪</b> · נשאר להשלים <b>' + nfmt(left) + ' כסף Flyall / ₪</b>'
+      : 'ההוצאה החודשית הזו מכסה את כל החלום (' + nfmt(price) + ' כסף Flyall / ₪). טסים בחינם!';
   };
   const setSpend = v => { spend = Math.max(MIN, Math.min(MAX, v)); draw(); };
   range.oninput = () => setSpend(+range.value);
@@ -3398,7 +3407,7 @@ const songHTML = () => '';   /* 18.10: no player or button: the song plays as th
 function dealHTML(d){
   const price = +String(d.pts).replace(/[^0-9]/g, ''), dep = Math.round(price * .2);
   const xd = XD_ALL[d.event.split(' · ')[0]] || [];
-  return '<p class="rd__px"><span class="u-only"><b>החל מ־' + nfmt(price) + ' נק׳</b><small>(₪' + nfmt(price) + ')</small></span>'
+  return '<p class="rd__px"><span class="u-only"><b>החל מ־' + nfmt(price) + ' כסף Flyall / ₪</b></span>'
     +   '<span class="g-only"><b>החל מ־₪' + nfmt(price) + '</b></span></p>'   /* 18.10: a guest has no points: shekels only */
     + '<section class="xp__deal" aria-label="איך משלמים">'
     + xmeHTML(d)   /* 18.10: the points card sits inside the dark deal box, its first part */
@@ -3408,7 +3417,7 @@ function dealHTML(d){
     +   '<button class="xp__how" type="button"><i>?</i><span>איך זה עובד</span></button>'
     +   '<a class="xp__join g-only" href="#join">להצטרפות לכרטיס FlyAll</a></div>'
     /* 18.10: the line under the deposit is gone: the card above and "איך זה עובד" already say it */
-    +   '<p class="xp__enough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>יש לכם <b>' + nfmt(ENOUGH) + ' נק׳</b>, מספיק כדי לרכוש הכל בנקודות</span><i></i><i></i><i></i></p>'
+    +   '<p class="xp__enough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>יש לכם <b>' + nfmt(ENOUGH) + ' כסף Flyall</b>, מספיק כדי לרכוש הכל בכסף Flyall</span><i></i><i></i><i></i></p>'
     +   '<div class="xd-in"><button class="xd-back" type="button">' + BACK_IC + 'חזרה</button>'
     +     '<h4 class="xd-h">מתי בא לכם <b>לטוס?</b></h4>'
     +     (isTbc(d) ? '<p class="xd-tbc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3 2"/></svg><span><b>מועד המשחק עדיין לא סופי.</b> הליגה קובעת את התאריך הסופי, ונעדכן אתכם ברגע שייקבע.</span></p>' : '')
@@ -3462,7 +3471,7 @@ function wireDeal(sl, d){
     xin.querySelectorAll('[data-xd]').forEach(n => n.classList.toggle('on', n === t));
     /* 18.10: the chosen window's own price, in points and shekels as everywhere else (a point = ₪1) */
     xin.querySelector('.xd-pick').innerHTML = '<span class="xd-pick__l"><span><bdi dir="ltr">' + a + '–' + b + '</bdi> (' + dows(a, b) + ') · ' + nights(a, b) + ' לילות' + (city ? ' ב' + city : '') + '</span>' + (evd ? '<span class="xd-pick__ev">' + evLine(d, evd) + '</span>' : '') + '</span>'
-      + '<span class="xd-pick__p"><b>' + nfmt(p) + ' נק׳</b><small>(₪' + nfmt(p) + ')</small></span>';   /* 18.10: no price again here: the experience said it a moment ago */
+      + '<span class="xd-pick__p"><b>' + nfmt(p) + ' כסף Flyall / ₪</b></span>';   /* 18.10: no price again here: the experience said it a moment ago */
     go.removeAttribute('aria-disabled');
     /* 18.10: the booking flow opens on this dream: its name, city, dates, price and picture */
     const [ttl, place] = d.event.split(' · '), stop = (String((d.dates || [])[+t.dataset.xd] || '').split(' · ')[1] ? String(d.dates[+t.dataset.xd]).split(' · ')[0] : '').replace(/^סופ״ש.*$/, '');   /* 18.10: a festival weekend ("סופ״ש ראשון") is not a city */
@@ -3517,13 +3526,13 @@ function confetti(from) {
 /* ---- SECTION 2½ · the BNPL arc, between the stories and the categories ---- */
 const BN_STOPS = [
   '<b>מזמינים חלום</b>משלמים רק מקדמה של <strong>20%</strong>',
-  '<b>צוברים נקודות</b>אוטומטית בכל קנייה בכרטיס',
-  '<b>מגשימים</b>בנקודות עתידיות או בכסף<br>60 יום לפני האירוע'
+  '<b>צוברים כסף Flyall</b>אוטומטית בכל קנייה בכרטיס',
+  '<b>מגשימים</b>בכסף Flyall עתידי או ב־₪<br>60 יום לפני האירוע'
 ];
 function bnplArc() {
   const sc = el('div', 'bn');
   sc.innerHTML = '<span class="bn__eb"><span class="fa-card fa-card--sm" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></span>BUY NOW PAY LATER</span>'
-    + '<h3 class="bn__h">בוחרים חלום<br><b>ומשלמים אחר כך בנקודות</b></h3>'
+    + '<h3 class="bn__h">בוחרים חלום<br><b>ומשלמים אחר כך בכסף Flyall</b></h3>'
     + '<div class="bnarc">'
     +   '<div class="bnarc__sky"><svg aria-hidden="true"><path class="bnarc__base"/><path class="bnarc__trail"/></svg>'
     +     BN_STOPS.map(() => '<i class="bnarc__dot"></i>').join('')
@@ -3556,7 +3565,7 @@ function bnplArc() {
     sc.classList.toggle('landed', t >= 1);
   };
   const coin = () => {
-    const c = el('span', 'bn__coin', '+' + [120, 250, 80, 300, 160][Math.floor(Math.random() * 5)] + ' נק׳'), q = pt(p);
+    const c = el('span', 'bn__coin', '+' + [120, 250, 80, 300, 160][Math.floor(Math.random() * 5)]), q = pt(p);
     c.style.left = (q.x - 22 + Math.random() * 20) + 'px'; c.style.top = (q.y - 30) + 'px';
     sky.appendChild(c);
     c.animate([{ transform: 'translateY(0)', opacity: 0 }, { transform: 'translateY(-10px)', opacity: 1, offset: .25 }, { transform: 'translateY(-30px)', opacity: 0 }],
@@ -3612,7 +3621,7 @@ const CALC_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" w
 function buildCalc(){
   /* 18.10: the calculator sits in the lobby itself, open, in place of the round button that opened it as a popup */
   const box = el('section', 'lcl', '<div class="lcl__box"><div class="lcl__hd">' + FA_CARD.replace(' fa-card--sm', '') + '<h3 class="rb__h">הכרטיס שלכם <b>צובר לכם חלומות</b></h3>'
-    + '<p class="rb__k">כל קנייה בכרטיס FlyAll צוברת נקודות, ואיתן משלמים על החלום.</p></div>'
+    + '<p class="rb__k">כל קנייה בכרטיס FlyAll צוברת כסף Flyall, ואיתו משלמים על החלום.</p></div>'
     + '<button class="lcl__open ds-btn ds-btn--secondary-grad" type="button" aria-haspopup="dialog">' + CALC_IC + 'בדקו כמה תצברו</button></div>');
   /* 18.10: the button opens the calculator popup the lobby started with */
   let pop = null;
@@ -3628,19 +3637,19 @@ function calcPopup(host){   /* host: built open inside it, not as a popup */
   const scrim = el('div', 'cc-scrim');
   const cc = el('div', 'cc cc--cal' + (host ? ' cc--inline' : ''),
       (host ? '' : '<button class="cc__x" type="button" aria-label="סגירה">' + X_IC + '</button>')
-    + '<div class="cc__top">' + FA_CARD + '<h4 class="cc__h cc__h--one">כמה נקודות <b>תצברו בשנה?</b></h4></div>'
+    + '<div class="cc__top">' + FA_CARD + '<h4 class="cc__h cc__h--one">כמה כסף Flyall <b>תצברו בשנה?</b></h4></div>'
     + '<div class="cal__row"><p>ההוצאה הממוצעת החודשית שלי</p><b class="cal__amt"></b></div>'
     + '<div class="cal__track"><input class="cal__range" type="range" min="' + MIN + '" max="' + MAX + '" step="500" aria-label="הוצאה חודשית בכרטיס">'
     +   '<button class="cal__mark" type="button" aria-label="חזרה להוצאה הנוכחית שלי" style="--mf:' + ((MY_SPEND - MIN) / (MAX - MIN)).toFixed(4) + '"></button></div>'
     + '<div class="cal__ends"><span>₪' + nfmt(MIN) + '</span><span>₪' + nfmt(MAX) + '</span></div>'
     + '<div class="cal__res" aria-live="polite">'
-    +   '<p class="cal__lbl">' + (host ? 'בשנה הקרובה' : 'נקודות עתידיות בשנה הקרובה') + '</p>'
-    +   '<p class="cal__big"><b class="cal__year"></b><small>נק׳</small></p>'
+    +   '<p class="cal__lbl">' + (host ? 'בשנה הקרובה' : 'כסף Flyall עתידי בשנה הקרובה') + '</p>'
+    +   '<p class="cal__big"><b class="cal__year"></b><small>כסף Flyall</small></p>'
     +   '<p class="cal__eq"></p>'
     +   '<p class="cal__tot"><span class="cal__with"></span><b class="cal__all"></b></p></div>'
     + (host ? '' : '<a class="cc__go" href="pov-all-v2.html">לבחירת החלום</a>'));   /* 18.10: no CTA in the lobby's open calculator */
-  if (host) { cc.setAttribute('role', 'region'); cc.setAttribute('aria-label', 'מחשבון נקודות'); host.appendChild(cc); }
-  else { cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון נקודות'); document.body.append(scrim, cc); }
+  if (host) { cc.setAttribute('role', 'region'); cc.setAttribute('aria-label', 'מחשבון כסף Flyall'); host.appendChild(cc); }
+  else { cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון כסף Flyall'); document.body.append(scrim, cc); }
   const q = c => cc.querySelector(c), range = q('.cal__range');
   let spend = MY_SPEND;
   const have = () => document.documentElement.dataset.points === 'enough' ? ENOUGH : BALANCE;
@@ -3661,9 +3670,9 @@ function calcPopup(host){   /* host: built open inside it, not as a popup */
     range.value = spend;
     range.style.setProperty('--p', ((spend - MIN) / (MAX - MIN) * 100).toFixed(1) + '%'); range.style.setProperty('--pf', ((spend - MIN) / (MAX - MIN)).toFixed(4));
     roll(q('.cal__year'), year);
-    q('.cal__eq').textContent = '1 נק׳ = ₪1';
-    q('.cal__with').textContent = host ? 'ועם ' + nfmt(have()) + ' הנקודות הקיימות שלכם:' : 'ביחד עם ' + nfmt(have()) + ' הנקודות הקיימות שלכם';
-    q('.cal__all').textContent = nfmt(have() + year) + ' נק׳';
+    q('.cal__eq').textContent = 'כל 1 כסף Flyall שווה ₪1';
+    q('.cal__with').textContent = host ? 'ועם ' + nfmt(have()) + ' כסף Flyall שכבר יש לכם:' : 'ביחד עם ' + nfmt(have()) + ' כסף Flyall שכבר יש לכם';
+    q('.cal__all').textContent = nfmt(have() + year) + ' כסף Flyall';
   };
   range.oninput = () => { spend = +range.value; draw(); };
   /* the dot on the track is today's spend: a tap brings you back to it */
@@ -3753,9 +3762,9 @@ function howFor(d){
   const kind = /Tomorrowland/.test(d.event) ? 'הפסטיבל' : /סלין דיון|אואזיס/.test(d.event) ? 'ההופעה' : 'המשחק';
   return [
     { h: 'מזמינים את ' + name, p: [[city, d.date].filter(Boolean).join(' · '), 'בוחרים מועד, מזמינים עכשיו ומשלמים אחר כך'],
-      note: [nfmt(dep) + ' נקודות קיימות', 'מקדמה של 20%, והחלום מוזמן לכם למועד שבחרתם'] },
-    { h: left ? 'צוברים עוד ' + nfmt(left) + ' נקודות עד ' + kind : HOW[1].h, p: HOW[1].p, note: HOW[1].note },
-    { h: 'משלימים ' + nfmt(price - dep) + ' נקודות ומגשימים', p: HOW[2].p,
+      note: [nfmt(dep) + ' כסף Flyall שכבר יש לכם', 'מקדמה של 20%, והחלום מוזמן לכם למועד שבחרתם'] },
+    { h: left ? 'צוברים עוד ' + nfmt(left) + ' כסף Flyall עד ' + kind : HOW[1].h, p: HOW[1].p, note: HOW[1].note },
+    { h: 'משלימים ' + nfmt(price - dep) + ' כסף Flyall ומגשימים', p: HOW[2].p,
       note: ['60 יום לפני ' + kind, HOW[2].note[1]] }
   ];
 }
@@ -4057,10 +4066,10 @@ setTimeout(start, 120);
   set(mode);
   /* enough points to buy / still earning: moves the balance and shows the "you have enough" banner */
   const pbar = el('div','who who--pts',
-    '<button type="button" data-p="earn">צבירת נקודות</button>' +
-    '<button type="button" data-p="enough">מספיק נקודות</button>');
+    '<button type="button" data-p="earn">צבירת כסף Flyall</button>' +
+    '<button type="button" data-p="enough">מספיק כסף Flyall</button>');
   pbar.setAttribute('role','group');
-  pbar.setAttribute('aria-label','מצב נקודות');
+  pbar.setAttribute('aria-label','מצב כסף Flyall');
   /* a guest has no points, so the "enough" banner and its room only apply when signed in */
   function applyPts(){
     if (pm === 'enough' && mode === 'user') document.documentElement.dataset.points = 'enough';
