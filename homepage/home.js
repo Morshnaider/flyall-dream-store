@@ -343,7 +343,7 @@ const O = $('#offer'), o = s => $(s, O), world = o('.world'), add = $('#add');
 const globe = makeGlobe(o('.ball'), 'photos/land.png', 'photos/earth.jpg'), air = o('.air'), ctx = air.getContext('2d');
 $('#sg').onchange = () => { globe.view.look = +$('#sg').value; }; $('#sg').onchange();   /* how the globe looks, to compare: the demo bar */
 const HOME = globe.vec(34.9, 32), REST = { lon: 46, lat: 30, zoom: 1.12 };
-let thin = false;      /* the thin-line look: the gradient as a thin stroke, as in the Dream Store (Mor, 20.12.2026) */
+let thin = true;      /* the default look since 20.12.2026 (Mor); the colourful one is now #...-color. The thin-line look: the gradient as a thin stroke, as in the Dream Store (Mor, 20.12.2026) */
 let mix = false;      /* the third look: the quiet layout (clean.css) in FlyAll's colours (mix.css) */
 let soft = false, white = false;    /* the colourful look on an all white page (Mor) */
 let clean = false;    /* the demo bar's second look, in clean.css */
@@ -1118,10 +1118,10 @@ const show = () => {
   $('#sw').value = who; $('#sb').value = booked ? 'yes' : ''; $('#sb').disabled = who === 'guest' || who === 'new'; $('#sf').value = fan ? 'fashion' : ''; $('#sf').disabled = ver !== 'a'; $('#sd').value = thu ? 'thu' : ''; $('#sd').disabled = c || who === 'new' || who === 'guest';
   steer();
 };
-const fromHash = () => { const m = location.hash.replace('-member', '-high').match(/^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-thin|-white|-soft|-color)?$/); if (m) { ver = m[1]; who = m[2] === 'trip' ? 'high' : m[2]; thu = !!m[3]; two = !!m[4]; booked = m[5] ? m[5] === '-trip' : !!BUYER[who]; fan = !!m[6]; calm = m[7] !== '-full'; clean = m[8] === '-clean'; mix = m[8] === '-mix'; thin = m[8] === '-thin'; white = m[8] === '-white'; soft = m[8] === '-soft'; } show(); };
+const fromHash = () => { const m = location.hash.replace('-member', '-high').match(/^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-thin|-white|-soft|-color)?$/); if (m) { ver = m[1]; who = m[2] === 'trip' ? 'high' : m[2]; thu = !!m[3]; two = !!m[4]; booked = m[5] ? m[5] === '-trip' : !!BUYER[who]; fan = !!m[6]; calm = m[7] !== '-full'; clean = m[8] === '-clean'; mix = m[8] === '-mix'; thin = m[8] === '-thin' || !m[8]; white = m[8] === '-white'; soft = m[8] === '-soft'; } show(); };
 $('.demo').addEventListener('change', e => {
   ver = $('#sv').value; booked = who !== $('#sw').value ? !!BUYER[$('#sw').value] : $('#sb').value === 'yes'; who = $('#sw').value; thu = $('#sd').value === 'thu'; fan = $('#sf').value === 'fashion'; two = $('#sq').value === 'two'; calm = $('#se').value === 'calm'; clean = $('#sc').value === 'clean'; mix = $('#sc').value === 'mix'; thin = $('#sc').value === 'thin'; white = $('#sc').value === 'white'; soft = $('#sc').value === 'soft';
-  history.replaceState(null, '', `#${ver}-${who}${thu ? '-thu' : ''}${two ? '-two' : ''}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : thin ? '-thin' : white ? '-white' : soft ? '-soft' : ''}`); scrollTo({ top: 0 });
+  history.replaceState(null, '', `#${ver}-${who}${thu ? '-thu' : ''}${two ? '-two' : ''}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : thin ? '' : white ? '-white' : soft ? '-soft' : '-color'}`); scrollTo({ top: 0 });
   show();
 });
 $$('.mnu').forEach(b => { b.onclick = () => { const m_ = FlyMenu.el; m_.showModal(); m_.scrollTop = 0; b.setAttribute('aria-expanded', true); m_.addEventListener('close', () => b.setAttribute('aria-expanded', false), { once: true }); }; });
