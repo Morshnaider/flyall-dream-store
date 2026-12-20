@@ -133,3 +133,7 @@ body.is-clean{
 .is-clean:not(.is-mix) #offer .pan{--tint:#F4F4F6}
 .is-clean:not(.is-mix) #offer .chips :is(button,a):not([aria-pressed=true]){background:#fff}
 .is-clean:not(.is-mix).is-far-on .world:not([style*=hidden]){background:radial-gradient(90% 60% at 100% 0%,#FFE9F7,transparent 70%),radial-gradient(90% 60% at 0% 100%,#DFEBFF,transparent 70%),#F6F3FF}
+/* the clean trust strip has no icons, so the El Al one (an svg, not an img) hides too; three equal boxes, centred (Mor, 20.12.2026) */
+.is-clean .trust .al{display:none}
+.is-clean .trust ul{align-items:stretch}.is-clean .trust li{justify-content:center;align-items:center;padding:12px 10px;text-align:center}
+@media (min-width:1024px){.is-clean .trust li{text-align:right;justify-content:flex-start;padding:0 21px}}
