@@ -4,12 +4,12 @@
    as the Dream Store keeps them. The stroke gradient is #thin-g, defined once at the top of index.html. */
 
 /* the add-ons with no photo: a white tile, the icon in a thin gradient line, the bar light */
-.is-thin .x-card:has(.x-ico){border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box;color:var(--ink)}
+.is-thin .x-card{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box;color:var(--ink)}
 .is-thin .x-card .x-ico{background:none}
 .is-thin .x-card .x-ico svg{width:34%;stroke:url(#thin-g);stroke-width:.9}
-.is-thin .x-card:has(.x-ico) .x-bar{background:#F7F5FC;border-color:#ECE8F6;-webkit-backdrop-filter:none;backdrop-filter:none}
-.is-thin .x-card:has(.x-ico) .x-bar small{color:var(--muted)}
-.is-thin .x-card:has(.x-ico) .x-add[aria-pressed=false]{background:#fff;box-shadow:0 0 0 1px #E3DFF0}
+.is-thin .x-card .x-bar{background:#F7F5FC;border-color:#ECE8F6;-webkit-backdrop-filter:none;backdrop-filter:none}
+.is-thin .x-card .x-bar small{color:var(--muted)}
+.is-thin .x-card .x-add[aria-pressed=false]{background:#fff;box-shadow:0 0 0 1px #E3DFF0}
 .is-thin .x-card.x-later .x-ico svg{stroke:#A3A8B4}.is-thin .x-card.x-later{background:#fff;border-color:#E3E5EC}
 
 /* the week's deal: a thin still frame, not a thick moving one */
@@ -20,9 +20,15 @@
 .is-thin .tk-add .tk-ic{stroke:url(#thin-g);stroke-width:1.4}
 
 /* the photo tiles' dark shade turns grey on a white tile */
-.is-thin .x-card:has(.x-ico)::after{display:none}
+.is-thin .x-card::after{display:none}
 
 /* the page background: the soft glow of the Dream Store's "הכרטיס שלכם" card (.lcl__box), pink top right and blue
    bottom left, fixed to the screen so it stays behind the whole page as it scrolls (Mor, 20.12.2026) */
 .is-thin::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(80% 70% at 100% 0%,#FBEAF8,transparent 70%),radial-gradient(80% 70% at 0% 100%,#E8F0FF,transparent 70%),#fff}
 .is-white.is-thin :is(#offer,.ft),.is-white.is-thin:not(.is-fan) .top{background:transparent}
+
+/* "משלימים את החופשה": every tile in one line (Mor, 20.12.2026). Photo and video tiles become white tiles like the
+   icon ones: the same thin frame and light bar, the picture set inside the top of the tile, as the "נשלח עד הבית" cards */
+.is-thin .x-card video,.is-thin .x-card .x-art img{inset:6px 6px auto;width:calc(100% - 12px);height:56%;border-radius:15px}
+.is-thin .x-card:has(.x-art){background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box}
+.is-thin .x-card .x-ico{padding-bottom:34%}
