@@ -1,0 +1,20 @@
+/* "עיצוב: קווים דקים" (Mor, 20.12.2026). Feedback: the homepage used the gradient too much, and the Dream Store's
+   measure was right; of its thin-stroke FlyAll card she said "when it's thin it's stunning". So, on the white look:
+   the gradient becomes a thin line wherever it filled an area. The main button and the gradient words in headings stay,
+   as the Dream Store keeps them. The stroke gradient is #thin-g, defined once at the top of index.html. */
+
+/* the add-ons with no photo: a white tile, the icon in a thin gradient line, the bar light */
+.is-thin .x-card:has(.x-ico){border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box;color:var(--ink)}
+.is-thin .x-card .x-ico{background:none}
+.is-thin .x-card .x-ico svg{width:34%;stroke:url(#thin-g);stroke-width:.9}
+.is-thin .x-card:has(.x-ico) .x-bar{background:#F7F5FC;border-color:#ECE8F6;-webkit-backdrop-filter:none;backdrop-filter:none}
+.is-thin .x-card:has(.x-ico) .x-bar small{color:var(--muted)}
+.is-thin .x-card:has(.x-ico) .x-add[aria-pressed=false]{background:#fff;box-shadow:0 0 0 1px #E3DFF0}
+.is-thin .x-card.x-later .x-ico svg{stroke:#A3A8B4}.is-thin .x-card.x-later{background:#fff;border-color:#E3E5EC}
+
+/* the week's deal: a thin still frame, not a thick moving one */
+.is-thin .deal.crazy{padding:20px 18px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box;border:1.5px solid transparent;animation:none;box-shadow:0 14px 40px rgba(58,26,124,.14)}
+.is-thin .deal.crazy img,.is-thin .deal.crazy::before{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+
+/* line icons in the thin gradient */
+.is-thin .tk-add .tk-ic{stroke:url(#thin-g);stroke-width:1.4}
