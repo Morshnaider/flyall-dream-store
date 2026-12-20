@@ -79,7 +79,7 @@ body.is-guest .xp__deal .xp__dep .u-only,body:not(.is-guest) .xp__deal .xp__dep 
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Allstars by Flyall — כל החוויות</title>
+<title>FlyAll — כל החוויות</title>
 <style>
 
 /* ---- brand face ---- */
@@ -1482,7 +1482,7 @@ body.is-guest .lead__why{display:flex}
 .lead__why a{margin-top:14px;display:inline-flex;align-items:center;gap:6px;font:700 16px/1 var(--pf);color:var(--ds-blue);text-decoration:none}
 .lead__why a svg{flex:none}
 @media (min-width:1024px){
-  /* desktop: wider, lower tiles — label, number and unit read as one line ("כבר צברת 500 כסף Flyall") */
+  /* desktop: wider, lower tiles — label, number and unit read as one line ("כבר צברת 500 נקודות") */
   .lead__me{margin:28px 0 0;max-width:600px;gap:16px;padding:16px 20px 16px 24px}
   .lead__me__ic{width:52px;height:52px}
   .lead__me__ic svg{width:28px;height:28px}
@@ -1676,7 +1676,7 @@ html[data-points="enough"] body:not(.is-guest) .xp__enough{display:flex}
 @keyframes enFall{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(40deg)}}
 @media (prefers-reduced-motion:reduce){ .xp__enough i{animation:none} }
 
-/* the ring in place of "כל כסף Flyall שלך חוסכת לך כסף" (13.10 sync) */
+/* the ring in place of "כל נקודה שלך חוסכת לך כסף" (13.10 sync) */
 .lead__me.lme{max-width:400px;padding:14px 18px;gap:16px;color:var(--ds-black);animation:none;
   background:radial-gradient(70% 90% at 100% 0%,#FBEAF8,transparent 70%),radial-gradient(70% 90% at 0% 100%,#E8F0FF,transparent 70%),#fff;
   border:1px solid #ECEAF3;box-shadow:0 14px 34px rgba(58,26,124,.10)}
@@ -1996,7 +1996,7 @@ body.xds--open .who{display:none!important}
 .reel__detail > .xd-open{pointer-events:auto;margin-top:16px}
 html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points="enough"] .xp__deal{display:none}
 
-/* 18.10: the deposit line at the same size and weight as "יש לך 2,000 כסף Flyall" above it */
+/* 18.10: the deposit line at the same size and weight as "יש לך 2,000 נקודות קיימות" above it */
 .xp__deal .xp__dep{font:700 16px/1.25 var(--ds-font);color:#fff}
 .xp__deal .xp__dep b{font-size:16px;line-height:1.25}
 
@@ -2078,14 +2078,6 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
   .lme__calc:hover{transform:translateY(-50%) scale(1.06)}
   .lme__calc svg{width:17px;height:17px}
 }
-/* 20.12: the store's new name, Allstars by Flyall, over the page's heading */
-.ast{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:0 0 14px;font:800 22px/1 'Ploni',system-ui,sans-serif;letter-spacing:-.01em}
-.ast b{background:var(--ds-gradient,linear-gradient(90deg,#3F6FE0,#E153D8));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ast span{font:600 13px/1 'Ploni',system-ui,sans-serif;color:var(--ds-gray,#6B7080)}
-/* 20.12: the swipe-up hand in blue, so the eye goes to it */
-.reel__hint{color:#2F74F0}
-.reel__hint .rh-fill{fill:rgba(47,116,240,.22)}
-.reel__hint svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.35)) drop-shadow(0 1px 4px rgba(0,0,0,.4))}
 </style>
 </head>
 <body data-opt="D">
@@ -2144,7 +2136,7 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
       <button class="fa-avatar" type="button" aria-label="החשבון שלי"><span class="fa-avatar__txt">AG</span></button>
 
       <a class="fa-points" href="#points">
-        <span class="fa-sr">יתרת כסף Flyall שלי:</span>
+        <span class="fa-sr">יתרת הנקודות שלי:</span>
         <span class="fa-points__value">2,000</span>
         <svg class="fa-points__coins" viewBox="86.625 25.125 18.75 13.75" aria-hidden="true"
              xmlns="http://www.w3.org/2000/svg"><path d="M100.375 28.9977V28.5625C100.375 26.6031 97.4195 25.125 93.5 25.125C89.5805 25.125 86.625 26.6031 86.625 28.5625V31.6875C86.625 33.3195 88.6758 34.6164 91.625 35.0047V35.4375C91.625 37.3969 94.5805 38.875 98.5 38.875C102.42 38.875 105.375 37.3969 105.375 35.4375V32.3125C105.375 30.6953 103.389 29.3969 100.375 28.9977ZM104.125 32.3125C104.125 33.3453 101.72 34.5 98.5 34.5C98.2086 34.5 97.9195 34.4898 97.6344 34.4711C99.3195 33.857 100.375 32.8594 100.375 31.6875V30.2609C102.709 30.6086 104.125 31.5523 104.125 32.3125ZM91.625 33.7383V31.8797C92.2467 31.9607 92.873 32.0009 93.5 32C94.127 32.0009 94.7533 31.9607 95.375 31.8797V33.7383C94.7542 33.83 94.1275 33.8757 93.5 33.875C92.8725 33.8757 92.2458 33.83 91.625 33.7383ZM99.125 30.5883V31.6875C99.125 32.343 98.1555 33.0469 96.625 33.4742V31.6484C97.6336 31.4039 98.4875 31.0398 99.125 30.5883ZM93.5 26.375C96.7195 26.375 99.125 27.5297 99.125 28.5625C99.125 29.5953 96.7195 30.75 93.5 30.75C90.2805 30.75 87.875 29.5953 87.875 28.5625C87.875 27.5297 90.2805 26.375 93.5 26.375ZM87.875 31.6875V30.5883C88.5125 31.0398 89.3664 31.4039 90.375 31.6484V33.4742C88.8445 33.0469 87.875 32.343 87.875 31.6875ZM92.875 35.4375V35.1117C93.0805 35.1195 93.2883 35.125 93.5 35.125C93.8031 35.125 94.0992 35.1148 94.3898 35.0977C94.7127 35.2132 95.0416 35.3113 95.375 35.3914V37.2242C93.8445 36.7969 92.875 36.093 92.875 35.4375ZM96.625 37.4883V35.625C97.2465 35.7085 97.8729 35.7503 98.5 35.75C99.127 35.7509 99.7533 35.7107 100.375 35.6297V37.4883C99.1316 37.6706 97.8684 37.6706 96.625 37.4883ZM101.625 37.2242V35.3984C102.634 35.1539 103.488 34.7898 104.125 34.3383V35.4375C104.125 36.093 103.155 36.7969 101.625 37.2242Z"/></svg>
@@ -2197,7 +2189,7 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
         </button>
         <span class="fa-dh__rule" aria-hidden="true"><img src="assets/header-desktop/divider.svg" width="42" height="1" alt=""></span>
         <a class="fa-dh__points" href="#points">
-          <span dir="rtl">ענת, יש לך <b>2,000 כסף Flyall</b> שמחכים לך</span>
+          <span dir="rtl">ענת, יש לך <b>2,000 נקודות</b> שמחכות לך</span>
           <img src="assets/header-desktop/coins.svg" width="32" height="32" alt="">
         </a>
       </div>
@@ -2232,7 +2224,7 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
 <main id="stage"></main>
 
 <script>
-const CATS = {"sport": {"t": "ספורט", "n": 5, "sub": "משחקי ענק, טניס ופורמולה 1,<br>משולמים בכסף Flyall שכבר יש לך", "ev": [{"logos": ["barcelona.png", "real-madrid.png"], "event": "אל קלאסיקו · מדריד", "date": "9 במאי 2027", "m": 202705, "tag": "כרטיס + 2 לילות", "pts": "6,200", "type": "כדורגל", "featured": 1, "about": "ריאל מדריד מול ברצלונה בסנטיאגו ברנבאו, כרטיס ביציע ושני לילות במרכז מדריד.", "dates": ["9 במאי"], "f1": "כדורגל", "f2": ["לה ליגה"], "src": "POV%20Videos/0_Football_Soccer_720x1280.mp4", "poster": "assets/posters/0_Football_Soccer_720x1280.jpg"}, {"logos": ["champions-league.png"], "event": "גמר ליגת האלופות · מדריד", "date": "5 ביוני 2027", "m": 202706, "tag": "כרטיס + טיסה", "pts": "6,800", "type": "כדורגל", "featured": 1, "about": "גמר ליגת האלופות באצטדיון מטרופוליטנו, מושב מרכזי ושני לילות במדריד.", "dates": ["5 ביוני"], "f1": "כדורגל", "f2": ["ליגת האלופות"], "src": "POV%20Videos/0_Football_Stadium_720x1280.mp4", "poster": "assets/posters/0_Football_Stadium_720x1280.jpg"}, {"logos": [], "event": "צ׳לסי – מנצ׳סטר סיטי · לונדון", "date": "אפריל 2027", "m": 202704, "tag": "כרטיס + מלון", "pts": "5,400", "type": "כדורגל", "featured": 1, "about": "צ׳לסי מול מנצ׳סטר סיטי בסטמפורד ברידג׳ בחופשת הפסח, כרטיס ביציע ושני לילות בלונדון.", "dates": ["23–26 באפריל"], "f1": "כדורגל", "f2": ["פרמייר ליג"], "src": "POV%20Videos/0_Soccer_Football_720x1280.mp4", "poster": "assets/posters/0_Soccer_Football_720x1280.jpg"}, {"logos": [], "event": "רולאן גארוס · פריז", "date": "מאי–יוני 2027", "m": 202705, "tag": "כרטיס + 3 לילות", "pts": "5,900", "type": "טניס", "about": "יום על המגרשים האדומים של רולאן גארוס, כרטיס לקורט המרכזי ושלושה לילות בפריז.", "dates": ["מוקדמות 17–21 במאי", "23 במאי – 6 ביוני"], "f1": "טניס", "f2": ["רולאן גארוס"], "src": "POV%20Videos/0_Atmosphere_Vibrant_720x1280.mp4", "poster": "assets/posters/0_Atmosphere_Vibrant_720x1280.jpg"}, {"logos": [], "event": "פורמולה 1 · מונזה", "date": "3–5 בספטמבר 2027", "m": 202709, "tag": "סופ״ש מרוץ + מלון", "pts": "6,500", "type": "פורמולה 1", "about": "סוף שבוע של הגרנד פרי של איטליה במונזה, כולל מרוץ הספרינט, המרוץ ביום א׳ ושני לילות במילאנו.", "dates": ["3–5 בספטמבר"], "f1": "פורמולה 1", "f2": ["הגרנד פרי של איטליה"], "src": "POV%20Videos/0_Racing_Track_1280x720.mp4", "poster": "assets/posters/0_Racing_Track_1280x720.jpg"}], "seek": [["ענף", "איזה ענף?"], ["תחרות", "איזו תחרות?"], ["מתי", "מתי בא לכם?"]]}, "shows": {"t": "הופעות", "n": 2, "sub": "האמנים הכי גדולים בעולם,<br>משולמים בכסף Flyall שכבר יש לך", "ev": [{"logos": ["celine-dion.png"], "event": "סלין דיון · פריז", "date": "מאי 2027", "m": 202705, "tag": "כרטיס VIP + מלון", "pts": "5,700", "type": "פופ", "featured": 1, "about": "ערב עם סלין דיון ב־La Défense Arena, כרטיס באזור הקדמי ולילה במלון בפריז.", "dates": ["8.5", "12.5", "14.5", "15.5", "19.5", "21.5", "22.5", "26.5", "28.5", "29.5"], "f1": "סלין דיון", "f2": ["פריז"], "src": "POV%20Videos/0_Concert_Crowd_720x1280.mp4", "poster": "assets/posters/0_Concert_Crowd_720x1280.jpg"}, {"logos": [], "event": "אואזיס · בריטניה ואירופה", "date": "מאי–ספטמבר 2027", "m": 202705, "tag": "כרטיס + 2 לילות", "pts": "5,200", "type": "רוק", "featured": 1, "about": "Oasis Live '27 באצטדיון מלא, כרטיס על הדשא ושני לילות בעיר ההופעה.", "dates": ["גלזגו · מאי", "מנצ׳סטר · יוני", "מינכן · יולי", "רומא · יולי", "נבוורת׳ · ספטמבר"], "f1": "אואזיס", "f2": ["בריטניה ואירופה"], "src": "POV%20Videos/0_Musician_Playing_Guitar_720x1280.mp4", "poster": "assets/posters/0_Musician_Playing_Guitar_720x1280.jpg"}], "seek": [["אמן", "את מי בא לכם לראות?"], ["יעד", "לאן בא לכם?"], ["מתי", "מתי בא לכם?"]]}, "fest": {"t": "פסטיבלים", "n": 2, "sub": "ימים שלמים של מוזיקה,<br>משולמים בכסף Flyall שכבר יש לך", "ev": [{"logos": ["tomorrowland.png"], "event": "Tomorrowland Winter · אלפ ד׳ואז", "date": "20–27 במרץ 2027", "m": 202703, "tag": "שבוע פסטיבל + סקי־פס", "pts": "12,600", "type": "אלקטרוני", "featured": 1, "about": "שבוע באלפ ד׳ואז: כרטיס לפסטיבל, סקי־פס ל־250 ק״מ מסלולים, טיסות לליון ומלון בלב העיירה.", "dates": ["20–27 במרץ"], "f1": "אלקטרוני", "f2": ["צרפת"], "src": "POV%20Videos/0_Concert_Music_Festival_720x1280.mp4", "poster": "assets/posters/0_Concert_Music_Festival_720x1280.jpg"}, {"logos": ["tomorrowland.png"], "event": "Tomorrowland · בלגיה", "date": "יולי 2027", "m": 202707, "tag": "3 ימי פסטיבל", "pts": "6,100", "type": "אלקטרוני", "featured": 1, "about": "שלושה ימים ב־Tomorrowland בבום, כולל מתחם לינה, צמיד מלא וכניסה לכל הבמות.", "dates": ["סופ״ש ראשון · יולי", "סופ״ש שני · יולי"], "f1": "אלקטרוני", "f2": ["בלגיה"], "src": "POV%20Videos/0_Festival_Music_Festival_720x1280.mp4", "poster": "assets/posters/0_Festival_Music_Festival_720x1280.jpg"}], "seek": [["סגנון", "איזה סגנון?"], ["מדינה", "באיזו מדינה?"], ["מתי", "מתי בא לכם?"]]}};
+const CATS = {"sport": {"t": "ספורט", "n": 5, "sub": "משחקי ענק, טניס ופורמולה 1,<br>משולמים בנקודות הקיימות שלך", "ev": [{"logos": ["barcelona.png", "real-madrid.png"], "event": "אל קלאסיקו · מדריד", "date": "9 במאי 2027", "m": 202705, "tag": "כרטיס + 2 לילות", "pts": "6,200", "type": "כדורגל", "featured": 1, "about": "ריאל מדריד מול ברצלונה בסנטיאגו ברנבאו, כרטיס ביציע ושני לילות במרכז מדריד.", "dates": ["9 במאי"], "f1": "כדורגל", "f2": ["לה ליגה"], "src": "POV%20Videos/0_Football_Soccer_720x1280.mp4", "poster": "assets/posters/0_Football_Soccer_720x1280.jpg"}, {"logos": ["champions-league.png"], "event": "גמר ליגת האלופות · מדריד", "date": "5 ביוני 2027", "m": 202706, "tag": "כרטיס + טיסה", "pts": "6,800", "type": "כדורגל", "featured": 1, "about": "גמר ליגת האלופות באצטדיון מטרופוליטנו, מושב מרכזי ושני לילות במדריד.", "dates": ["5 ביוני"], "f1": "כדורגל", "f2": ["ליגת האלופות"], "src": "POV%20Videos/0_Football_Stadium_720x1280.mp4", "poster": "assets/posters/0_Football_Stadium_720x1280.jpg"}, {"logos": [], "event": "צ׳לסי – מנצ׳סטר סיטי · לונדון", "date": "אפריל 2027", "m": 202704, "tag": "כרטיס + מלון", "pts": "5,400", "type": "כדורגל", "featured": 1, "about": "צ׳לסי מול מנצ׳סטר סיטי בסטמפורד ברידג׳ בחופשת הפסח, כרטיס ביציע ושני לילות בלונדון.", "dates": ["23–26 באפריל"], "f1": "כדורגל", "f2": ["פרמייר ליג"], "src": "POV%20Videos/0_Soccer_Football_720x1280.mp4", "poster": "assets/posters/0_Soccer_Football_720x1280.jpg"}, {"logos": [], "event": "רולאן גארוס · פריז", "date": "מאי–יוני 2027", "m": 202705, "tag": "כרטיס + 3 לילות", "pts": "5,900", "type": "טניס", "about": "יום על המגרשים האדומים של רולאן גארוס, כרטיס לקורט המרכזי ושלושה לילות בפריז.", "dates": ["מוקדמות 17–21 במאי", "23 במאי – 6 ביוני"], "f1": "טניס", "f2": ["רולאן גארוס"], "src": "POV%20Videos/0_Atmosphere_Vibrant_720x1280.mp4", "poster": "assets/posters/0_Atmosphere_Vibrant_720x1280.jpg"}, {"logos": [], "event": "פורמולה 1 · מונזה", "date": "3–5 בספטמבר 2027", "m": 202709, "tag": "סופ״ש מרוץ + מלון", "pts": "6,500", "type": "פורמולה 1", "about": "סוף שבוע של הגרנד פרי של איטליה במונזה, כולל מרוץ הספרינט, המרוץ ביום א׳ ושני לילות במילאנו.", "dates": ["3–5 בספטמבר"], "f1": "פורמולה 1", "f2": ["הגרנד פרי של איטליה"], "src": "POV%20Videos/0_Racing_Track_1280x720.mp4", "poster": "assets/posters/0_Racing_Track_1280x720.jpg"}], "seek": [["ענף", "איזה ענף?"], ["תחרות", "איזו תחרות?"], ["מתי", "מתי בא לכם?"]]}, "shows": {"t": "הופעות", "n": 2, "sub": "האמנים הכי גדולים בעולם,<br>משולמים בנקודות הקיימות שלך", "ev": [{"logos": ["celine-dion.png"], "event": "סלין דיון · פריז", "date": "מאי 2027", "m": 202705, "tag": "כרטיס VIP + מלון", "pts": "5,700", "type": "פופ", "featured": 1, "about": "ערב עם סלין דיון ב־La Défense Arena, כרטיס באזור הקדמי ולילה במלון בפריז.", "dates": ["8.5", "12.5", "14.5", "15.5", "19.5", "21.5", "22.5", "26.5", "28.5", "29.5"], "f1": "סלין דיון", "f2": ["פריז"], "src": "POV%20Videos/0_Concert_Crowd_720x1280.mp4", "poster": "assets/posters/0_Concert_Crowd_720x1280.jpg"}, {"logos": [], "event": "אואזיס · בריטניה ואירופה", "date": "מאי–ספטמבר 2027", "m": 202705, "tag": "כרטיס + 2 לילות", "pts": "5,200", "type": "רוק", "featured": 1, "about": "Oasis Live '27 באצטדיון מלא, כרטיס על הדשא ושני לילות בעיר ההופעה.", "dates": ["גלזגו · מאי", "מנצ׳סטר · יוני", "מינכן · יולי", "רומא · יולי", "נבוורת׳ · ספטמבר"], "f1": "אואזיס", "f2": ["בריטניה ואירופה"], "src": "POV%20Videos/0_Musician_Playing_Guitar_720x1280.mp4", "poster": "assets/posters/0_Musician_Playing_Guitar_720x1280.jpg"}], "seek": [["אמן", "את מי בא לכם לראות?"], ["יעד", "לאן בא לכם?"], ["מתי", "מתי בא לכם?"]]}, "fest": {"t": "פסטיבלים", "n": 2, "sub": "ימים שלמים של מוזיקה,<br>משולמים בנקודות הקיימות שלך", "ev": [{"logos": ["tomorrowland.png"], "event": "Tomorrowland Winter · אלפ ד׳ואז", "date": "20–27 במרץ 2027", "m": 202703, "tag": "שבוע פסטיבל + סקי־פס", "pts": "12,600", "type": "אלקטרוני", "featured": 1, "about": "שבוע באלפ ד׳ואז: כרטיס לפסטיבל, סקי־פס ל־250 ק״מ מסלולים, טיסות לליון ומלון בלב העיירה.", "dates": ["20–27 במרץ"], "f1": "אלקטרוני", "f2": ["צרפת"], "src": "POV%20Videos/0_Concert_Music_Festival_720x1280.mp4", "poster": "assets/posters/0_Concert_Music_Festival_720x1280.jpg"}, {"logos": ["tomorrowland.png"], "event": "Tomorrowland · בלגיה", "date": "יולי 2027", "m": 202707, "tag": "3 ימי פסטיבל", "pts": "6,100", "type": "אלקטרוני", "featured": 1, "about": "שלושה ימים ב־Tomorrowland בבום, כולל מתחם לינה, צמיד מלא וכניסה לכל הבמות.", "dates": ["סופ״ש ראשון · יולי", "סופ״ש שני · יולי"], "f1": "אלקטרוני", "f2": ["בלגיה"], "src": "POV%20Videos/0_Festival_Music_Festival_720x1280.mp4", "poster": "assets/posters/0_Festival_Music_Festival_720x1280.jpg"}], "seek": [["סגנון", "איזה סגנון?"], ["מדינה", "באיזו מדינה?"], ["מתי", "מתי בא לכם?"]]}};
 /* every world in one list — each experience keeps its own data, but the three
    search facets become shared ones: world, destination, month */
 const CAT = {
@@ -2243,7 +2235,7 @@ const CAT = {
     ...d, f1: c.t, f2: [d.event.split(' · ')[1]],
   }))).sort((a, b) => a.m - b.m),
 };
-document.title = 'Allstars by Flyall — ' + CAT.t;
+document.title = 'FlyAll — ' + CAT.t;
 const ARC   = CAT.ev;
 const CTA_LABEL = 'שמרו לי מקום';
 const ARROW    = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
@@ -2303,10 +2295,9 @@ function buildArc(){
     '<a class="lead__home" href="pov-reels-v2.html">' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
       'חזרה לעמוד הראשי</a>' +
-    '<p class="ast" dir="ltr"><b>Allstars</b><span>by Flyall</span></p>'+
     '<h2><b>'+CAT.t+'</b></h2>'+
     '<p class="lead__sub">'+CAT.n+' חוויות<i></i>'+
-      'החל מ־<b>'+FROM+' כסף Flyall / ₪</b></p>');
+      'החל מ־<b>'+FROM+' נק׳</b> <small class="ils">(₪'+FROM+')</small></p>');
   /* our light green confetti, out of the ring */
   const lmeConfetti = from => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !from) return;
@@ -2331,8 +2322,8 @@ function buildArc(){
     '<span class="lme__ring" aria-hidden="true"><svg viewBox="0 0 92 92"><defs><linearGradient id="lmeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B5ECE"/><stop offset=".5" stop-color="#824AEA"/><stop offset="1" stop-color="#F63DE4"/></linearGradient></defs>' +
       '<circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg>' +
       '<b class="lme__n"></b></span>' +
-    '<span class="lme__tx"><b>יש לכם <span class="lme__have"></span> כסף Flyall</b><small class="lme__left"></small><small class="lme__pp">לאדם בחדר זוגי</small></span>' +
-    '<button class="lme__calc" type="button" aria-label="מחשבון כסף Flyall" title="מחשבון כסף Flyall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button>');
+    '<span class="lme__tx"><b>יש לכם <span class="lme__have"></span> נקודות קיימות</b><small class="lme__left"></small><small class="lme__pp">לאדם בחדר זוגי</small></span>' +
+    '<button class="lme__calc" type="button" aria-label="מחשבון נקודות" title="מחשבון נקודות"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button>');
   me.querySelector('.lme__calc').onclick = () => (me._calc = me._calc || calcPopup(num(cheap.pts), kindOf(cheap))).open();
   const dream = cheap;   /* always the cheapest experience on the page */
   me._paint = () => {
@@ -2340,7 +2331,7 @@ function buildArc(){
     me.querySelector('.lme__n').textContent = Math.round(Math.min(1, have / price) * 100) + '%';
     me.querySelector('.lme__have').textContent = have.toLocaleString('en-US');
     me.querySelector('.lme__left').innerHTML = left
-      ? 'עוד <em>' + left.toLocaleString('en-US') + ' כסף Flyall</em> לחוויה המשתלמת ביותר'
+      ? 'עוד <em>' + left.toLocaleString('en-US') + ' נק׳</em> לחוויה המשתלמת ביותר'
       : (n => '<em class="ok">מספיק לחבילה מלאה ' + (n === 1 ? 'בחוויה אחת' : 'ב־' + n + ' חוויות') + '</em> כאן')   /* 18.10: shorter, so it stays on one line */(ARC.filter(d => num(d.pts) <= have).length);   /* 18.10: fully covered, and how many */
     /* enough: the same card, and on first sight a little of our green confetti from the ring */
     if (!left && !me._cheered) { me._cheered = true; setTimeout(() => lmeConfetti(me.querySelector('.lme__ring')), 900); }
@@ -2351,7 +2342,7 @@ function buildArc(){
   setTimeout(me._paint, 450);
   /* guest: the same slot asks why pay in money when points will do */
   const why = el('div','lead__why',
-    '<p><b>למה לשלם בכסף,</b> <br>כשאפשר לשלם <em>בכסף Flyall?</em></p>' +
+    '<p><b>למה לשלם בכסף,</b> <br>כשאפשר לשלם <em>בנקודות?</em></p>' +
     '<small>כל קנייה בכרטיס FlyAll מקרבת אתכם לחוויה הבאה</small>' +
     '<a href="#join">הצטרף לכרטיס FlyAll<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>');
   lead.appendChild(why);
@@ -2439,13 +2430,13 @@ function buildList(){
   const paintTabs = () => {
     wtabs.querySelectorAll('button').forEach(b => {
       const on = (b.dataset.w || null) === sel.f1; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    /* the title and its line are the chosen world's: "ספורט · 5 חוויות · החל מ־5,400 כסף Flyall / ₪", not always all of them */
+    /* the title and its line are the chosen world's: "ספורט · 5 חוויות · החל מ־5,400 נק׳", not always all of them */
     const lead = wtabs.closest('.lead'), h = lead && lead.querySelector('h2 b'), sub = lead && lead.querySelector('.lead__sub');
     if (!h || !sub) return;
     const pool = ARC.filter(d => !sel.f1 || d.f1 === sel.f1), low = Math.min(...pool.map(d => num(d.pts))).toLocaleString('en-US');
     h.textContent = sel.f1 || 'כל החוויות';
-    sub.innerHTML = pool.length + ' חוויות<i></i>החל מ־<b>' + low + ' כסף Flyall / ₪</b>';
-    document.title = 'Allstars by Flyall — ' + (sel.f1 || 'כל החוויות');
+    sub.innerHTML = pool.length + ' חוויות<i></i>החל מ־<b>' + low + ' נק׳</b> <small class="ils">(₪' + low + ')</small>';
+    document.title = 'FlyAll — ' + (sel.f1 || 'כל החוויות');
   };
   box._paintTabs = paintTabs;
   wtabs.addEventListener('click', e => {
@@ -2663,12 +2654,12 @@ function buildList(){
         '<span class="row__kicker">' + d.type + ' · ' + place + '</span>' +
         '<h4>' + title + '</h4>' +
         '<span class="row__play">' + PLAY_IC + '</span>' +
-        '<span class="row__ok">' + OK_IC + 'מכוסה בכסף Flyall</span>' +
+        '<span class="row__ok">' + OK_IC + 'מכוסה בנקודות</span>' +
       '</div>' +
-      '<div class="row__txt"><b>' + title + '</b><small>' + place + ' · ' + d.date + '</small><span class="row__ok">' + OK_IC + 'מכוסה בכסף Flyall</span></div>' +
+      '<div class="row__txt"><b>' + title + '</b><small>' + place + ' · ' + d.date + '</small><span class="row__ok">' + OK_IC + 'מכוסה בנקודות</span></div>' +
       '<div class="row__info">' +
         '<p class="row__meta"><span>' + place + '</span><i></i><span>' + d.date + '</span></p>' +
-        '<span class="row__pill">החל מ־<b>' + d.pts + ' כסף Flyall / ₪</b></span>' +
+        '<span class="row__pill">החל מ־<b>' + d.pts + ' נק׳</b> <small class="ils">(₪' + d.pts + ')</small></span>' +
       '</div>' +
       '<i class="row__bar"><b></b></i>');
     const v = freshVideo(d.src, 'none');
@@ -2839,9 +2830,9 @@ function buildList(){
 /* ================= THE EXPERIENCE · full-frame view ================= */
 const DATES = ['12–15 במרץ', '2–5 באפריל', '9–12 במאי'];
 const PACKS = [
-  ['בסיס',  '6,000 כסף Flyall / ₪'],
-  ['פלוס',  '7,200 כסף Flyall / ₪'],
-  ['VIP',   '8,500 כסף Flyall / ₪'],
+  ['בסיס',  '6,000 נק׳'],
+  ['פלוס',  '7,200 נק׳'],
+  ['VIP',   '8,500 נק׳'],
 ];
 /* the account's balance; shown only in the "enough points" version of the page */
 /* demo: one balance everywhere, the same 500 the lobby shows; the points switch only
@@ -2856,7 +2847,7 @@ const HAVE = (() => {
   const coins = document.querySelector('.fa-points__coins');
   return '<span class="rd__have__glint"></span>'
     + '<span class="rd__have__ic">' + (coins ? coins.outerHTML.replace('fa-points__coins', '') : '') + '</span>'
-    + '<span class="rd__have__tx"><b>יש לכם ' + ENOUGH.toLocaleString('en-US') + ' כסף Flyall</b>'
+    + '<span class="rd__have__tx"><b>יש לכם ' + ENOUGH.toLocaleString('en-US') + ' נק׳</b>'
     + '<span>מספיק לחבילת ' + pack + ', בלי לצבור עוד</span></span>'
     + '<button class="rd__have__go" type="button">לרכישה</button>';
 })();
@@ -2968,12 +2959,12 @@ const HOW = [
     p: ['חופשה, הופעה או משחק שתמיד רציתם!',
         'בוחרים מועד, מזמינים עכשיו ומשלמים אחר כך'],
     note: ['20% מקדמה', 'מהסכום הסופי, והחלום מוזמן לכם למועד שבחרתם'] },
-  { art: ART_CARD, tone: 'purple', h: 'צוברים כסף Flyall עד לחלום',
+  { art: ART_CARD, tone: 'purple', h: 'צוברים נקודות עד לחלום',
     p: ['משתמשים בכרטיס אשראי FlyAll וצוברים',
-        'כסף Flyall עד המועד שנקבע'],
-    note: ['כל 1 כסף Flyall שווה ₪1', 'כמה שיותר כסף Flyall, ככה פחות משלמים מהכיס בסוף'] },
+        'נקודות עד המועד שנקבע'],
+    note: ['1 נקודה = 1₪', 'כמה שיותר נקודות, ככה פחות כסף בסוף'] },
   { art: ART_FLY,  tone: 'magenta', h: 'משלימים את היתרה ומגשימים',
-    p: ['משלימים את היתרה בכסף Flyall, ב־₪ או גם וגם,',
+    p: ['משלימים את היתרה בנקודות, בכסף או גם וגם,',
         'ויוצאים להגשים את החלום'],
     note: ['עד חודשיים לפני המועד', 'מסיימים את התשלום, והחופשה מתחילה'],
     cta: 'יוצאים לדרך' },   /* 18.10: no dates picked yet, so this leads to them, not to a purchase */
@@ -3113,8 +3104,8 @@ function xmeHTML(d){
   return '<div class="xme"><span class="xme__ring" aria-hidden="true"><svg viewBox="0 0 92 92"><defs><linearGradient id="xmeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B5ECE"/><stop offset=".5" stop-color="#824AEA"/><stop offset="1" stop-color="#F63DE4"/></linearGradient></defs>'
     + '<circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - k)) + '"/></svg>'
     + '<b class="xme__n">' + Math.round(k * 100) + '%</b></span>'
-    + '<span class="xme__tx"><b>יש לכם <span>' + nfmt(BALANCE) + '</span> כסף Flyall</b><small>נשאר לכם לצבור עוד <em>' + nfmt(Math.max(0, price - BALANCE)) + '</em> כסף Flyall, וכל החלום מכוסה</small><small class="xme__pp">לאדם בחדר זוגי</small></span>'
-    + '<button class="xme__calc" type="button" aria-label="מחשבון כסף Flyall" title="מחשבון כסף Flyall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button></div>';
+    + '<span class="xme__tx"><b>יש לכם <span>' + nfmt(BALANCE) + '</span> נקודות קיימות</b><small>נשאר לכם לצבור עוד <em>' + nfmt(Math.max(0, price - BALANCE)) + '</em> נקודות, וכל החלום מכוסה</small><small class="xme__pp">לאדם בחדר זוגי</small></span>'
+    + '<button class="xme__calc" type="button" aria-label="מחשבון נקודות" title="מחשבון נקודות"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button></div>';
 }
 const dreamCalc = (price, kind, months) => calcPopup(price, kind, months);
 
@@ -3139,18 +3130,18 @@ function calcPopup(price, kind = 'ההופעה', CALC_MONTHS = 6){   /* kind: ה
   const scrim = el('div', 'cc-scrim');
   const cc = el('div', 'cc cc--cal',
       '<button class="cc__x" type="button" aria-label="סגירה">' + X_IC + '</button>'
-    + '<div class="cc__top"><span class="fa-card" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></span><h4 class="cc__h">כמה כסף Flyall <b>תצברו עד ' + kind + '?</b></h4></div>'
+    + '<div class="cc__top"><span class="fa-card" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></span><h4 class="cc__h">כמה נקודות <b>תצברו עד ' + kind + '?</b></h4></div>'
     + '<div class="cal__row"><p>ההוצאה החודשית שלי בכרטיס</p><b class="cal__amt"></b></div>'
     + '<input class="cal__range" type="range" min="' + MIN + '" max="' + MAX + '" step="500" aria-label="הוצאה חודשית בכרטיס">'
     + '<div class="cal__ends"><span>₪' + nfmt(MIN) + '</span><span>₪' + nfmt(MAX) + '</span></div>'
     + '<div class="cal__res" aria-live="polite">'
-    +   '<p class="cal__lbl">כסף Flyall עתידי עד חיוב היתרה · ' + CALC_MONTHS + ' חודשים</p>'
-    +   '<p class="cal__big"><b class="cal__year"></b><small>כסף Flyall</small></p>'
-    +   '<p class="cal__eq">כל 1 כסף Flyall שווה ₪1</p>'
+    +   '<p class="cal__lbl">נקודות עתידיות עד חיוב היתרה · ' + CALC_MONTHS + ' חודשים</p>'
+    +   '<p class="cal__big"><b class="cal__year"></b><small>נק׳</small></p>'
+    +   '<p class="cal__eq">1 נק׳ = ₪1</p>'
     +   '<p class="cal__tot"><span class="cal__with"></span><b class="cal__all"></b></p>'
     +   '<p class="cc__end"></p></div>'
     + '<a class="cc__go" href="#">לבחירת החלום</a>');
-  cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון כסף Flyall');
+  cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון נקודות');
   document.body.append(scrim, cc);
   const q = c => cc.querySelector(c), range = q('.cal__range');
   let spend = 0;
@@ -3171,13 +3162,13 @@ function calcPopup(price, kind = 'ההופעה', CALC_MONTHS = 6){   /* kind: ה
     range.value = spend;
     range.style.setProperty('--p', ((spend - MIN) / (MAX - MIN) * 100).toFixed(1) + '%'); range.style.setProperty('--pf', ((spend - MIN) / (MAX - MIN)).toFixed(4));
     roll(q('.cal__year'), earn);
-    q('.cal__with').textContent = 'ביחד עם ' + nfmt(have()) + ' כסף Flyall שכבר יש לכם';
-    q('.cal__all').textContent = nfmt(tot) + ' כסף Flyall';
+    q('.cal__with').textContent = 'ביחד עם ' + nfmt(have()) + ' הנקודות הקיימות שלכם';
+    q('.cal__all').textContent = nfmt(tot) + ' נק׳';
     const end = q('.cc__end');
     end.classList.toggle('ok', !left);
     end.innerHTML = left
-      ? 'החלום: <b>' + nfmt(price) + ' כסף Flyall / ₪</b> · נשאר להשלים <b>' + nfmt(left) + ' כסף Flyall / ₪</b>'
-      : 'ההוצאה החודשית הזו מכסה את כל החלום (' + nfmt(price) + ' כסף Flyall / ₪). טסים בחינם!';
+      ? 'החלום: <b>' + nfmt(price) + ' נק׳</b> · נשאר להשלים <b>' + nfmt(left) + ' נק׳</b>, בנקודות או בכסף'
+      : 'ההוצאה החודשית הזו מכסה את כל החלום (' + nfmt(price) + ' נק׳). טסים בחינם!';
   };
   const setSpend = v => { spend = Math.max(MIN, Math.min(MAX, v)); draw(); };
   range.oninput = () => setSpend(+range.value);
@@ -3244,7 +3235,7 @@ const songHTML = () => '';   /* 18.10: no player or button: the song plays as th
 function dealHTML(d){
   const price = +String(d.pts).replace(/[^0-9]/g, ''), dep = Math.round(price * .2);
   const xd = XD_ALL[d.event.split(' · ')[0]] || [];
-  return '<p class="rd__px"><span class="u-only"><b>החל מ־' + nfmt(price) + ' כסף Flyall / ₪</b></span>'
+  return '<p class="rd__px"><span class="u-only"><b>החל מ־' + nfmt(price) + ' נק׳</b><small>(₪' + nfmt(price) + ')</small></span>'
     +   '<span class="g-only"><b>החל מ־₪' + nfmt(price) + '</b></span></p>'   /* 18.10: a guest has no points: shekels only */
     + '<section class="xp__deal" aria-label="איך משלמים">'
     + xmeHTML(d)   /* 18.10: the points card sits inside the dark deal box, its first part */
@@ -3254,7 +3245,7 @@ function dealHTML(d){
     +   '<button class="xp__how" type="button"><i>?</i><span>איך זה עובד</span></button>'
     +   '<a class="xp__join g-only" href="#join">להצטרפות לכרטיס FlyAll</a></div>'
     /* 18.10: the line under the deposit is gone: the card above and "איך זה עובד" already say it */
-    +   '<p class="xp__enough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>יש לכם <b>' + nfmt(ENOUGH) + ' כסף Flyall</b>, מספיק כדי לרכוש הכל בכסף Flyall</span><i></i><i></i><i></i></p>'
+    +   '<p class="xp__enough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>יש לכם <b>' + nfmt(ENOUGH) + ' נק׳</b>, מספיק כדי לרכוש הכל בנקודות</span><i></i><i></i><i></i></p>'
     +   '<div class="xd-in"><button class="xd-back" type="button">' + BACK_IC + 'חזרה</button>'
     +     '<h4 class="xd-h">מתי בא לכם <b>לטוס?</b></h4>'
     +     (isTbc(d) ? '<p class="xd-tbc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3 2"/></svg><span><b>מועד המשחק עדיין לא סופי.</b> הליגה קובעת את התאריך הסופי, ונעדכן אתכם ברגע שייקבע.</span></p>' : '')
@@ -3308,7 +3299,7 @@ function wireDeal(sl, d){
     xin.querySelectorAll('[data-xd]').forEach(n => n.classList.toggle('on', n === t));
     /* 18.10: the chosen window's own price, in points and shekels as everywhere else (a point = ₪1) */
     xin.querySelector('.xd-pick').innerHTML = '<span class="xd-pick__l"><span><bdi dir="ltr">' + a + '–' + b + '</bdi> (' + dows(a, b) + ') · ' + nights(a, b) + ' לילות' + (city ? ' ב' + city : '') + '</span>' + (evd ? '<span class="xd-pick__ev">' + evLine(d, evd) + '</span>' : '') + '</span>'
-      + '<span class="xd-pick__p"><b>' + nfmt(p) + ' כסף Flyall / ₪</b></span>';   /* 18.10: no price again here: the experience said it a moment ago */
+      + '<span class="xd-pick__p"><b>' + nfmt(p) + ' נק׳</b><small>(₪' + nfmt(p) + ')</small></span>';   /* 18.10: no price again here: the experience said it a moment ago */
     go.removeAttribute('aria-disabled');
     /* 18.10: the booking flow opens on this dream: its name, city, dates, price and picture */
     const [ttl, place] = d.event.split(' · '), stop = (String((d.dates || [])[+t.dataset.xd] || '').split(' · ')[1] ? String(d.dates[+t.dataset.xd]).split(' · ')[0] : '').replace(/^סופ״ש.*$/, '');   /* 18.10: a festival weekend ("סופ״ש ראשון") is not a city */
@@ -3405,9 +3396,9 @@ function howFor(d){
   const kind = /Tomorrowland/.test(d.event) ? 'הפסטיבל' : /סלין דיון|אואזיס/.test(d.event) ? 'ההופעה' : 'המשחק';
   return [
     { h: 'מזמינים את ' + name, p: [[city, d.date].filter(Boolean).join(' · '), 'בוחרים מועד, מזמינים עכשיו ומשלמים אחר כך'],
-      note: [nfmt(dep) + ' כסף Flyall שכבר יש לכם', 'מקדמה של 20%, והחלום מוזמן לכם למועד שבחרתם'] },
-    { h: left ? 'צוברים עוד ' + nfmt(left) + ' כסף Flyall עד ' + kind : HOW[1].h, p: HOW[1].p, note: HOW[1].note },
-    { h: 'משלימים ' + nfmt(price - dep) + ' כסף Flyall ומגשימים', p: HOW[2].p,
+      note: [nfmt(dep) + ' נקודות קיימות', 'מקדמה של 20%, והחלום מוזמן לכם למועד שבחרתם'] },
+    { h: left ? 'צוברים עוד ' + nfmt(left) + ' נקודות עד ' + kind : HOW[1].h, p: HOW[1].p, note: HOW[1].note },
+    { h: 'משלימים ' + nfmt(price - dep) + ' נקודות ומגשימים', p: HOW[2].p,
       note: ['60 יום לפני ' + kind, HOW[2].note[1]] }
   ];
 }
@@ -3714,10 +3705,10 @@ setTimeout(start, 120);
   set(mode);
   /* enough points to buy / still earning: moves the balance and shows the "you have enough" banner */
   const pbar = el('div','who who--pts',
-    '<button type="button" data-p="earn">צבירת כסף Flyall</button>' +
-    '<button type="button" data-p="enough">מספיק כסף Flyall</button>');
+    '<button type="button" data-p="earn">צבירת נקודות</button>' +
+    '<button type="button" data-p="enough">מספיק נקודות</button>');
   pbar.setAttribute('role','group');
-  pbar.setAttribute('aria-label','מצב כסף Flyall');
+  pbar.setAttribute('aria-label','מצב נקודות');
   /* a guest has no points, so the "enough" banner and its room only apply when signed in */
   function applyPts(){
     if (pm === 'enough' && mode === 'user') document.documentElement.dataset.points = 'enough';

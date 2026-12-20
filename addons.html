@@ -37,7 +37,7 @@ document.addEventListener('click', function (e) {
 <style>html.clean .who{display:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Allstars by Flyall — כל התוספות</title>
+<title>FlyAll — כל התוספות</title>
 <style>
 
 /* ---- brand face ---- */
@@ -518,7 +518,7 @@ body{color:var(--ink)}
 .o2 .k,.o2 .k > div{min-width:0}
 .o2 .k .buyrow{align-items:flex-end;gap:6px}
 .o2 .k .buyrow .pill{min-width:0;flex:0 1 auto}
-/* the guest price ("₪… · או … כסף Flyall / ₪") is too long for a half-width card: it breaks onto a second line */
+/* the guest price ("₪… · או … נק׳") is too long for a half-width card: it breaks onto a second line */
 .o2 .k:not(.k--hero) .pill{flex-direction:column;align-items:flex-start;height:auto;min-height:28px;
  padding:6px 12px;gap:2px;border-radius:14px;line-height:1.2}
 .o2 .k:not(.k--hero) .pill .g-dot{display:none}
@@ -831,7 +831,7 @@ body.is-guest .trip{display:none}
 
       <a class="fa-join" href="#join">הצטרף ל-FlyAll</a>
       <a class="fa-points" href="#points">
-        <span class="fa-sr">יתרת כסף Flyall שלי:</span>
+        <span class="fa-sr">יתרת הנקודות שלי:</span>
         <span class="fa-points__value">500</span>
         <svg class="fa-points__coins" viewBox="86.625 25.125 18.75 13.75" aria-hidden="true"
              xmlns="http://www.w3.org/2000/svg"><path d="M100.375 28.9977V28.5625C100.375 26.6031 97.4195 25.125 93.5 25.125C89.5805 25.125 86.625 26.6031 86.625 28.5625V31.6875C86.625 33.3195 88.6758 34.6164 91.625 35.0047V35.4375C91.625 37.3969 94.5805 38.875 98.5 38.875C102.42 38.875 105.375 37.3969 105.375 35.4375V32.3125C105.375 30.6953 103.389 29.3969 100.375 28.9977ZM104.125 32.3125C104.125 33.3453 101.72 34.5 98.5 34.5C98.2086 34.5 97.9195 34.4898 97.6344 34.4711C99.3195 33.857 100.375 32.8594 100.375 31.6875V30.2609C102.709 30.6086 104.125 31.5523 104.125 32.3125ZM91.625 33.7383V31.8797C92.2467 31.9607 92.873 32.0009 93.5 32C94.127 32.0009 94.7533 31.9607 95.375 31.8797V33.7383C94.7542 33.83 94.1275 33.8757 93.5 33.875C92.8725 33.8757 92.2458 33.83 91.625 33.7383ZM99.125 30.5883V31.6875C99.125 32.343 98.1555 33.0469 96.625 33.4742V31.6484C97.6336 31.4039 98.4875 31.0398 99.125 30.5883ZM93.5 26.375C96.7195 26.375 99.125 27.5297 99.125 28.5625C99.125 29.5953 96.7195 30.75 93.5 30.75C90.2805 30.75 87.875 29.5953 87.875 28.5625C87.875 27.5297 90.2805 26.375 93.5 26.375ZM87.875 31.6875V30.5883C88.5125 31.0398 89.3664 31.4039 90.375 31.6484V33.4742C88.8445 33.0469 87.875 32.343 87.875 31.6875ZM92.875 35.4375V35.1117C93.0805 35.1195 93.2883 35.125 93.5 35.125C93.8031 35.125 94.0992 35.1148 94.3898 35.0977C94.7127 35.2132 95.0416 35.3113 95.375 35.3914V37.2242C93.8445 36.7969 92.875 36.093 92.875 35.4375ZM96.625 37.4883V35.625C97.2465 35.7085 97.8729 35.7503 98.5 35.75C99.127 35.7509 99.7533 35.7107 100.375 35.6297V37.4883C99.1316 37.6706 97.8684 37.6706 96.625 37.4883ZM101.625 37.2242V35.3984C102.634 35.1539 103.488 34.7898 104.125 34.3383V35.4375C104.125 36.093 103.155 36.7969 101.625 37.2242Z"/></svg>
@@ -885,7 +885,7 @@ body.is-guest .trip{display:none}
         <span class="fa-dh__rule" aria-hidden="true"><img src="assets/header-desktop/divider.svg" width="42" height="1" alt=""></span>
         <a class="fa-dh__join" href="#join">הצטרפות לכרטיס FlyAll</a>
         <a class="fa-dh__points" href="#points">
-          <span dir="rtl">ענת, ברשותך <b><span class="fa-points__say">500</span> כסף Flyall</b> לרכישה באתר</span>
+          <span dir="rtl">ענת, ברשותך <b><span class="fa-points__say">500</span> נקודות</b> לרכישה באתר</span>
           <img src="assets/header-desktop/coins.svg" width="32" height="32" alt="">
         </a>
       </div>
@@ -1008,8 +1008,9 @@ const road = ITEMS.filter(d => d.v);
 const SHELF = ['kit','esim','pillow','suitcase','tag','passport','bottle'];
 const kits = SHELF.map(by);
 /* guest: the money price first, the points as the card holder's teaser */
-const gprice = d => '<span class="g-price"><span class="g-m">'+fmt(d.pts)+' כסף Flyall / ₪</span></span>';
-const pill = (d, sm) => '<span class="pill'+(sm?' pill--sm':'')+'"><span class="m-price"><b>'+fmt(d.pts)+'</b> כסף Flyall / ₪</span>'+gprice(d)+'</span>';
+const gprice = d => '<span class="g-price"><span class="g-m">₪'+fmt(d.pts)+'</span><span class="g-dot">·</span>' +
+  '<span class="g-p">או <b>'+fmt(d.pts)+'</b> נק׳ <span class="spark" aria-hidden="true"></span></span></span>';
+const pill = (d, sm) => '<span class="pill'+(sm?' pill--sm':'')+'"><span class="m-price"><b>'+fmt(d.pts)+'</b> נק׳</span>'+gprice(d)+'</span>';
 /* a photo when the add-on has one, otherwise the product art on the soft tint */
 const vis = (d, wrap) => d.img
   ? '<img class="ph" src="'+d.img+'" alt="" style="object-position:'+(d.pos||'50% 50%')+'">'
@@ -1039,13 +1040,13 @@ const BAG = (() => {
   return '<div class="trip">' +
     arc('m', '0 0 320 80', 'M24 66 Q160 -14 296 60', [24, 66], [296, 60]) +
     arc('d', '0 0 1000 124', 'M970 84 Q500 -40 30 84', [970, 84], [30, 84], ['הבית', 'החופשה']) +
-    '<strong>כסף Flyall שלכם כבר בדרך לחופשה</strong>' +
+    '<strong>הנקודות שלכם כבר בדרך לחופשה</strong>' +
     '<span>בחרו איפה לשדרג אותה</span></div>';
 })();
 const LEAD = '<section class="lead">' +
   '<a class="lead__home" href="pov-reels-v2.html">'+ARROW+'<span>חזרה לעמוד הראשי</span></a>' +
   '<h2>כל התוספות</h2>' +
-  '<p class="lead__sub">'+ITEMS.length+' תוספות<i></i>החל מ־<b>'+fmt(Math.min(...ITEMS.map(d=>d.pts)))+' כסף Flyall / ₪</b></p>' + BAG + '</section>';
+  '<p class="lead__sub">'+ITEMS.length+' תוספות<i></i>החל מ־<b>₪'+fmt(Math.min(...ITEMS.map(d=>d.pts)))+'</b> או <b>'+fmt(Math.min(...ITEMS.map(d=>d.pts)))+'</b> נק׳</p>' + BAG + '</section>';
 const HEAD = (t, n, end) => '<div class="bhead"><h3>'+t+'</h3>'+(end||'')+'</div>';
 const SORTBTN = '<button class="bhead__link" type="button"><span>הכי משתלם</span>'+SORT+'</button>';
 
@@ -1056,7 +1057,7 @@ const strip = d => '<article class="row"><div class="row__v">' +
   '<video src="'+d.v+'" poster="'+d.img+'" style="object-position:'+d.pos+'" muted loop playsinline autoplay preload="metadata"></video>' +
   '<span class="row__kicker">'+d.kick+'</span><h4>'+d.t+'</h4></div>' +
   '<div class="row__info"><p class="row__meta">'+d.meta.map(m => '<span>'+m+'</span>').join('<i></i>')+'</p>' +
-  '<span class="row__pill"><span class="m-price"><b>'+fmt(d.pts)+'</b> כסף Flyall / ₪</span>'+gprice(d)+'</span></div></article>';
+  '<span class="row__pill"><span class="m-price"><b>'+fmt(d.pts)+'</b> נק׳</span>'+gprice(d)+'</span></div></article>';
 /* the first runs full width; the last does too when the rest don't pair up */
 const kit = (d, i) => '<article class="k'+(i === 0 || (i === kits.length - 1 && kits.length % 2 === 0) ? ' k--hero' : '')+'"><div class="img">'+vis(d)+'</div><div>' +
   (d.isNew ? '<p class="eyebrow" style="margin:0 0 8px">חדש</p>' : '') +
@@ -1064,7 +1065,7 @@ const kit = (d, i) => '<article class="k'+(i === 0 || (i === kits.length - 1 && 
 
 const stage = document.getElementById('stage');
 stage.className = 'page o2';
-document.title = 'Allstars by Flyall — כל התוספות';
+document.title = 'FlyAll — כל התוספות';
 
 const DESK = matchMedia('(min-width:1024px)');
 const KITSUB = '<p class="bhead__sub">עוד כמה דברים קטנים שעושים את כל ההבדל בחופשה.</p>';
