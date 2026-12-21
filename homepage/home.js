@@ -150,14 +150,15 @@ const fanCard = () => $$('.fan-deal', arc).forEach(d => { $('h3', d).textContent
 const ART = k => `<img src="photos/goods-${k}.jpg" alt="" loading="lazy">`;
 let who = 'high';
 /* --- everything that completes a trip, by the moment it is for. Products and prices are the Dream Store demo's --- */
+/* order (Mor, 21.12.2026): eSIM, lounge, insurance, Fast Track, transfer, parking, baggage */
 const ROAD = [
+  { t: 'eSIM לגלישה', at: 'ביעד', s: '10GB ב־30 מדינות', p: 90, i: 'photos/addon-esim.jpg', pos: '50% 50%' },
+  { t: 'טרקלין Premium', at: 'בנתב״ג', s: 'אוכל, שתייה ושקט לפני הטיסה', p: 180, i: 'perks/premium-lounge.jpg', pos: '60% 50%' },
   { t: 'ביטוח ביטול מכל סיבה', at: 'לפני הנסיעה', s: 'מבטלים מכל סיבה, ומקבלים את הכסף', p: 150, i: 'photos/addon-insurance-calm.jpg', pos: '55% 50%' },
+  { t: 'Fast Track', at: 'בנתב״ג', s: 'מסלול מהיר בבידוק', p: 120, i: 'perks/fast-track.jpg', pos: '62% 50%' },
   { t: 'העברה VIP', at: 'מהבית', s: 'רכב פרטי לשדה ובחזרה', p: 390, i: 'perks/vip-transfer.jpg', pos: '68% 50%' },
   { t: 'חניה בנתב״ג', at: 'בנתב״ג', s: 'חניון מקורה, והסעה לטרמינל', p: 240, i: 'photos/addon-parking-terminal.jpg', pos: '45% 50%' },
-  { t: 'טרקלין Premium', at: 'בנתב״ג', s: 'אוכל, שתייה ושקט לפני הטיסה', p: 180, i: 'perks/premium-lounge.jpg', pos: '60% 50%' },
-  { t: 'Fast Track', at: 'בנתב״ג', s: 'מסלול מהיר בבידוק', p: 120, i: 'perks/fast-track.jpg', pos: '62% 50%' },
   { t: 'כבודה ובחירת מושב', at: 'בטיסה', s: 'מזוודה של 23 ק״ג ומושב ליד החלון', p: 260, i: 'photos/addon-seat.jpg', pos: '36% 50%' },
-  { t: 'eSIM לגלישה', at: 'ביעד', s: '10GB ב־30 מדינות', p: 90, i: 'photos/addon-esim.jpg', pos: '50% 50%' },
 ];
 /* the deck's add-ons with no film or photo of their own: a line icon on the brand gradient */
 const ICO = { shield: '<path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/>', park: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3.500a3 3 0 0 1 0 6H10"/>', seat: '<path d="M8 3v10a2 2 0 0 0 2 2h6l2 6"/><path d="M8 13h8M6 21h8"/>', car: '<path d="M5 17v-5l2-5h10l2 5v5H5zM5 17v2M19 17v2"/><circle cx="8.500" cy="14" r="1"/><circle cx="15.500" cy="14" r="1"/>' };
