@@ -516,3 +516,4 @@
 /* on a light card the glass is milkier and the words are ink */
 .is-guest .deal.cut .only,.f-hfa .f-only{background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(58,26,124,.12)}
 .is-guest .deal.cut .only::before,.f-hfa .f-only::before{background:linear-gradient(100deg,#1B5ECE,#824AEA 50%,#F63DE4)}
+.is-guest .only,.f-hfa .f-only{padding:6px 12px}
