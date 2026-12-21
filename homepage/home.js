@@ -149,23 +149,25 @@ const ART = k => `<img src="photos/goods-${k}.jpg" alt="" loading="lazy">`;
 let who = 'high';
 /* --- everything that completes a trip, by the moment it is for. Products and prices are the Dream Store demo's --- */
 const ROAD = [
-  { t: 'ביטוח ביטול מכל סיבה', at: 'לפני הנסיעה', s: 'מבטלים מכל סיבה, ומקבלים את הכסף', p: 150, ico: 'shield' },
+  { t: 'ביטוח ביטול מכל סיבה', at: 'לפני הנסיעה', s: 'מבטלים מכל סיבה, ומקבלים את הכסף', p: 150, i: 'photos/addon-insurance.jpg', pos: '64% 50%' },
   { t: 'העברה VIP', at: 'מהבית', s: 'רכב פרטי לשדה ובחזרה', p: 390, i: 'perks/vip-transfer.jpg', pos: '68% 50%' },
-  { t: 'חניה בנתב״ג', at: 'בנתב״ג', s: 'חניון מקורה, והסעה לטרמינל', p: 240, ico: 'park' },
+  { t: 'חניה בנתב״ג', at: 'בנתב״ג', s: 'חניון מקורה, והסעה לטרמינל', p: 240, i: 'photos/addon-parking.jpg', pos: '50% 50%' },
   { t: 'טרקלין Premium', at: 'בנתב״ג', s: 'אוכל, שתייה ושקט לפני הטיסה', p: 180, i: 'perks/premium-lounge.jpg', pos: '60% 50%' },
   { t: 'Fast Track', at: 'בנתב״ג', s: 'מסלול מהיר בבידוק', p: 120, i: 'perks/fast-track.jpg', pos: '62% 50%' },
-  { t: 'כבודה ובחירת מושב', at: 'בטיסה', s: 'מזוודה של 23 ק״ג ומושב ליד החלון', p: 260, ico: 'seat' },
+  { t: 'כבודה ובחירת מושב', at: 'בטיסה', s: 'מזוודה של 23 ק״ג ומושב ליד החלון', p: 260, i: 'photos/addon-seat.jpg', pos: '36% 50%' },
   { t: 'eSIM לגלישה', at: 'ביעד', s: '10GB ב־30 מדינות', p: 90, art: 'esim' },
 ];
 /* the deck's add-ons with no film or photo of their own: a line icon on the brand gradient */
 const ICO = { shield: '<path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/>', park: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3.500a3 3 0 0 1 0 6H10"/>', seat: '<path d="M8 3v10a2 2 0 0 0 2 2h6l2 6"/><path d="M8 13h8M6 21h8"/>', car: '<path d="M5 17v-5l2-5h10l2 5v5H5zM5 17v2M19 17v2"/><circle cx="8.500" cy="14" r="1"/><circle cx="15.500" cy="14" r="1"/>' };
+/* every add-on wears a photo (Mor, 21.12.2026: no films, no icons): ours sit in photos/, the Dream Store's in its assets */
+const addOnPic = i => i.startsWith('photos/') ? i : DS + i;
 const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 const GOODS = [['טרולי FlyAll', 1200, 'suitcase'], ['ערכת נסיעה', 320, 'kit'], ['כרית צוואר', 140, 'pillow'], ['בקבוק FlyAll', 110, 'bottle'], ['כיסוי לדרכון', 90, 'passport'], ['תג מזוודה', 60, 'tag']];
 const plus = t => `<button type="button" class="x-add" aria-pressed="false" aria-label="הוספת ${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M12 5v14M5 12h14"/><path class="ok" d="M5 12.500l4.500 4.500L19 7.500"/></svg></button>`;
 const [xRoad, xGoods] = $$('#extras .x-row');
 /* the Dream Store's own add-on cards (Mor, 17.12.2026): a film that fills the card and a glass bar with the name, the price and one white circle. Here the circle is a plus, because it puts the thing in the bag */
 const xPrice = p => `<p>₪${n(p)} <small class="x-pt">או ${n(p)} נק׳</small></p>`;
-xRoad.innerHTML = ROAD.map(d => `<article class="x-card${d.soon ? ' x-later' : ''}" data-p="${d.p || 0}">${d.soon ? '<span class="x-tag">בקרוב</span>' : ''}${d.ico ? `<span class="x-ico">${ico(d.ico)}</span>` : d.art ? `<span class="x-art">${ART(d.art)}</span>` : `<video src="${d.i.replace('perks/', 'photos/').replace('.jpg', '.mp4')}" poster="${DS + d.i}" style="object-position:${d.pos}" muted loop playsinline preload="none" aria-hidden="true"></video>`}<div class="x-bar"><h3>${d.t}</h3>${d.soon ? `<p class="x-soon">${d.s}</p>` : xPrice(d.p) + plus(d.t)}</div></article>`).join('');
+xRoad.innerHTML = ROAD.map(d => `<article class="x-card${d.soon ? ' x-later' : ''}" data-p="${d.p || 0}">${d.soon ? '<span class="x-tag">בקרוב</span>' : ''}${d.ico ? `<span class="x-ico">${ico(d.ico)}</span>` : d.art ? `<span class="x-art">${ART(d.art)}</span>` : `<span class="x-art"><img src="${addOnPic(d.i)}" alt="" loading="lazy" style="object-position:${d.pos}"></span>`}<div class="x-bar"><h3>${d.t}</h3>${d.soon ? `<p class="x-soon">${d.s}</p>` : xPrice(d.p) + plus(d.t)}</div></article>`).join('');
 xGoods.innerHTML = GOODS.map(([t, p, a]) => `<article class="x-good" data-p="${p}"><span class="x-art">${ART(a)}</span><div class="x-bar"><h4>${t}</h4>${xPrice(p)}${plus(t)}</div></article>`).join('');
 /* --- the cart: a plus puts it in, the bag in the sticky header holds it. The bag shows up with the first product --- */
 const SHOP = [...ROAD.map(d => ({ ...d, where: d.at })), ...GOODS.map(([t, p, art]) => ({ t, p, art, where: 'נשלח עד הבית' }))];
@@ -178,7 +180,7 @@ const drawCart = () => {
   bags.forEach(b => { b.hidden = !c; $('b', b).textContent = c; b.setAttribute('aria-label', `העגלה שלי, ${many}`); });
   $$('.x-add').forEach(b => { const h = $('h3,h4', b.parentNode); b.setAttribute('aria-pressed', basket.has(h.dataset.t || h.textContent)); });
   $('.x-sum').hidden = !c; $('.x-sum span').innerHTML = `${many}<b>${ils(s)}</b>`;
-  $('.c-list').innerHTML = [...basket].map(([t, q]) => { const x = inCart(t); return `<li data-t="${t}"><span class="c-pic">${x.ico ? `<span class="x-ico">${ico(x.ico)}</span>` : x.art ? ART(x.art) : `<img src="${DS + x.i}" alt="" style="object-position:${x.pos}">`}</span><span class="c-name"><b>${t}</b><small>${x.where}</small></span><span class="c-q">${pm('more', t, q)}<output>${q}</output>${pm('less', t, q)}</span><b class="c-p">${ils(x.p * q)}</b></li>`; }).join('');
+  $('.c-list').innerHTML = [...basket].map(([t, q]) => { const x = inCart(t); return `<li data-t="${t}"><span class="c-pic">${x.ico ? `<span class="x-ico">${ico(x.ico)}</span>` : x.art ? ART(x.art) : `<img src="${addOnPic(x.i)}" alt="" style="object-position:${x.pos}">`}</span><span class="c-name"><b>${t}</b><small>${x.where}</small></span><span class="c-q">${pm('more', t, q)}<output>${q}</output>${pm('less', t, q)}</span><b class="c-p">${ils(x.p * q)}</b></li>`; }).join('');
   $('.c-none').hidden = !!c; $('.c-foot').hidden = !c; $('.c-pts').hidden = !BALANCE; $('.c-pts small').textContent = `יש לך ${n(BALANCE)} נקודות`;
   $('.c-sum').innerHTML = `${off ? `<span><span>מהנקודות</span><span>${ils(off)} הנחה</span></span>` : ''}<span class="t"><b>לתשלום</b><b>${ils(s - off)}</b></span>`;
 };
@@ -1033,7 +1035,7 @@ hfa.onclick = e => { if (e.target === hfa || e.target.closest('.c-x,.hfa-go')) h
 const filmBox = $('.film'), filmV = $('video', filmBox), watch = () => { filmBox.showModal(); filmV.currentTime = 0; filmV.play().catch(() => {}); };
 o('.ask .dot').onclick = () => { shut(); watch(); };    /* her face in the field opens the whole film */
 $('#solband .face').onclick = watch; document.body.append(filmBox);      /* out of its shelf, which version A hides */
-{ const see = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still) v.play().catch(() => {}); else v.pause(); })); $$('.call video,.band video,.x-card video').forEach(v => { v.muted = true; see.observe(v); }); }      /* she moves in both circles, only while they are on the screen */
+{ const see = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still) v.play().catch(() => {}); else v.pause(); })); $$('.call video,.band video').forEach(v => { v.muted = true; see.observe(v); }); }      /* she moves in both circles, only while they are on the screen */
 filmBox.onclose = () => filmV.pause(); filmBox.onclick = e => { if (e.target === filmBox || e.target.closest('button')) { filmV.pause(); filmBox.close(); } };
 
 /* --- the header stays, on glass once the page moves under it; Sol stays one tap away --- */
