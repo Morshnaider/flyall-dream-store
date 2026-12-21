@@ -151,9 +151,9 @@ const ART = k => `<img src="photos/goods-${k}.jpg" alt="" loading="lazy">`;
 let who = 'high';
 /* --- everything that completes a trip, by the moment it is for. Products and prices are the Dream Store demo's --- */
 const ROAD = [
-  { t: 'ביטוח ביטול מכל סיבה', at: 'לפני הנסיעה', s: 'מבטלים מכל סיבה, ומקבלים את הכסף', p: 150, i: 'photos/addon-insurance.jpg', pos: '55% 50%' },
+  { t: 'ביטוח ביטול מכל סיבה', at: 'לפני הנסיעה', s: 'מבטלים מכל סיבה, ומקבלים את הכסף', p: 150, i: 'photos/addon-insurance-calm.jpg', pos: '55% 50%' },
   { t: 'העברה VIP', at: 'מהבית', s: 'רכב פרטי לשדה ובחזרה', p: 390, i: 'perks/vip-transfer.jpg', pos: '68% 50%' },
-  { t: 'חניה בנתב״ג', at: 'בנתב״ג', s: 'חניון מקורה, והסעה לטרמינל', p: 240, i: 'photos/addon-parking.jpg', pos: '45% 50%' },
+  { t: 'חניה בנתב״ג', at: 'בנתב״ג', s: 'חניון מקורה, והסעה לטרמינל', p: 240, i: 'photos/addon-parking-terminal.jpg', pos: '45% 50%' },
   { t: 'טרקלין Premium', at: 'בנתב״ג', s: 'אוכל, שתייה ושקט לפני הטיסה', p: 180, i: 'perks/premium-lounge.jpg', pos: '60% 50%' },
   { t: 'Fast Track', at: 'בנתב״ג', s: 'מסלול מהיר בבידוק', p: 120, i: 'perks/fast-track.jpg', pos: '62% 50%' },
   { t: 'כבודה ובחירת מושב', at: 'בטיסה', s: 'מזוודה של 23 ק״ג ומושב ליד החלון', p: 260, i: 'photos/addon-seat.jpg', pos: '36% 50%' },
