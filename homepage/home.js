@@ -225,8 +225,11 @@ $('.dx__nows').innerHTML = FILMS.map(f => `<p class="dx__now"><span class="dx__l
 $('.dx-be__h').innerHTML = '<span>בוא תהיה</span><span class="dx-be__rot">' + FILMS.map(f => `<b>${f[4]}</b>`).join('') + '</span>';
 const vs = $$('.dx video'), bars = $$('.dx__bars i'), nows = $$('.dx__now'), bes = $$('.dx-be__rot b'); let fi = 0, seen = false;
 /* three more versions of the banner's words, to compare with the one built (Mor, 21.12.2026: say what Allstars is) */
-const dxv = k => { document.body.dataset.dx = k; $$('.dxv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); try { localStorage.dxv = k; } catch (e) {} };
-$$('.dxv button').forEach(b => b.onclick = () => dxv(b.dataset.v)); dxv((() => { try { return localStorage.dxv; } catch (e) {} })() || '1');
+const dxv = k => { document.body.dataset.dx = k; $$('.dxv button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); try { localStorage.dxv = k; } catch (e) {} };
+$$('.dxv button[data-v]').forEach(b => b.onclick = () => dxv(b.dataset.v));
+/* and two layouts: the film over the whole banner, or a changing film in a tile at the side with the words in the middle (Mor, 21.12.2026) */
+const dxl = k => { document.body.dataset.dxl = k; $$('.dxl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === k)); try { localStorage.dxl = k; } catch (e) {} };
+$$('.dxl button').forEach(b => b.onclick = () => dxl(b.dataset.l)); dxl((() => { try { return localStorage.dxl; } catch (e) {} })() || 'side'); dxv((() => { try { return localStorage.dxv; } catch (e) {} })() || '1');
 const film = k => {
   fi = k;
   vs.forEach((v, j) => { v.classList.toggle('on', j === k); if (j !== k) v.pause(); });

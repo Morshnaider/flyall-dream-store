@@ -539,3 +539,4 @@ body:not([data-dx="0"]) .dx .v0,body:not([data-dx="1"]) .dx .v1,body:not([data-d
 .dx-q b{display:block;font-weight:700;background:linear-gradient(90deg,#9DBBFF 0%,#D2B4FF 50%,#FFB2F2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (min-width:1024px){ .dx-be__mark{font-size:28px} .dx-be__h{font-size:64px} .dx-q{font-size:54px} .dx-kit__in{max-width:460px} .dx-kit__in li{font-size:16px} .dx-kit__pay{font-size:18px} }
 @media (prefers-reduced-motion:reduce){ .dx-be__rot b{transition:none} }
+body[data-dx="3"] .dx .v-not3{display:none}
