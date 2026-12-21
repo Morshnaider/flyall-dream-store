@@ -101,17 +101,17 @@ const DEALS = [
   { c: 'photo crazy', hot: 1, i: 'photos/santorini.jpg', t: 'סנטוריני', go: 'להזמין בחצי מחיר', h: '#' },
   /* the deck's other two weekly beats (Mor, 20.12.2026): Wednesday is the suppliers' deal, Thursday is "לילה לבן", points worth more until midnight */
   { c: 'photo wed', day: 'כל רביעי', i: 'photos/phuket.jpg', t: 'מבצע רביעי: פוקט', p: 'מחיר מיוחד מהספק: 5 לילות במלון על הים', go: 'לראות מחירים', h: '#', to: 'פוקט' },
-  { c: 'photo night', day: 'כל חמישי', i: 'photos/newyork.jpg', t: 'לילה לבן', p: 'הנקודות שוות פי 1.25 בכל הזמנה, עד חצות', go: 'להזכיר לי ביום חמישי', h: '#', white: 1, only: 1 },
+  { c: 'photo night', day: 'כל חמישי', i: 'photos/newyork.jpg', t: 'לילה לבן', p: 'הנקודות שוות פי 1.25 בכל הזמנה, עד חצות', go: 'להזכיר לי ביום חמישי', h: '#', white: 1, only: 'בכל חמישי עד חצות, הנקודות שוות פי 1.25 בכל הזמנה.', gg: 'להנפקת הכרטיס' },
   { c: 'photo fan-deal', i: 'photos/fashion-show.jpg', t: 'דף האופנה של FlyAll', p: 'שופינג במילאנו, תצוגות והרצאות', go: 'לפתוח את דף האופנה', h: '#fashion', fan: 1 },      /* a tap turns the page into the fashion page (Mor, 18.12.2026) */
   { c: 'photo', i: 'christmas_800x560_ab392a08dc.png', t: 'שווקי הכריסמס', p: 'טיסות ליעדי כריסמס עד 499$. לקוחות הכרטיס נהנים מרכישה בנקודות', go: 'לרכישת טיסה', h: 'https://flyall.club/Christmas_2026' },
-  { c: 'cut', i: 'thailand_800x560_1f3bdc8a35.png', t: 'תאילנד פי 1.5', p: 'הנקודות שלכם שוות פי 1.5 בחופשה הקרובה בתאילנד', go: 'לפרטים נוספים', h: 'https://flyall.co.il/thailand', only: 1 },
-  { c: 'cut whole', i: 'photos/airhaifa.webp', t: 'טסים עם אייר חיפה', p: 'רוכשים בנקודות קרדיט לטיסות', go: 'למימוש הנקודות', h: 'https://flyall.co.il/air-haifa', only: 1 },
+  { c: 'cut', i: 'thailand_800x560_1f3bdc8a35.png', t: 'תאילנד פי 1.5', p: 'הנקודות שלכם שוות פי 1.5 בחופשה הקרובה בתאילנד', go: 'לפרטים נוספים', h: 'https://flyall.co.il/thailand', only: 'הנקודות שוות פי 1.5 בחופשה בתאילנד.', gg: 'להנפקת הכרטיס' },
+  { c: 'cut whole', i: 'photos/airhaifa.webp', t: 'טסים עם אייר חיפה', p: 'רוכשים בנקודות קרדיט לטיסות', go: 'למימוש הנקודות', h: 'https://flyall.co.il/air-haifa', only: 'הנקודות הופכות לקרדיט לטיסות של אייר חיפה.', gg: 'להנפיק כרטיס ולטוס' },
   { c: 'photo', i: 'experiences_800x560_b94460b77d.png', t: 'חבילות חוויה', p: 'הופעות, משחקים, סקי ועוד חוויות בלתי נשכחות', go: 'לכל חבילות החוויה', h: '../pov-all-v2.html' },
 ];
 /* what only the card can do, from the deck (Mor, 21.12.2026): a guest sees it is the card's, a member sees nothing (thin.css, .only) */
 const ONLY = '<span class="only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 14.5h4"/></svg>בלעדי למחזיקי כרטיס FlyAll</span>';
 const arc = $('.arc');
-arc.insertAdjacentHTML('beforeend', DEALS.map(d => `<a class="deal ${d.c}" href="${d.h}" ${d.hot ? 'aria-label="בעל הבית השתגע, מבצע השבוע: סנטוריני בחצי מחיר"' : d.fan || d.to || d.white ? '' : 'target="_blank" rel="noopener"'}${d.to ? ` data-to="${d.to}"` : ''} draggable="false"><img src="${d.i.includes('/') ? d.i : UP + d.i}" alt="" draggable="false">${d.day ? `<span class="week day">${d.day}</span>` : ''}${d.hot ? '<span class="week">מבצע השבוע</span><strong class="mad">בעל הבית<br>השתגע</strong>' : ''}<div>${d.only ? ONLY : ''}<h3>${d.t}</h3>${d.hot ? '<p class="dates"></p><p class="cost"><strong></strong><span>לאדם ללילה,<br>במקום <s></s></span></p><p class="in-pts"></p>' : `<p>${d.p}</p>`}<span class="go">${d.go}<svg class="i"><use href="#arr"/></svg></span>${d.hot ? '<span class="left">נשארו <b role="timer" aria-live="off"></b></span>' : ''}</div></a>`).join(''));
+arc.insertAdjacentHTML('beforeend', DEALS.map(d => `<a class="deal ${d.c}" href="${d.h}" ${d.hot ? 'aria-label="בעל הבית השתגע, מבצע השבוע: סנטוריני בחצי מחיר"' : d.fan || d.to || d.white ? '' : 'target="_blank" rel="noopener"'}${d.to ? ` data-to="${d.to}"` : ''} draggable="false"><img src="${d.i.includes('/') ? d.i : UP + d.i}" alt="" draggable="false">${d.day ? `<span class="week day">${d.day}</span>` : ''}${d.hot ? '<span class="week">מבצע השבוע</span><strong class="mad">בעל הבית<br>השתגע</strong>' : ''}<div>${d.only ? ONLY.replace('<span class="only"', `<span class="only" role="button" tabindex="0" data-why="${d.only}"`) : ''}<h3>${d.t}</h3>${d.hot ? '<p class="dates"></p><p class="cost"><strong></strong><span>לאדם ללילה,<br>במקום <s></s></span></p><p class="in-pts"></p>' : `<p>${d.p}</p>`}<span class="go">${d.gg ? `<span class="to-m">${d.go}</span><span class="to-g">${d.gg}</span>` : d.go}<svg class="i"><use href="#arr"/></svg></span>${d.hot ? '<span class="left">נשארו <b role="timer" aria-live="off"></b></span>' : ''}</div></a>`).join(''));
 const cards = $$('.deal', arc), N = cards.length; let pos = 0, moved = false;
 const lay = p => { dotAt(p); cards.forEach((c, i) => {
   let o = ((i - p) % N + N) % N; if (o > N / 2) o -= N;                 /* the short way round; positive = next = left */
@@ -169,7 +169,7 @@ const GOODS = [['טרולי FlyAll', 1200, 'suitcase'], ['ערכת נסיעה', 
 const plus = t => `<button type="button" class="x-add" aria-pressed="false" aria-label="הוספת ${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M12 5v14M5 12h14"/><path class="ok" d="M5 12.500l4.500 4.500L19 7.500"/></svg></button>`;
 const [xRoad, xGoods] = $$('#extras .x-row');
 /* the Dream Store's own add-on cards (Mor, 17.12.2026): a film that fills the card and a glass bar with the name, the price and one white circle. Here the circle is a plus, because it puts the thing in the bag */
-const xPrice = p => `<p>₪${n(p)} <small class="x-pt">או ${n(p)} נק׳</small></p>`;
+const xPrice = p => `<p>₪${n(p)} <small class="x-pt">או ${n(p)} נק׳</small><small class="x-pt-g">או בנקודות, למחזיקי הכרטיס</small></p>`;
 xRoad.innerHTML = ROAD.map(d => `<article class="x-card${d.soon ? ' x-later' : ''}" data-p="${d.p || 0}">${d.soon ? '<span class="x-tag">בקרוב</span>' : ''}${d.ico ? `<span class="x-ico">${ico(d.ico)}</span>` : d.art ? `<span class="x-art">${ART(d.art)}</span>` : `<span class="x-art"><img src="${addOnPic(d.i)}" alt="" loading="lazy" style="object-position:${d.pos}"></span>`}<div class="x-bar"><h3>${d.t}</h3>${d.soon ? `<p class="x-soon">${d.s}</p>` : xPrice(d.p) + plus(d.t)}</div></article>`).join('');
 xGoods.innerHTML = GOODS.map(([t, p, a]) => `<article class="x-good" data-p="${p}"><span class="x-art">${ART(a)}</span><div class="x-bar"><h4>${t}</h4>${xPrice(p)}${plus(t)}</div></article>`).join('');
 /* --- the cart: a plus puts it in, the bag in the sticky header holds it. The bag shows up with the first product --- */
@@ -1315,4 +1315,17 @@ addEventListener('message', e => {
   scrollTo({ top: 0 });
 });
 document.addEventListener('click', e => { if (e.target.closest('.t-soon')) toast('השכרת רכב תגיע בקרוב'); });
+/* a guest taps "בלעדי למחזיקי כרטיס FlyAll", or a deal only the card opens: one line on what the card does there, and the way to it (Mor, 21.12.2026) */
+{ const sh = $('.only-sheet');
+  const open = why => { $('.os-p', sh).textContent = why; sh.showModal(); };
+  document.addEventListener('click', e => {
+    if (who !== 'guest') return;
+    const dl = e.target.closest('.deal'), t = e.target.closest('.only[data-why]') || (dl && dl.tabIndex === 0 ? dl.querySelector('.only[data-why]') : null);
+    if (!t || moved) return; e.preventDefault(); e.stopPropagation(); open(t.dataset.why);
+  }, true);
+  document.addEventListener('keydown', e => { const t = e.target.closest?.('.only[data-why]'); if (t && who === 'guest' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.why); } });
+  $('.c-x', sh).onclick = () => sh.close(); sh.addEventListener('click', e => { if (e.target === sh) sh.close(); });
+  $('.os-go', sh).onclick = e => { e.preventDefault(); sh.close(); go('card'); };
+}
+
 }

@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דף הבית של FlyAll</title>
 <meta name="claude:search" content="אב-טיפוס לחיץ של דף הבית של FlyAll כחנות עם מדפים, בעיצוב של הדרים סטור. שתי גרסאות למסך הראשון, שלושה סוגי משתמש והערות לכל מדף.">
-<link rel="stylesheet" href="base.css?v=1797842801">
-<link rel="stylesheet" href="home.css?v=1797842801">
-<link rel="stylesheet" href="menu.css?v=1797842801">
-<link rel="stylesheet" href="clean.css?v=1797842801">
-<link rel="stylesheet" href="thin.css?v=1797842801">
-<link rel="stylesheet" href="mix.css?v=1797842801">
-<link rel="stylesheet" href="soft.css?v=1797842801">
-<link rel="stylesheet" href="chic.css?v=1797842801">
-<link rel="stylesheet" href="ask.css?v=1797842801">
-<link rel="stylesheet" href="sol.css?v=1797842801">
+<link rel="stylesheet" href="base.css?v=1797843103">
+<link rel="stylesheet" href="home.css?v=1797843103">
+<link rel="stylesheet" href="menu.css?v=1797843103">
+<link rel="stylesheet" href="clean.css?v=1797843103">
+<link rel="stylesheet" href="thin.css?v=1797843103">
+<link rel="stylesheet" href="mix.css?v=1797843103">
+<link rel="stylesheet" href="soft.css?v=1797843103">
+<link rel="stylesheet" href="chic.css?v=1797843103">
+<link rel="stylesheet" href="ask.css?v=1797843103">
+<link rel="stylesheet" href="sol.css?v=1797843103">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="thin-g" gradientUnits="userSpaceOnUse" x1="2" y1="12" x2="22" y2="12"><stop stop-color="#1B5ECE"/><stop offset=".5" stop-color="#824AEA"/><stop offset="1" stop-color="#F63DE4"/></linearGradient></defs></svg>
@@ -91,6 +91,7 @@
     <div class="ac">
       <button class="av" type="button" aria-label="החשבון שלי והתפריט" aria-haspopup="dialog" aria-expanded="false"></button>
       <a class="fa-points" href="#points" data-go="points"><span class="fa-sr">יתרת הנקודות שלי:</span><span class="fa-points__value">2,000 נק׳</span></a>
+      <a class="fa-get" href="#card" data-go="card">להנפקת הכרטיס</a>
       <a class="fa-join" href="#login" data-demo>כניסה</a>
       <button class="bag" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 8h13l1 12.500h-15zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg><b></b></button>
     </div>
@@ -134,7 +135,7 @@
         <a class="fa-dh__in" href="#login" data-demo>כניסה</a>
         <a class="fa-dh__points" href="#points" data-go="points"><span dir="rtl"><b>2,000</b> נק׳</span></a>
         <button class="bag" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 8h13l1 12.500h-15zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg><b></b></button>
-        <a class="lk fa-dh__join" href="#card" data-go="card">הכרטיס</a>
+        <a class="fa-dh__join" href="#card" data-go="card">להנפקת הכרטיס</a>
         <a class="lk" href="#help" data-demo>עזרה</a>
       </div>
       <a class="fa-dh__logo" href="#" data-go="home" aria-label="FlyAll">
@@ -286,7 +287,7 @@
         <div class="dx__in">
           <p class="dx__eye"><i class="dx__spk"></i>חדש ב־<bdi>FlyAll</bdi></p>
           <p class="dx__h"><span class="dx__mark" dir="ltr">Dream Store</span></p>
-          <span class="only"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 14.5h4"/></svg>בלעדי למחזיקי כרטיס FlyAll</span>
+          <span class="only" role="button" tabindex="0" data-why="משלמים היום 20% מהחבילה, ואת השאר בנקודות שעוד תצברו."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 14.5h4"/></svg>בלעדי למחזיקי כרטיס FlyAll</span>
           <p class="dx__sub">הופעות, משחקים ופסטיבלים בחו״ל, עם טיסה ומלון. משלמים היום רק 20%, ואת השאר בנקודות.</p>
           <div class="dx__nows"></div>
           <span class="tst-go"><span><b>לכל החוויות</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></span>
@@ -377,6 +378,12 @@
   <div class="c-foot"><label class="c-pts"><span><b>לשלם עם הנקודות</b><small></small></span><input type="checkbox" role="switch"></label>
     <p class="c-sum" aria-live="polite"></p><button class="ds-btn ds-btn--primary c-pay" data-demo>לתשלום</button></div>
 </dialog>
+<dialog class="cart hfa only-sheet" aria-labelledby="os-h">
+  <div class="c-top"><h2 id="os-h">בלעדי למחזיקי <b>כרטיס FlyAll</b></h2><button class="c-x" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="os-card"><img src="photos/flyall-card.webp" alt=""><p class="os-p"></p></div>
+  <a class="ds-btn ds-btn--primary hfa-on os-go" href="#card">להנפקת הכרטיס</a>
+  <small class="os-fine">₪0 דמי כרטיס בשנה הראשונה</small>
+</dialog>
 <dialog class="cart hfa" aria-labelledby="hfa-h">
   <div class="c-top"><h2 id="hfa-h"></h2><button class="c-x" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <button class="ds-btn ds-btn--primary hfa-on">לחיפוש טיסה ב־FlyAll</button>
@@ -396,11 +403,11 @@
   <div class="rk-foot"><button type="button" class="ds-btn ds-btn--primary hfa-on rk-go">לבחור את היעד הבא</button></div>
 </dialog>
 <div class="toast" role="status"></div>
-<script src="globe.js?v=1797842801"></script>
-<script src="menu.js?v=1797842801"></script>
-<script src="ask.js?v=1797842801"></script>
-<script src="sol.js?v=1797842801"></script>
-<script src="climb.js?v=1797842801"></script>
-<script src="home.js?v=1797842801"></script>
+<script src="globe.js?v=1797843103"></script>
+<script src="menu.js?v=1797843103"></script>
+<script src="ask.js?v=1797843103"></script>
+<script src="sol.js?v=1797843103"></script>
+<script src="climb.js?v=1797843103"></script>
+<script src="home.js?v=1797843103"></script>
 </body>
 </html>

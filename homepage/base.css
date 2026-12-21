@@ -483,3 +483,18 @@
 .is-guest .only{display:inline-flex;align-items:center;gap:6px;width:max-content;margin-bottom:8px;padding:5px 11px 5px 10px;border-radius:999px;background:#fff;color:var(--ink);font:600 12.5px/1 var(--pf);box-shadow:0 4px 12px rgba(4,15,33,.16)}
 .is-guest .only svg{width:16px;height:16px;fill:none;stroke:url(#thin-g);stroke-width:1.6;stroke-linecap:round}
 .is-guest .only-t{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.is-guest .only[data-why]{cursor:pointer}
+/* a guest: the card's deals lead to the card, the add-ons say points are the card's (Mor, 21.12.2026) */
+.to-g{display:none}body:not(.is-guest) .x-pt-g{display:none!important}
+.is-guest .to-m{display:none}.is-guest .to-g{display:inline}
+.is-guest #extras .x-pt-g{display:block;margin-top:2px;color:var(--muted)}
+/* the way to the card, beside "כניסה", for a guest only */
+.fa-get{display:none}
+.is-guest .fa-get{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:22px;background:var(--ds-gradient);color:#fff;font:700 14px/1 var(--pf);text-decoration:none;white-space:nowrap}
+.is-guest .fa-dh .fa-dh__join{align-items:center;height:44px;padding:0 22px;border-radius:22px;background:var(--ds-gradient);color:#fff;font:700 16px/1 var(--pf);text-decoration:none;white-space:nowrap}
+/* the sheet */
+.only-sheet .os-card{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px;border-radius:22px;background:linear-gradient(200deg,#DCEBFF,#F3E8FF)}
+.only-sheet .os-card img{width:96px;height:auto;flex:none;border-radius:8px;box-shadow:0 8px 18px rgba(4,15,33,.25)}
+.only-sheet .os-p{margin:0;font:500 17px/1.4 var(--pf);color:var(--ink)}
+.only-sheet .os-go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.only-sheet .os-fine{display:block;margin-top:10px;text-align:center;color:var(--muted);font-size:13px}
