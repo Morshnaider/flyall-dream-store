@@ -215,26 +215,19 @@ const drawLess = () => {
 
 /* --- Dream Store banner, as built --- */
 const FILMS = [
-  ['0_Concert_Crowd_720x1280', ['celine-dion'], 'סלין דיון', 'פריז · מאי 2027', 'בשורה הראשונה'],
-  ['0_Football_Soccer_720x1280', ['barcelona', 'real-madrid'], 'אל קלאסיקו', 'מדריד · מאי 2027', 'ביציע של הקלאסיקו'],
-  ['0_Festival_Music_Festival_720x1280', ['tomorrowland'], 'Tomorrowland', 'בלגיה · יולי 2027', 'בפסטיבל של השנה'],
+  ['0_Concert_Crowd_720x1280', ['celine-dion'], 'סלין דיון', 'פריז · מאי 2027'],
+  ['0_Football_Soccer_720x1280', ['barcelona', 'real-madrid'], 'אל קלאסיקו', 'מדריד · מאי 2027'],
+  ['0_Festival_Music_Festival_720x1280', ['tomorrowland'], 'Tomorrowland', 'בלגיה · יולי 2027'],
 ];
 $('.dx__film').innerHTML = FILMS.map(f => `<video muted loop playsinline preload="none" poster="${DS}posters/${f[0]}.jpg" data-src="../POV%20Videos/${f[0]}.mp4"></video>`).join('');
 $('.dx__bars').innerHTML = FILMS.map(() => '<i><b></b></i>').join('');
 $('.dx__nows').innerHTML = FILMS.map(f => `<p class="dx__now"><span class="dx__lg">${f[1].map(l => `<img src="${DS}logos/${l}.png" alt="">`).join('')}</span><b>${f[2]}</b><small>${f[3]}</small></p>`).join('');
-$('.dx-be__h').innerHTML = '<span>בוא תהיה</span><span class="dx-be__rot">' + FILMS.map(f => `<b>${f[4]}</b>`).join('') + '</span>';
-const vs = $$('.dx video'), bars = $$('.dx__bars i'), nows = $$('.dx__now'), bes = $$('.dx-be__rot b'); let fi = 0, seen = false;
-/* three more versions of the banner's words, to compare with the one built (Mor, 21.12.2026: say what Allstars is) */
-const dxv = k => { document.body.dataset.dx = k; $$('.dxv button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); try { localStorage.dxv = k; } catch (e) {} };
-$$('.dxv button[data-v]').forEach(b => b.onclick = () => dxv(b.dataset.v));
-/* and two layouts: the film over the whole banner, or a changing film in a tile at the side with the words in the middle (Mor, 21.12.2026) */
-const dxl = k => { document.body.dataset.dxl = k; $$('.dxl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === k)); try { localStorage.dxl = k; } catch (e) {} };
-$$('.dxl button').forEach(b => b.onclick = () => dxl(b.dataset.l)); dxl((() => { try { return localStorage.dxl; } catch (e) {} })() || 'side'); dxv((() => { try { return localStorage.dxv; } catch (e) {} })() || '1');
+const vs = $$('.dx video'), bars = $$('.dx__bars i'), nows = $$('.dx__now'); let fi = 0, seen = false;
 const film = k => {
   fi = k;
   vs.forEach((v, j) => { v.classList.toggle('on', j === k); if (j !== k) v.pause(); });
   bars.forEach((b, j) => { b.classList.remove('on'); b.classList.toggle('done', j < k); }); void arc.offsetWidth; bars[k].classList.add('on');
-  nows.forEach((p, j) => p.classList.toggle('on', j === k)); bes.forEach((p, j) => p.classList.toggle('on', j === k));
+  nows.forEach((p, j) => p.classList.toggle('on', j === k));
   if (seen && !still) { const v = vs[k]; if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
 };
 film(0);

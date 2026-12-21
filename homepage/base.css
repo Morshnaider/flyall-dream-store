@@ -518,25 +518,3 @@
 .is-guest .deal.cut .only::before,.f-hfa .f-only::before{background:linear-gradient(100deg,#1B5ECE,#824AEA 50%,#F63DE4)}
 .is-guest .only,.f-hfa .f-only{padding:6px 12px}
 
-/* the banner's word versions (Mor, 21.12.2026): 0 is the one built, 1 "בוא תהיה", 2 what's in the package, 3 "what is it" */
-.dxv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 14px;font:400 13px/1 var(--ds-font);color:#4A5165}
-.dxv button{height:30px;padding:0 12px;border-radius:999px;border:1px dashed rgba(130,74,234,.45);background:#fff;color:#040F21;font:500 13px/1 var(--ds-font);cursor:pointer}
-.dxv button[aria-pressed=true]{border-style:solid;border-color:#040F21;background:#040F21;color:#fff}
-body:not([data-dx="0"]) .dx .v0,body:not([data-dx="1"]) .dx .v1,body:not([data-dx="2"]) .dx .v2,body:not([data-dx="3"]) .dx .v3{display:none!important}
-.dx-be{display:grid;gap:6px;align-self:stretch}
-.dx-be__mark{margin:0;font:700 22px/1 'Ploni',var(--ds-font-btn);letter-spacing:.01em;text-align:right;color:rgba(255,255,255,.85)}
-.dx-be__h{margin:0;font:300 40px/1.05 'Ploni',var(--ds-font-btn)}
-.dx-be__h>span:first-child{display:block}
-.dx-be__rot{position:relative;display:block;height:1.15em}
-.dx-be__rot b{position:absolute;inset:0;white-space:nowrap;font-weight:700;background:linear-gradient(90deg,#9DBBFF 0%,#D2B4FF 50%,#FFB2F2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
-.dx-be__rot b.on{opacity:1;transform:none}
-.dx-kit{display:grid;gap:12px}
-.dx-kit__in{display:flex;gap:8px;margin:0;padding:0;list-style:none}
-.dx-kit__in li{flex:1;display:grid;justify-items:center;gap:8px;padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 14px/1.1 var(--ds-font);text-align:center}
-.dx-kit__in svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.dx-kit__pay{margin:0;font:400 15px/1.4 var(--ds-font);color:rgba(255,255,255,.82)}.dx-kit__pay b{color:#fff}
-.dx-q{margin:0;font:300 32px/1.12 'Ploni',var(--ds-font-btn)}
-.dx-q b{display:block;font-weight:700;background:linear-gradient(90deg,#9DBBFF 0%,#D2B4FF 50%,#FFB2F2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media (min-width:1024px){ .dx-be__mark{font-size:28px} .dx-be__h{font-size:64px} .dx-q{font-size:54px} .dx-kit__in{max-width:460px} .dx-kit__in li{font-size:16px} .dx-kit__pay{font-size:18px} }
-@media (prefers-reduced-motion:reduce){ .dx-be__rot b{transition:none} }
-body[data-dx="3"] .dx .v-not3{display:none}

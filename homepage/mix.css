@@ -48,37 +48,3 @@ body.is-clean.is-mix{
 .is-clean.is-mix .st::backdrop{background:rgba(244,243,253,.88)}
 .is-clean.is-mix .t-acts .t-stay{background:var(--ds-gradient);color:#fff}
 
-/* the side layout: a dark card, the words centered, the film in a portrait tile at the side (Mor, 21.12.2026) */
-.dxl{margin-top:-6px}
-body[data-dxl=side] .dx{display:grid;grid-template-columns:1fr 118px;align-items:center;column-gap:16px;row-gap:12px;min-height:0;padding:22px 18px 20px;
-  background:radial-gradient(70% 55% at 100% 0%,rgba(27,94,206,.45),transparent 70%),radial-gradient(70% 60% at 0% 100%,rgba(246,61,228,.32),transparent 70%),#0B0C1A}
-body[data-dxl=side] .dx__shade,body[data-dxl=side] .dx__bars{display:none}
-body[data-dxl=side] .dx__film{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1/span 3;align-self:start;width:118px;height:auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;
-  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 18px 40px rgba(0,0,0,.45)}
-body[data-dxl=side] .dx__in{display:contents}
-body[data-dxl=side] .dx__in>*{grid-column:1/-1;justify-self:center;text-align:center}
-body[data-dxl=side] .dx__in>:is(.dx__eye,.dx__h,.dx-be,.dx-q,.only){grid-column:1}
-body[data-dxl=side] :is(.dx__mark,.dx-be__mark){text-align:center}
-body[data-dxl=side] .dx-be{justify-self:stretch}
-body[data-dxl=side] .dx-be__h{font-size:32px}
-body[data-dxl=side] .dx-be__rot{height:2.3em}
-body[data-dxl=side] .dx-be__rot b{white-space:normal;text-align:center}
-body[data-dxl=side] .dx__mark{font-size:40px}
-body[data-dxl=side] .dx-q{font-size:26px}
-body[data-dxl=side] .dx__sub{max-width:34em}
-body[data-dxl=side] .dx-kit{justify-self:stretch}
-body[data-dxl=side] .dx__nows{justify-self:stretch}
-body[data-dxl=side] .dx__now{justify-content:center}
-body[data-dxl=side] .dx .tst-go{justify-self:stretch;text-align:start}
-@media (min-width:1024px){
-  body[data-dxl=side] .dx{grid-template-columns:1fr 270px;column-gap:48px;padding:44px 56px 44px 44px;min-height:0}
-  body[data-dxl=side] .dx__film{grid-row:1/span 9;align-self:center;width:270px}
-  body[data-dxl=side] .dx__in>*{grid-column:1}
-  body[data-dxl=side] .dx-be__h{font-size:60px}
-  body[data-dxl=side] .dx-be__rot{height:1.15em}
-  body[data-dxl=side] .dx-be__rot b{white-space:nowrap}
-  body[data-dxl=side] .dx__mark{font-size:76px}
-  body[data-dxl=side] .dx-q{font-size:50px}
-  body[data-dxl=side] .dx .tst-go{justify-self:center;width:320px}
-}
-body[data-dxl=side] .dx-kit__in{margin-inline:auto;width:100%}
