@@ -480,21 +480,29 @@
 
 /* "בלעדי למחזיקי כרטיס FlyAll" (Mor, 21.12.2026): what the deck ties to the card, shown to a guest only */
 .only,.only-t{display:none}
-.is-guest .only{display:inline-flex;align-items:center;gap:6px;width:max-content;margin-bottom:8px;padding:5px 11px 5px 10px;border-radius:999px;background:#fff;color:var(--ink);font:600 12.5px/1 var(--pf);box-shadow:0 4px 12px rgba(4,15,33,.16)}
-.is-guest .only svg{width:16px;height:16px;fill:none;stroke:url(#thin-g);stroke-width:1.6;stroke-linecap:round}
+.is-guest .only{display:inline-flex;align-items:center;gap:7px;width:max-content;margin-bottom:8px;padding:6px 10px 6px 9px;border-radius:7px;background:#0E0F12;border:1px solid rgba(255,255,255,.16);font:600 12px/1 var(--pf);letter-spacing:.01em}
+.is-guest .only,.f-hfa .f-only{color:#C9CDD6}
+.is-guest .only b,.f-hfa .f-only b{font-weight:700;background:linear-gradient(90deg,#F2F3F6,#9AA1AE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.is-guest .only svg,.f-hfa .f-only svg{width:10px;height:14px;flex:none}.is-guest .only svg rect,.f-hfa .f-only svg rect{fill:#000;stroke:#8F96A3;stroke-width:.7}.is-guest .only svg path,.f-hfa .f-only svg path{fill:#B9BEC8}
 .is-guest .only-t{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
 .is-guest .only[data-why]{cursor:pointer}
 /* a guest: the card's deals lead to the card, the add-ons say points are the card's (Mor, 21.12.2026) */
 .to-g{display:none}body:not(.is-guest) .x-pt-g{display:none!important}
 .is-guest .to-m{display:none}.is-guest .to-g{display:inline}
 .is-guest #extras .x-pt-g{display:block;margin-top:2px;color:var(--muted)}
-/* the way to the card, beside "כניסה", for a guest only */
-.fa-get{display:none}
-.is-guest .fa-get{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:22px;background:var(--ds-gradient);color:#fff;font:700 14px/1 var(--pf);text-decoration:none;white-space:nowrap}
-.is-guest .fa-dh .fa-dh__join{align-items:center;height:44px;padding:0 22px;border-radius:22px;background:var(--ds-gradient);color:#fff;font:700 16px/1 var(--pf);text-decoration:none;white-space:nowrap}
 /* the sheet */
 .only-sheet .os-card{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px;border-radius:22px;background:linear-gradient(200deg,#DCEBFF,#F3E8FF)}
 .only-sheet .os-card img{width:96px;height:auto;flex:none;border-radius:8px;box-shadow:0 8px 18px rgba(4,15,33,.25)}
 .only-sheet .os-p{margin:0;font:500 17px/1.4 var(--pf);color:var(--ink)}
 .only-sheet .os-go{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .only-sheet .os-fine{display:block;margin-top:10px;text-align:center;color:var(--muted);font-size:13px}
+/* the Air Haifa row in the flights tab: a guest sees whose it is */
+.f-hfa .f-only{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:5px 9px 5px 8px;border-radius:7px;background:#0E0F12;font:600 11.5px/1 var(--pf)}
+/* the guest's sign-in: one button, and the card as the second line */
+.sign-sheet .ss-p{margin:6px 0 0;color:var(--muted);font:400 15px/1.4 var(--pf)}
+.sign-sheet .ss-get{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border-radius:20px;background:linear-gradient(200deg,#DCEBFF,#F3E8FF);color:var(--ink);text-decoration:none;flex-wrap:wrap}
+.sign-sheet .ss-get img{width:64px;height:auto;border-radius:6px;box-shadow:0 6px 14px rgba(4,15,33,.22)}
+.sign-sheet .ss-get>span:first-of-type{flex:1;min-width:0}.sign-sheet .ss-get b{display:block;font:700 16px/1.2 var(--pf)}.sign-sheet .ss-get small{display:block;margin-top:3px;color:#4A5160;font-size:13.5px}
+.sign-sheet .ss-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;border-radius:24px;background:#fff;color:var(--ds-purple);font:600 16px/1 var(--pf)}.sign-sheet .ss-go .i{width:16px;height:16px}
+.f-hfa .f-only b{display:inline;margin:0;font:inherit;font-weight:700}
+.only-sheet .os-card img,.sign-sheet .ss-get img{mix-blend-mode:multiply;box-shadow:none}
