@@ -477,3 +477,9 @@
 @keyframes dxPing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 @media (prefers-reduced-motion:reduce){ .dx__snd::after{animation:none} }
 @media (min-width:1024px){ .dx__snd{top:24px;inset-inline-end:28px;width:46px;height:46px} }
+
+/* "בלעדי למחזיקי כרטיס FlyAll" (Mor, 21.12.2026): what the deck ties to the card, shown to a guest only */
+.only,.only-t{display:none}
+.is-guest .only{display:inline-flex;align-items:center;gap:6px;width:max-content;margin-bottom:8px;padding:5px 11px 5px 10px;border-radius:999px;background:#fff;color:var(--ink);font:600 12.5px/1 var(--pf);box-shadow:0 4px 12px rgba(4,15,33,.16)}
+.is-guest .only svg{width:16px;height:16px;fill:none;stroke:url(#thin-g);stroke-width:1.6;stroke-linecap:round}
+.is-guest .only-t{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
