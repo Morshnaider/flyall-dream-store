@@ -1094,9 +1094,9 @@ const go = (id, now) => {
 };
 
 /* --- which shelves, in which order: the whole personalization layer is this table --- */
-const MEMBER = ['deals', 'why', 'sol', 'dream', 'extras', 'solband', 'faq'];
+const MEMBER = ['deals', 'why', 'dream', 'sol', 'extras', 'solband', 'faq'];      /* Dream Store before "בואו לראות איך זה שם" (Mor, 21.12.2026) */
 const ORDER = {
-  guest: ['deals', 'card', 'why', 'sol', 'dream', 'extras', 'solband', 'faq'],
+  guest: ['deals', 'card', 'why', 'dream', 'sol', 'extras', 'solband', 'faq'],
   new: MEMBER, member: MEMBER, trip: ['deals', 'trip', ...MEMBER.filter(x => x !== 'deals')],      /* someone who has bought: the trip comes right after the deals, on every version (Mor, 17.12.2026), and the rest as for everyone: the extras near the end, then Sol (Mor). Never hide the extras */
 };
 const HAS = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200 }, BUYER = { high: 1, plat: 1 };
