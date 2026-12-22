@@ -77,6 +77,7 @@
 /* a guest's first shelf stands right under the opening: over the end of its landscape, not under it */
 #why{position:relative;z-index:1}
 
-/* under the photo a tinted card looked dull: for a guest it is white with a soft shadow, like the search form and the card's shelf around it (Mor, 22.12.2026) */
-.is-thin.is-guest .trust{background:#fff;box-shadow:0 18px 50px rgba(58,26,124,.12)}
-.is-thin.is-guest .trust ul{border-color:#ECE8F6}
+/* for a guest it has no box: tinted looked dull under the photo, and white sat as a second white card under the search form. The words stand on the page itself, below the end of the landscape (Mor, 22.12.2026) */
+.is-thin.is-guest .trust{padding:0;border-radius:0;background:none}
+.is-thin.is-guest #why{margin-top:14px}
+@media (min-width:1024px){.is-thin.is-guest .trust{padding:0 38px}}
