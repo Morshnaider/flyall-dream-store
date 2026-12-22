@@ -80,4 +80,11 @@
 /* for a guest it has no box: tinted looked dull under the photo, and white sat as a second white card under the search form. The words stand on the page itself, below the end of the landscape (Mor, 22.12.2026) */
 .is-thin.is-guest .trust{padding:0;border-radius:0;background:none}
 .is-thin.is-guest #why{margin-top:14px}
-@media (min-width:1024px){.is-thin.is-guest .trust{padding:0 38px}}
+/* small, a line under the search and not a second headline: the hotel search is what a guest should see first (Mor, 22.12.2026) */
+.is-thin.is-guest #shelves .trust h2{font-size:20px;line-height:1.25}
+.is-thin.is-guest .trust h2 b{display:inline}
+.is-thin.is-guest .trust>p{margin-top:2px;font-size:14px}
+.is-thin.is-guest .trust ul{margin-top:14px;padding:0;border:0}
+.is-thin.is-guest .trust li{gap:6px;font-size:14px}
+.is-thin.is-guest .trust :is(li img,.al){width:30px;height:30px}
+@media (min-width:1024px){.is-thin.is-guest .trust{padding:0 38px}.is-thin.is-guest #shelves .trust h2{font-size:24px}.is-thin.is-guest .trust ul{margin:0}.is-thin.is-guest .trust li{gap:9px}.is-thin.is-guest .trust :is(li img,.al){width:34px;height:34px}}
