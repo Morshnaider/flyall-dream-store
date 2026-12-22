@@ -452,7 +452,7 @@ const span = p => heads() * (p.pack ? 1 : nights(p)), night = p => Math.ceil(bil
 /* up to ₪5,000 a night. Most hotels are under ₪500, so the line is not even: its first half covers those, and the steps grow with the price */
 const LOW = 50, TOP = 5000, spot_ = v => Math.round(Math.cbrt(Math.max(0, v - LOW) / (TOP - LOW)) * 1000), money = () => { const v = LOW + (add.value / 1000) ** 3 * (TOP - LOW), s = v < 500 ? 10 : v < 1000 ? 50 : 100; return Math.round(v / s) * s; };
 const lit = p => !p.pack && fits(p) && night(p) <= money();      /* a package is never a price for a night */
-const lead = () => who === 'guest' && document.body.classList.contains('is-split') ? 'מלונות זולים יותר מ־Booking. בהתחייבות.' : who === 'guest' ? 'כל קנייה בכרטיס FlyAll צוברת נקודות לחופשה' : thu && BALANCE ? `לילה לבן: הנקודות שלך שוות פי ${NIGHT}, עד חצות` : '';   /* a member's points already show in the header */
+const lead = () => who === 'guest' && document.body.classList.contains('is-split') ? '' : who === 'guest' ? 'כל קנייה בכרטיס FlyAll צוברת נקודות לחופשה' : thu && BALANCE ? `לילה לבן: הנקודות שלך שוות פי ${NIGHT}, עד חצות` : '';   /* a member's points already show in the header */
 /* the shelves greet by name */
 const hiA = () => {
   const h = $('.top h1'), l = $('.top .lead'), known = who !== 'guest';
@@ -1171,10 +1171,10 @@ const ORDER = {
   new: MEMBER, member: MEMBER, trip: ['deals', 'trip', ...MEMBER.filter(x => x !== 'deals')],      /* someone who has bought: the trip comes right after the deals, on every version (Mor, 17.12.2026), and the rest as for everyone: the extras near the end, then Sol (Mor). Never hide the extras */
 };
 /* two home pages (Mor, 22.12.2026: one for a guest, one for a member, and both are for booking a hotel first). The page since 22.12.2026 (Mor); the arrangement before it is kept, by `-old` in the address.
-   A guest: why here (the price promise over the search), hotels on sale, places with a price a night, then the card that helps to pay. A member: the searches they left first. Someone with a trip gets one line about it under the search (.glance, as Airbnb does), so the deals stay on the first screen; it leads to their order, and the full trip card is further down (Mor, 22.12.2026). The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
+   A guest: why here (cheaper than Booking), the card, then the deals. A member: the searches they left first. Someone with a trip gets one line about it under the search (.glance, as Airbnb does), so the deals stay on the first screen; it leads to their order, and the full trip card is further down (Mor, 22.12.2026). The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
 let split = true;
 const ORDER2 = {      /* "בואו לראות איך זה שם" always sits right under the Dream Store (Mor, 22.12.2026) */
-  guest: ['deals', 'again', 'card', 'dream', 'sol', 'why', 'extras', 'faq'],
+  guest: ['why', 'card', 'deals', 'again', 'dream', 'sol', 'extras', 'faq'],
   member: ['again', 'deals', 'dream', 'sol', 'why', 'extras', 'faq'],
   trip: ['deals', 'again', 'trip', 'dream', 'sol', 'why', 'extras', 'faq'],
 };

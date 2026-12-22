@@ -67,3 +67,5 @@
 .search.short .fld.one{height:60px;border-color:transparent;border-radius:20px}
 .one-t{display:grid;gap:4px}.one-t b{font:600 18px/1.15 var(--pf);color:var(--ink);overflow:hidden;text-overflow:ellipsis}.one-t small{font:400 14px/1.2 var(--pf);color:var(--muted);overflow:hidden;text-overflow:ellipsis}
 @media (min-width:1024px){#widget .search.short{width:680px;max-width:100%;border-radius:38px}#widget .search.short:has(.ds-btn){grid-template-columns:1fr auto}.search.short .fld.one{border-radius:30px}.search.short .ds-btn{height:56px;align-self:center}}
+/* a guest's first shelf stands right under the opening: over the end of its landscape, not under it */
+#why{position:relative;z-index:1}
