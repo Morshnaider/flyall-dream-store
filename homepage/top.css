@@ -82,6 +82,6 @@
 [data-trip="2"] .is-split.is-trip .glance{margin-top:18px;gap:9px;font-size:16px;font-weight:400}
 [data-trip="2"] .glance i{width:30px;height:30px;border-width:2px;border-radius:50%;transform:none;background-size:120px auto;background-position:-12px -21px;box-shadow:0 2px 8px rgba(28,22,84,.18)}[data-trip="2"] .glance svg{width:15px;height:15px;margin-inline-start:-4px}
 /* 3: part of the greeting, over the search, where a guest reads the price promise */
-[data-trip="3"] .is-split.is-trip .glance{margin-top:12px;gap:4px;font-size:18px;font-weight:400}
+[data-trip="3"] .is-split.is-trip .glance{margin-top:0;margin-bottom:-12px;padding:12px 14px;gap:4px;font-size:18px;font-weight:400}
 [data-trip="3"] .glance i{display:none}[data-trip="3"] .glance svg{width:16px;height:16px;margin:0}
 @media (min-width:1024px){[data-trip="1"] .is-split.is-trip .glance{max-width:1060px;margin-inline:auto;padding-inline:18px;box-sizing:border-box}[data-trip="3"] .is-split.is-trip .glance{font-size:21px}}
