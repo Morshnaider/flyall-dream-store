@@ -1386,13 +1386,19 @@ function drawRecent() {
 }
 drawMe();
 
-/* --- deals: no tabs (Mor, 22.12.2026: tabs under the search tabs were tiring). A sale is the arc, as it always was. The 24-hour campaign is one strip above it with a clock running down: the urgency is what tells the two apart --- */
+/* --- "only today": the 24-hour campaign as a section of its own, a clock beside its title and its deals under it, as Gojek, Temu and Best Buy do (Mor, 22.12.2026). Sales stay the arc above it --- */
 {
-  const fl = document.querySelector('.flash'), C = { i: 'photos/athens.jpg', t: 'אתונה ב־30% הנחה', p: 'כל המלונות באתונה', to: 'אתונה' };
-  fl.innerHTML = `<img src="${C.i}" alt="" loading="lazy"><span class="fl-in"><span class="fl-k"><i></i>קמפיין 24 שעות · רק היום</span><b class="fl-t">${C.t}</b><small>${C.p}</small></span><span class="fl-clock" dir="ltr" aria-label="הזמן שנשאר"><em></em><u>:</u><em></em><u>:</u><em></em></span><span class="fl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>`;
-  const em = fl.querySelectorAll('.fl-clock em');
+  const box = document.querySelector('.today');
+  const D = [
+    { i: 'photos/athens.jpg', b: '30%-', t: 'מלונות באתונה', p: '₪266', was: '₪380', u: 'ללילה', to: 'אתונה' },
+    { i: 'photos/dubai.jpg', b: 'x2 נקודות', t: 'כל מלון בדובאי', p: 'צוברים כפול', u: 'על כל הזמנה' , to: 'דובאי' },
+    { i: 'photos/rome.jpg', b: '25%-', t: 'מלונות ברומא', p: '₪199', was: '₪265', u: 'ללילה', to: 'רומא' },
+  ];
+  box.innerHTML = `<div class="td-h"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>רק היום</h2><span class="td-clock" dir="ltr" aria-label="הזמן שנשאר"><em></em>:<em></em>:<em></em></span></div><p class="td-s">מבצעים של 24 שעות. בחצות הם נגמרים</p>
+    <div class="td-row">${D.map(d => `<button type="button" class="td" data-to="${d.to}"><span class="td-ph"><img src="${d.i}" alt="" loading="lazy"><em>${d.b}</em></span><span class="td-tx"><b>${d.t}</b><span class="td-p"><strong>${d.p}</strong>${d.was ? `<s>${d.was}</s>` : ''}</span><small>${d.u}</small></span></button>`).join('')}</div>`;
+  const em = box.querySelectorAll('.td-clock em');
   const tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s_ = Math.max(0, Math.round((m - d) / 1000)); [Math.floor(s_ / 3600), Math.floor(s_ % 3600 / 60), s_ % 60].forEach((v, k) => { em[k].textContent = String(v).padStart(2, '0'); }); };
   tick(); setInterval(tick, 1000);
-  fl.onclick = e => { e.preventDefault(); const p_ = PLACES.find(p => p.t === C.to); if (p_) toStay(p_); };
+  box.onclick = e => { const c = e.target.closest('.td'); if (!c) return; const p_ = PLACES.find(p => p.t === c.dataset.to); if (p_) toStay(p_); };
 }
 }
