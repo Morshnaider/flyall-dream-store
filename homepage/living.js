@@ -2,7 +2,8 @@
    Drawn from the photo itself, so there is no file to load and no cut where a loop starts over. A stand-in for a filmed clip. */
 window.living = (box, img, kind, at) => { const sea = kind === 'santorini';      /* the sea is brought up, to be seen over the search box, and on a wide screen the woman by the pool stays out of the frame */
   const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false });
-  if (!gl) return;
+  if (!gl) return;      /* the photo itself stays, still */
+  try {
   /* where the sky and the water are in each photo (0..1 from its top left corner); everything else stays still */
   const WHERE = {
     santorini: 'sky=(1.-smoothstep(.31,.37,p.y))*(1.-smoothstep(.62,.70,p.x));float sea=smoothstep(.42,.46,p.y)*(1.-smoothstep(.74,.77,p.y))*smoothstep(.20,.25,p.x)*(1.-smoothstep(.53,.57,p.x));float pool=smoothstep(.86,.89,p.y)*smoothstep(.02,.08,p.x)*(1.-smoothstep(.46,.51,p.x));wat=max(sea,pool*.7);hor=.40;',
@@ -32,6 +33,7 @@ c=mix(c,m*(1.+r*.10)+g*.8,wat);gl_FragColor=vec4(c,1.);}`));
   const fit = () => { const W = box.clientWidth, H = box.clientHeight, k = Math.min(devicePixelRatio || 1, 1.5); if (!W || !H) return; cv.width = W * k; cv.height = H * k; gl.viewport(0, 0, cv.width, cv.height); const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * (!sea ? 1 : W < 700 ? 1.25 : 1.42), fx = W / s / img.naturalWidth, fy = H / s / img.naturalHeight; gl.uniform2f(uf, fx, fy); gl.uniform2f(uo, (1 - fx) * (sea && W >= 700 ? 0 : at[0]), (1 - fy) * (sea && W < 700 ? 1 : at[1])); };
   fit(); new ResizeObserver(fit).observe(box); box.append(cv);
   let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(box);
-  const draw = ms => { requestAnimationFrame(draw); if (!seen) return; gl.uniform1f(ut, ms / 1000 % 4400); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-  requestAnimationFrame(draw);
+  const draw = ms => { if (!cv.isConnected) { gl.getExtension('WEBGL_lose_context')?.loseContext(); return; } requestAnimationFrame(draw); if (!seen) return; gl.uniform1f(ut, ms / 1000 % 4400); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  requestAnimationFrame(draw); return cv;
+  } catch (e) { cv.remove(); console.warn('living', e); }
 };

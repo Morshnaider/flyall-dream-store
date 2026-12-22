@@ -37,6 +37,9 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
   <p class="segs-h" style="margin-top:14px">סידור העמוד</p>
   <button type="button" data-o="split"><b>החדש</b><small>עמוד לאורח ועמוד לחבר</small></button>
   <button type="button" data-o=""><b>הקודם</b><small>להשוואה</small></button>
+  <p class="segs-h" style="margin-top:14px">רקע הפתיחה</p>
+  <button type="button" data-v="10"><b>שמש על הים</b></button>
+  <button type="button" data-v="11"><b>מפרץ ועננים</b></button>
 </nav>
 <div class="phone"><iframe title="דף הבית של FlyAll במובייל" allow="autoplay"></iframe></div>
 <script>
@@ -45,7 +48,7 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
 const newest = () => fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).then(t => (t.match(/page = '(index\.html\?v=\d+)'/) || [])[1]).catch(() => {});
 if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) newest().then(p => location.replace((p || 'index.html') + (location.hash || '#a-high')));
 {
-  const frame = document.querySelector('iframe'), page = 'index.html?v=1797967474';
+  const frame = document.querySelector('iframe'), page = 'index.html?v=1797967817';
   frame.src = page + (location.hash || '#a-high');
   const fresh = () => newest().then(p => { if (!p || p === page || Date.now() - (sessionStorage.fresh || 0) < 25000) return; sessionStorage.fresh = Date.now(); location.reload(); });      /* at most one reload in 25 seconds, so two servers that disagree cannot make it loop */
   fresh(); setInterval(fresh, 30000); addEventListener('focus', fresh);
@@ -53,11 +56,12 @@ if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) newest().then(
   const nav = document.querySelector('.segs'), phone = document.querySelector('.phone');
   const place = () => requestAnimationFrame(() => { nav.style.left = Math.max(16, phone.getBoundingClientRect().left - 226) + 'px'; });      /* the buttons sit just beside the phone, whatever its size */
   fit(); place(); addEventListener('resize', () => { fit(); place(); });
-  const segs = [...document.querySelectorAll('.segs [data-w]')], ords = [...document.querySelectorAll('.segs [data-o]')];
+  const segs = [...document.querySelectorAll('.segs [data-w]')], ords = [...document.querySelectorAll('.segs [data-o]')], views = [...document.querySelectorAll('.segs [data-v]')];
+  views.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ view: b.dataset.v }, '*'));      /* the landscape behind the opening (Mor, 22.12.2026) */
   ords.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ split: !!b.dataset.o }, '*'));      /* the two home pages against the arrangement before them (Mor, 22.12.2026) */
   let lastIn = 'high';      /* only two buttons beside the phone (Mor, 20.12.2026); which signed-in segment is picked in the demo panel inside the page */
   segs.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ seg: b.dataset.w === 'in' ? lastIn : 'guest' }, '*'));
-  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.soft === 'boolean') (e.data.who && e.data.who !== 'guest' && (lastIn = e.data.who), segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'guest') === (e.data.who === 'guest')))), ords.forEach(b => b.setAttribute('aria-pressed', !!b.dataset.o === !!e.data.split)), document.body.classList.toggle('is-clean', !!e.data.clean), document.body.classList.toggle('is-soft', !!e.data.soft); });      /* the desk behind the phone follows the look inside it. The published page sends messages of its own, so only ours counts */
+  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.soft === 'boolean') (e.data.who && e.data.who !== 'guest' && (lastIn = e.data.who), segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'guest') === (e.data.who === 'guest')))), ords.forEach(b => b.setAttribute('aria-pressed', !!b.dataset.o === !!e.data.split)), views.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === e.data.view)), document.body.classList.toggle('is-clean', !!e.data.clean), document.body.classList.toggle('is-soft', !!e.data.soft); });      /* the desk behind the phone follows the look inside it. The published page sends messages of its own, so only ours counts */
   /* the Dream Store's logo leads to its own old home page: bring the visitor back to this one, as they left it */
   frame.addEventListener('load', () => { try { if (/(dream-store|allstars)\/home\.html$/.test(frame.contentWindow.location.pathname)) frame.contentWindow.location.replace(new URL(page + (sessionStorage.getItem('flyall-home') || '#a-high'), location.href)); } catch { } });
   addEventListener('hashchange', () => { frame.src = page + location.hash; });
