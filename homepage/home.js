@@ -60,6 +60,25 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && lou
 /* flights are sold on a white label. Here the tab first says so and leaves by a button, and Air Haifa, paid with points, is one quiet row under it: two buttons competed (Mor, 17.12.2026) */
 /* the flights tab is the hotels form, the same fields and Sol's line, and the button goes on to the white label (Mor, 22.12.2026: a copy of the live site's long form was not liked). Air Haifa stays one quiet row under the form */
 const flights = () => form().replaceAll('בחירת יעד או מלון בחו״ל', 'לאן טסים?').replaceAll('יעד או מלון בחו״ל', 'לאן טסים?').replace('צ׳ק אין', 'הלוך').replace('צ׳ק אאוט', 'חזור').replaceAll('מי נוסע?', 'מי טס?').replace(/(\d+) אורחים/g, '$1 נוסעים').replaceAll('אורח אחד', 'נוסע אחד').replaceAll(', 1 חדרים', '').replace('חיפוש מלון', 'חיפוש טיסה').replace(/<label class="st-sol wish">[\s\S]*?<\/label>/, '');      /* no Sol inside the flights form: it sends fixed fields to the white label, and Sol cannot ride along. She is a way of her own, under it (Mor, 22.12.2026) */
+/* Air Haifa is no row of its own any more: it comes up once the search is set and the place is one Air Haifa flies to (Mor, 22.12.2026) */
+const hfaPop = document.createElement('dialog'); hfaPop.className = 'hfa-pop'; document.body.append(hfaPop);
+hfaPop.addEventListener('click', e => { if (e.target === hfaPop) hfaPop.close(); });
+const flyTry = () => {
+  if (!S.p || !HFA.includes(S.p.t)) { flyGo(); return; }
+  const g_ = who === 'guest';
+  hfaPop.innerHTML = `<button type="button" class="hp-x" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="hp-sky"><img class="hp-plane" src="photos/airhaifa.webp" alt=""><span class="hp-c c1"></span><span class="hp-c c2"></span></div>
+    <p class="hp-k">רגע לפני שממשיכים</p>
+    <h3>ל${S.p.t} אפשר לטוס<br>עם <b>אייר חיפה</b></h3>
+    <p class="hp-p">${g_ ? 'עם כרטיס FlyAll הנקודות הופכות לקרדיט לטיסה, וטסים בלי לשלם שקל.' : BALANCE ? `יש לך ${ils(BALANCE)} בנקודות, וזה קרדיט לטיסה. אפשר לשלם בהן את כל הכרטיס.` : 'הנקודות שלך הופכות לקרדיט לטיסה.'}</p>
+    ${g_ ? '<small class="f-only hp-only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></small>' : ''}
+    <a class="ds-btn ds-btn--primary hp-go" href="https://flyall.co.il/air-haifa" target="_blank" rel="noopener">${g_ ? 'להכיר את כרטיס FlyAll' : 'לטוס עם אייר חיפה בנקודות'}</a>
+    <button type="button" class="hp-no">להמשיך לחיפוש הרגיל</button>`;
+  hfaPop.querySelector('.hp-x').onclick = () => hfaPop.close();
+  hfaPop.querySelector('.hp-no').onclick = () => { hfaPop.close(); flyGo(); };
+  hfaPop.querySelector('.hp-go').onclick = () => hfaPop.close();
+  hfaPop.showModal();
+};
 const solFly = () => `<div class="f-or"><span>או</span></div><button type="button" class="f-sol"><img src="sol/smile.jpg" alt=""><span><b>לחפש טיסה עם סול</b><small>מספרים לה במילים שלכם, והיא מוצאת</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
 const flyGo = () => { const g_ = S.ad + S.kids.length; addRecent({ k: 'fly', t: `טיסה ל${S.p.t}`, i: S.p.i, s: [nts() ? span_() : '', S.set ? (g_ === 1 ? 'נוסע אחד' : `${g_} נוסעים`) : ''].filter(Boolean).join(' · ') }); toast('החיפוש ממשיך באתר הטיסות של FlyAll'); setTimeout(() => window.open(AIR, '_blank', 'noopener'), 700); };
 const hfaRow = () => `<a class="f-hfa" href="https://flyall.co.il/air-haifa" target="_blank" rel="noopener"${who === 'guest' ? ' data-why="הנקודות הופכות לקרדיט לטיסות של אייר חיפה."' : ''}><span><b>טסים עם אייר חיפה</b>${who === 'guest' ? '<small class="f-only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></small>' : `<small>${BALANCE ? `יש לך ${ils(BALANCE)} לטיסה` : 'משלמים בנקודות'}</small>`}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><img class="f-plane" src="photos/airhaifa.webp" width="820" height="698" alt=""></a>`;
@@ -75,7 +94,7 @@ const form = () => {                                    /* the fields open the s
 };
 const drawSearch = () => {
   const box = $('#widget .search'), top = $('#widget .tabs'); if (!top.children.length) top.innerHTML = kinds();
-  $$('#widget .tabs [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); box.classList.remove('dream'); tStop(); $('#widget .f-under').innerHTML = tab === 'fly' ? solFly() + hfaRow() : ''; { const fs = $('#widget .f-sol'); if (fs) fs.onclick = e => { e.stopPropagation(); FlySol.open(); }; }
+  $$('#widget .tabs [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); box.classList.remove('dream'); tStop(); $('#widget .f-under').innerHTML = tab === 'fly' ? solFly() : ''; { const fs = $('#widget .f-sol'); if (fs) fs.onclick = e => { e.stopPropagation(); FlySol.open(); }; }
   if (tab === 'fly') { box.innerHTML = flights(); wish_(box); return; }
   idea.lastChild.textContent = tab === PACKS ? 'לגלות חוויות' : 'לגלות יעדים'; idea.setAttribute('aria-label', tab === PACKS ? 'לגלות חוויות על הגלובוס' : 'לגלות יעדים על הגלובוס');
   if (tab === PACKS) { box.innerHTML = packForm(); $('.fld.to', box).append(idea); wish_(box); return; }      /* a form like the hotels', not a film (Mor, 20.12.2026: the film did not behave like the other tabs) */
@@ -95,7 +114,7 @@ $('#widget').addEventListener('click', e => {
   const w = e.target.closest('[data-w]');
   if (w) { tShow(+w.dataset.w, true); return; } if (e.target.closest('.tst-snd')) { tSound(!loud); tShow(world_, true); return; } if (e.target.closest('.tst-go,.tst-film,.tst-nows')) { tEnter(); return; }
   if (e.target.closest('button.fan')) { setFan(!fan); return; }
-  if (f && f.dataset.f === 'go' && tab === 'fly') { if (!S.p) openSt('where'); else flyGo(); return; }
+  if (f && f.dataset.f === 'go' && tab === 'fly') { if (!S.p) openSt('where'); else flyTry(); return; }
   if (f) { const k = f.dataset.f; if (k !== 'go') openSt(k); else if (missing()) openSt(missing()); else if (pk()) goPack(); else stays(); return; }
   if (c) { const p = PLACES[c.dataset.i]; if (p.e !== undefined) location.href = toDream(p.e); else if (p.pack) toast('לא פעיל באב־הטיפוס'); else toStay(p); }
   else if (b) { if (FlySol.on && FlySol.way === 'field') FlySol.close(true); tab = b.dataset.k; drawSearch(); }
@@ -1242,7 +1261,7 @@ st.addEventListener('click', e => {
   if (s === 'close') endSt(); else if (s === 'edit') { if (S.a && !S.b) S.a = null; toCard(k); }
   else if (solo() && s === 'to') { S.p = PLACES[b.dataset.i]; toCard(nts() ? '' : 'when'); }
   else if (solo() && s === 'clear') { const m = S.m; wipe_(); S.m = m; toCard('where'); }
-  else if (solo() && s === 'go') { if (S.open === 'who') S.set = true; if (tab === 'fly') { if (!S.p) { toCard('where'); return; } endSt(); flyGo(); drawSearch(); return; } const k_ = missing(); if (k_) { toCard(k_); return; } stays(); endSt(); }
+  else if (solo() && s === 'go') { if (S.open === 'who') S.set = true; if (tab === 'fly') { if (!S.p) { toCard('where'); return; } endSt(); drawSearch(); flyTry(); return; } const k_ = missing(); if (k_) { toCard(k_); return; } stays(); endSt(); }
   else if (s === 'to') { const p = PLACES[b.dataset.i]; endSt(() => { mine(); if (group && !group.of.includes(p)) group = null; chips(); price(); land(p); }); }
   else if (s === 'land') { const l = LANDS().find(x => x.c === b.dataset.c); endSt(() => { close(); hush(); mine(); touched = true; if (nest && l.of.length === 1) { group = null; price(); land(l.of[0]); return; } group = { name: l.c, q: '@' + l.c, of: l.of }; chips(); price(); seek(); }); }
   else if (s === 'any') endSt(out);
