@@ -58,7 +58,20 @@ const tEnter = async () => {                            /* the card's own film g
 addEventListener('pageshow', e => { if (e.persisted) { $$('.tst-big').forEach(b => b.remove()); tSound(false); wipe_(); S.wish = ''; Object.assign(PK, { k: null, e: null, m: null }); if (O.hidden && (!tab || tab === PACKS)) drawSearch(); } });      /* the form always opens empty, also on the way back from the hotels page (Mor, 20.12.2026) */
 document.addEventListener('visibilitychange', () => { if (document.hidden && loud) tSound(false); });
 /* flights are sold on a white label. Here the tab first says so and leaves by a button, and Air Haifa, paid with points, is one quiet row under it: two buttons competed (Mor, 17.12.2026) */
-const flights = () => `<div class="f-all"><h2>טיסות <b>לכל העולם</b></h2><p>החיפוש וההזמנה באתר הטיסות שלנו</p><a class="ds-btn ds-btn--primary" href="${AIR}" target="_blank" rel="noopener">לחיפוש טיסה<svg class="i" aria-hidden="true"><use href="#n-out"/></svg></a></div>
+/* the flights tab has the live site's own fields, and the search itself goes on to the white label (Mor, 22.12.2026). Sol is the live site's line under the form, and Air Haifa stays one quiet row under that */
+const FLY_TO = ['אתונה', 'רומא', 'בודפשט', 'פראג', 'לרנקה', 'בנגקוק', 'דובאי', 'ניו יורק', 'לונדון', 'פריז', 'ברצלונה', 'טביליסי'];
+const flights = () => `<form class="ff" novalidate>
+      <label class="fld dark ff-from">${PIN}<select aria-label="מוצא"><option>תל אביב, ישראל (TLV)</option></select></label>
+      <label class="fld ff-to">${PIN}<input list="ff-to" placeholder="בחירת יעד" aria-label="יעד" autocomplete="off"><datalist id="ff-to">${FLY_TO.map(t => `<option value="${t}">`).join('')}</datalist></label>
+      <label class="fld ff-d">${CAL}<span>תאריך יציאה</span><input type="date" aria-label="תאריך יציאה"></label>
+      <label class="fld ff-d ff-back">${CAL}<span>תאריך חזרה</span><input type="date" aria-label="תאריך חזרה"></label>
+      <label class="fld dark ff-sel"><select aria-label="מחלקה"><option>מחלקת תיירים</option><option>פרימיום</option><option>עסקים</option><option>ראשונה</option></select></label>
+      <label class="fld dark ff-sel"><select class="ff-way" aria-label="סוג טיסה"><option>הלוך ושוב</option><option>כיוון אחד</option><option>ריבוי יעדים</option></select></label>
+      <label class="fld dark ff-who">${PPL}<select aria-label="נוסעים">${[1, 2, 3, 4, 5, 6].map(k => `<option value="${k}"${k === 2 ? ' selected' : ''}>${k === 1 ? 'נוסע אחד' : `${k} נוסעים`}</option>`).join('')}</select></label>
+      <div class="ff-checks"><label><input type="checkbox">טיסות ישירות בלבד</label><label><input type="checkbox">חיפוש גמיש: 3 ימים לפני ואחרי</label></div>
+      <button type="submit" class="ds-btn ds-btn--primary ff-go">חיפוש טיסה</button>
+    </form>
+    <button type="button" class="ff-sol"><img src="sol/smile.jpg" alt=""><span>מעדיפים לספר במילים שלכם? <b>סול תמצא לכם טיסה</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <a class="f-hfa" href="https://flyall.co.il/air-haifa" target="_blank" rel="noopener"${who === 'guest' ? ' data-why="הנקודות הופכות לקרדיט לטיסות של אייר חיפה."' : ''}><span><b>טסים עם אייר חיפה</b>${who === 'guest' ? '<small class="f-only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></small>' : `<small>${BALANCE ? `יש לך ${ils(BALANCE)} לטיסה` : 'משלמים בנקודות'}</small>`}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><img class="f-plane" src="photos/airhaifa.webp" width="820" height="698" alt=""></a>`;
 const form = () => {                                    /* the fields open the search sheet (.st), say what was chosen there, and the button ends on the hotels page (Mor, 17.12.2026) */
   const s = SEARCH, k = nts(), g = S.ad + S.kids.length, who_ = !S.set ? 'מי נוסע?' : g === 1 ? 'אורח אחד' : `${g} אורחים`, nx = missing(), f = (key, icon, text, on, name) => `<button type="button" class="fld${on ? ' dark' : ''}${key === nx ? ' is-next' : ''}" data-f="${key}" aria-haspopup="dialog" aria-label="${name}">${icon}${text}</button>`;
@@ -1116,7 +1129,7 @@ const show = () => {
   $$('#shelves > section').forEach(s => { s.hidden = true; });
   const line_ = ORDER[booked ? 'trip' : ORDER[who] ? who : 'member']; (fan && ver === 'a' ? ['fash', ...line_] : line_).forEach(id => { const s = document.getElementById(id); s.hidden = id === 'solband' && (b || c); host.append(s); });
   FlyAsk.turnOn(c);
-  hiA(); fanCard(); nightCard(); drawPts(c || ptsWay === 'av' && !b ? null : $(b ? '.say .pts' : '.top .pts')); ringAv(); $('#sp').hidden = ver !== 'a'; $('#sp').value = ptsWay; if (!b) drawSearch(); drawLess(); drawCart(); lay(pos); drawHot(); if (b) drawWorld(); drawTales();
+  hiA(); fanCard(); nightCard(); drawPts(c || ptsWay === 'av' && !b ? null : $(b ? '.say .pts' : '.top .pts')); ringAv(); $('#sp').hidden = ver !== 'a'; $('#sp').value = ptsWay; if (!b) drawSearch(); drawMe(); drawLess(); drawCart(); lay(pos); drawHot(); if (b) drawWorld(); drawTales();
   document.body.classList.toggle('is-calm', calm); $('#se').value = calm ? 'calm' : ''; $('#se').disabled = !b; document.body.classList.toggle('is-two', two); $('#sq').value = two ? 'two' : ''; $('#sq').disabled = !b;
   $('#sv').value = ver; ['#sv', '#se', '#sq'].forEach(q => { $(q).hidden = ver === 'a'; });      /* the shelves are the chosen version (Mor, 17.12.2026). B and C are kept, by their address (#b-high, #c-high) */
   $('#so').hidden = ver !== 'a'; $('#so').value = FlySol.way; document.body.classList.toggle('way-field', FlySol.way === 'field' && ver === 'a'); if (ver !== 'a') FlySol.close(true);
@@ -1334,4 +1347,71 @@ document.addEventListener('click', e => { if (e.target.closest('.t-soon')) toast
   $('.ss-get', si).onclick = e => { e.preventDefault(); si.close(); go('card'); };
 }
 
+
+/* --- the flights form: the search leaves for the white label, and is kept as a recent search (Mor, 22.12.2026) --- */
+$('#widget').addEventListener('submit', e => {
+  const f = e.target.closest('.ff'); if (!f) return; e.preventDefault();
+  const to = $('.ff-to input', f).value.trim(), [d1, d2] = $$('input[type=date]', f).map(i => i.value), ppl = $('.ff-who select', f).value;
+  if (!to) { $('.ff-to', f).classList.add('is-next'); $('.ff-to input', f).focus(); return; }
+  const dm_ = v => v ? v.split('-').reverse().slice(0, 2).map(Number).join('.') : '';
+  addRecent({ k: 'fly', t: `טיסה ל${to}`, s: [d1 && `${dm_(d1)}${d2 ? `–${dm_(d2)}` : ''}`, $('.ff-way', f).value, ppl === '1' ? 'נוסע אחד' : `${ppl} נוסעים`].filter(Boolean).join(' · ') });
+  toast('החיפוש ממשיך באתר הטיסות של FlyAll'); setTimeout(() => window.open(AIR, '_blank', 'noopener'), 700);
+});
+$('#widget').addEventListener('change', e => { if (e.target.matches('.ff-d input')) { const l = e.target.closest('.ff-d'), v = e.target.value; l.classList.toggle('dark', !!v); $('span', l).textContent = v ? v.split('-').reverse().map(Number).join('.') : l.classList.contains('ff-back') ? 'תאריך חזרה' : 'תאריך יציאה'; } if (e.target.matches('.ff-way')) $('.ff-back', e.target.form).hidden = e.target.value === 'כיוון אחד'; if (e.target.closest('.ff-to')) e.target.closest('.ff-to').classList.remove('is-next'); });
+$('#widget').addEventListener('click', e => { if (e.target.closest('.ff-sol')) { e.stopPropagation(); FlySol.open(); } }, true);
+
+/* --- at the top, for whoever is signed in: the trip that is coming, and what the points already buy (Mor, 22.12.2026: the personal area was too far down) --- */
+function drawMe() {
+  const box = document.querySelector('.me'); if (!box) return; const signed = who !== 'guest'; box.hidden = !signed; drawRecent(); if (!signed) return;
+  const things = [
+    { t: 'לילה במלון בבנגקוק', p: 278, go: 'stay', to: 'בנגקוק' }, { t: 'העברה VIP לשדה', p: 390, go: 'extras' }, { t: 'טרקלין בנתב״ג', p: 180, go: 'extras' },
+    { t: 'Fast Track בבידוק', p: 120, go: 'extras' }, { t: 'eSIM ל־30 מדינות', p: 90, go: 'extras' }, { t: 'קרדיט לטיסה באייר חיפה', p: 1000, go: 'hfa' },
+  ];
+  const can = things.filter(x => x.p <= BALANCE).sort((a, b) => b.p - a.p).slice(0, 3);
+  const trip = booked ? `<a class="me-c me-trip" href="my.html"><img src="photos/paris.jpg" alt=""><span><small>ההזמנה שלי</small><b>עוד ${LEFT} ${DAYS} לפריז</b><em>28–31 בדצמבר · טיסה ומלון</em></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>` : '';
+  const pts = BALANCE ? `<div class="me-c me-pts"><span><small>הנקודות שלי</small><b>${n(BALANCE)} נק׳ = ${ils(BALANCE)}</b><em>אפשר כבר לקנות בהן:</em></span><div class="me-can">${can.map(x => `<button type="button" data-go="${x.go}"${x.to ? ` data-to="${x.to}"` : ''}>${x.t}<i>${n(x.p)} נק׳</i></button>`).join('')}</div></div>`
+    : `<div class="me-c me-pts"><span><small>הנקודות שלי</small><b>${ils(GIFT)} מתנה לרכישה הראשונה</b><em>כל קנייה בכרטיס צוברת נקודות לחופשה</em></span></div>`;
+  box.innerHTML = trip + pts; box.classList.toggle('one', !trip);
+}
+document.querySelector('.me').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go;
+  if (g === 'stay') toStay(PLACES.find(p => p.t === b.dataset.to) || PLACES.find(p => p.t === 'פריז'));
+  else if (g === 'hfa') window.open('https://flyall.co.il/air-haifa', '_blank', 'noopener');
+  else document.getElementById('extras').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+});
+
+/* --- the user's recent searches, under the search (Mor, 22.12.2026). Demo searches, and any flight searched here comes first --- */
+function recent0() { return [
+  { k: 'stay', t: 'מלונות ברומא', s: '14–18 בינואר · 2 אורחים', i: 'photos/rome.jpg', to: 'רומא' },
+  { k: 'fly', t: 'טיסה לאתונה', s: 'הלוך ושוב · 2 נוסעים', i: 'photos/athens.jpg' },
+  { k: 'pack', t: 'Tomorrowland', s: 'בלגיה · יולי 2027 · חבילת חוויה', i: '../assets/posters/0_Festival_Music_Festival_720x1280.jpg' },
+  { k: 'stay', t: 'מלונות בבודפשט', s: '5–8 בפברואר · 2 אורחים', i: 'photos/budapest.jpg', to: 'בודפשט' },
+]; }
+function addRecent(r) { let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {} mine = [r, ...mine.filter(x => x.t !== r.t)].slice(0, 4); try { sessionStorage.flyRecent = JSON.stringify(mine); } catch (e) {} drawRecent(); }
+function drawRecent() {
+  const box = document.querySelector('.recent'); if (!box) return; let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {}
+  const all = [...mine, ...(who === 'new' ? [] : recent0())].filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).slice(0, 6); box.hidden = !all.length; if (!all.length) return;
+  const ICO = { stay: '<path d="M3 19v-8m0 4h18m0 4v-6a3 3 0 0 0-3-3h-8v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/>', fly: '<path d="M10.5 13.5 4 12l-1 1 6 3 3 6 1-1-1.5-6.5L17 9.5c1.3-1.3 2-3 1.5-4-1-.5-2.7.2-4 1.5z"/>', pack: '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM10 6v12"/>' };
+  box.innerHTML = `<h2>החיפושים <b>האחרונים שלך</b></h2><div class="rc-row">${all.map((r, i) => `<button type="button" class="rc" data-r="${i}">${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : `<span class="rc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.k]}</svg></span>`}<span><b><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.k]}</svg>${r.t}</b><small>${r.s}</small></span></button>`).join('')}</div>`;
+  box.onclick = e => { const b = e.target.closest('.rc'); if (!b) return; const r = all[b.dataset.r];
+    if (r.k === 'stay') toStay(PLACES.find(p => p.t === r.to) || PLACES[0]); else if (r.k === 'fly') window.open(AIR, '_blank', 'noopener'); else location.href = toDream('../pov-all-v2.html'); };
+}
+drawMe();
+
+/* --- deals: a sale runs for weeks, a campaign for 24 hours. A segmented control shows the two apart (Mor, 22.12.2026) --- */
+{
+  const seg = document.querySelector('.dseg'), camp = document.querySelector('.camp'), arc_ = document.querySelector('#deals .arc');
+  const CAMP = [
+    { i: 'photos/athens.jpg', t: 'אתונה ב־30% הנחה', p: 'כל המלונות באתונה, רק היום', go: 'לראות מלונות', to: 'אתונה' },
+    { i: 'photos/dubai.jpg', t: 'פי 2 נקודות', p: 'כל הזמנת מלון היום צוברת כפול', go: 'לחיפוש מלון' },
+    { i: 'photos/rome.jpg', t: 'רומא מ־₪199 ללילה', p: 'מחיר לאדם ללילה, רק ב־24 השעות האלה', go: 'לראות מלונות', to: 'רומא' },
+  ];
+  camp.innerHTML = CAMP.map(c => `<a class="cmp" href="#"${c.to ? ` data-to="${c.to}"` : ''}><img src="${c.i}" alt="" loading="lazy"><span class="cmp-in"><span class="cmp-t"><i></i>24 שעות · נגמר בעוד <b class="cmp-left" dir="ltr"></b></span><h3>${c.t}</h3><p>${c.p}</p><span class="cmp-go">${c.go}</span></span></a>`).join('');
+  const tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); let s_ = Math.max(0, Math.round((m - d) / 1000)); const h = String(Math.floor(s_ / 3600)).padStart(2, '0'), mi = String(Math.floor(s_ % 3600 / 60)).padStart(2, '0'), se = String(s_ % 60).padStart(2, '0'); $$('.cmp-left').forEach(b => { b.textContent = `${h}:${mi}:${se}`; }); document.querySelector('.dseg-left').textContent = `${h}:${mi}`; };
+  tick(); setInterval(tick, 1000);
+  const pick_ = k => { $$('button', seg).forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k)); arc_.hidden = k !== 'sale'; camp.hidden = k !== 'camp'; document.querySelector('.d-why').textContent = k === 'sale' ? 'מבצעים עונתיים, שנמשכים שבועות.' : 'קמפיין: 24 שעות, ומחר הוא כבר לא כאן.'; if (k === 'sale') lay(pos); };
+  seg.onclick = e => { const b = e.target.closest('button'); if (b) pick_(b.dataset.s); };
+  camp.onclick = e => { const a = e.target.closest('.cmp'); if (!a) return; e.preventDefault(); const p_ = PLACES.find(p => p.t === a.dataset.to); if (p_) toStay(p_); else { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } };
+  pick_('sale');
+}
 }

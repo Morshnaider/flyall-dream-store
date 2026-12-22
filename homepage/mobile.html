@@ -38,9 +38,9 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
 <div class="phone"><iframe title="דף הבית של FlyAll במובייל" allow="autoplay"></iframe></div>
 <script>
 /* on a phone the phone is the frame: open the page itself, full screen, so it scrolls natively. iPhone does not scroll a page inside an iframe reliably (Mor, 20.12.2026) */
-if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) location.replace('index.html?v=1797864680' + (location.hash || '#a-high'));
+if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) location.replace('index.html?v=1797933768' + (location.hash || '#a-high'));
 {
-  const frame = document.querySelector('iframe'), page = 'index.html?v=1797864680';
+  const frame = document.querySelector('iframe'), page = 'index.html?v=1797933768';
   frame.src = page + (location.hash || '#a-high');
   const fit = () => { const side = innerWidth >= 560 && matchMedia('(min-width:600px),(hover:hover) and (pointer:fine)').matches; document.body.classList.toggle('has-segs', side); const k = Math.min((innerWidth - (side ? 256 : 16)) / 420, (innerHeight - 24) / 874); k < 1 ? document.body.style.setProperty('--k', k) : document.body.style.removeProperty('--k'); };      /* a narrow or short window gets a smaller phone, not a page without one. A short one used to cut the height only, and the phone came out wide and squat (Mor, 20.12.2026) */
   const nav = document.querySelector('.segs'), phone = document.querySelector('.phone');
