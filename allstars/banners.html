@@ -27,7 +27,7 @@ iframe{border:0;width:100%;height:100%;display:block;transform-origin:0 0}
 <div class="sw" role="group" aria-label="תצוגה"><button type="button" data-v="m" aria-pressed="true">מובייל</button><button type="button" data-v="d" aria-pressed="false">דסקטופ</button></div></header>
 <main></main>
 <script>
-const N = ['השמות', 'הכרטיס', 'החלון'], main = document.querySelector('main');
+const N = ['השורות', 'הכרטיס', 'החלון'], main = document.querySelector('main');
 main.innerHTML = N.map((t, k) => '<section><h2>' + (k + 1) + '. ' + t + '<a href="home.html?banner=' + (k + 1) + '" target="_blank">לעמוד המלא</a></h2><div class="f"><iframe title="באנר ' + t + '" src="home.html?banner=' + (k + 1) + '&v=' + Date.now() + '"></iframe></div></section>').join('');
 const fr = [...document.querySelectorAll('iframe')];
 /* each frame is the real home page, scrolled to its banner */
