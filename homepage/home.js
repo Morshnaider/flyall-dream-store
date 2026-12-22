@@ -132,7 +132,7 @@ const DEALS = [
   { c: 'photo', i: 'christmas_800x560_ab392a08dc.png', t: 'שווקי הכריסמס', p: 'טיסות ליעדי כריסמס עד 499$. לקוחות הכרטיס נהנים מרכישה בנקודות', go: 'לרכישת טיסה', h: 'https://flyall.club/Christmas_2026' },
   { c: 'cut', i: 'thailand_800x560_1f3bdc8a35.png', t: 'תאילנד פי 1.5', p: 'הנקודות שלכם שוות פי 1.5 בחופשה הקרובה בתאילנד', go: 'לפרטים נוספים', h: 'https://flyall.co.il/thailand', only: 'הנקודות שוות פי 1.5 בחופשה בתאילנד.', gg: 'להנפקת הכרטיס' },
   { c: 'cut whole', i: 'photos/airhaifa.webp', t: 'טסים עם אייר חיפה', p: 'רוכשים בנקודות קרדיט לטיסות', go: 'למימוש הנקודות', h: 'https://flyall.co.il/air-haifa', only: 'הנקודות הופכות לקרדיט לטיסות של אייר חיפה.', gg: 'להנפיק כרטיס ולטוס' },
-  { c: 'photo', i: 'experiences_800x560_b94460b77d.png', t: 'חבילות חוויה', p: 'הופעות, משחקים, סקי ועוד חוויות בלתי נשכחות', go: 'לכל חבילות החוויה', h: '../pov-all-v2.html' },
+  { c: 'photo', i: 'experiences_800x560_b94460b77d.png', t: 'חבילות חוויה', p: 'הופעות, אירועי ספורט, סקי ועוד חוויות בלתי נשכחות', go: 'לכל חבילות החוויה', h: '../pov-all-v2.html' },
 ];
 /* what only the card can do, from the deck (Mor, 21.12.2026): a guest sees it is the card's, a member sees nothing (thin.css, .only) */
 const ONLY = '<span class="only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></span>';

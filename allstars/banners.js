@@ -15,7 +15,7 @@
   const mark = '<p class="bx__mark"><b>Allstars</b><small>by FlyAll</small></p>';
   const go = '<span class="bx__go">לכל החוויות<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>';
   /* two voices, never mixed: STAR is the feeling, OFFER is what we sell */
-  const STAR = 'הכוכבים הגדולים בעולם', OFFER = 'חבילות להופעות, משחקים ופסטיבלים';
+  const STAR = 'הכוכבים הגדולים בעולם', OFFER = 'חבילות להופעות, אירועי ספורט ופסטיבלים';
   const I = { t: '<path d="M4 7h16v3.5a1.8 1.8 0 0 0 0 3.5V17H4v-3a1.8 1.8 0 0 0 0-3.5z"/><path d="M14 7.5v9" stroke-dasharray="1.5 2.5"/>',
               f: '<path d="M21 3 3 10.5l6.5 3L12.5 20z"/><path d="M21 3 9.5 13.5"/>', h: '<path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.8"/>' };
   const ic = (k, t) => '<span><svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>' + t + '</span>';
@@ -30,7 +30,7 @@
 
   if (n === '1') {
     /* the three kinds are the headline; every kind lights up with its own film and its own star */
-    const K = ['להופעות', 'למשחקים', 'לפסטיבלים'];
+    const K = ['להופעות', 'לאירועי ספורט', 'לפסטיבלים'];
     const L = [[E.celine, 0], [E.clasico, 1], [E.tml, 2]];
     box.innerHTML = '<div class="b1__film">' + L.map(x => vid(x[0])).join('') + '</div><div class="b1__in">' + mark + '<p class="b1__star">' + STAR + ' במרחק נגיעה</p><p class="b1__sub">חבילות כרטיס, טיסה ומלון</p>' +
       '<ul class="b1__names">' + K.map(t => '<li>' + t + '</li>').join('') + '</ul><p class="b1__when"></p>' + go + '</div>';
