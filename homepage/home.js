@@ -1390,9 +1390,9 @@ drawMe();
     { i: 'photos/rome.jpg', t: 'רומא מ־₪199 ללילה', p: 'מחיר לאדם ללילה, רק ב־24 השעות האלה', go: 'לראות מלונות', to: 'רומא' },
   ];
   camp.innerHTML = CAMP.map(c => `<a class="cmp" href="#"${c.to ? ` data-to="${c.to}"` : ''}><img src="${c.i}" alt="" loading="lazy"><span class="cmp-in"><span class="cmp-t"><i></i>24 שעות · נגמר בעוד <b class="cmp-left" dir="ltr"></b></span><h3>${c.t}</h3><p>${c.p}</p><span class="cmp-go">${c.go}</span></span></a>`).join('');
-  const tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); let s_ = Math.max(0, Math.round((m - d) / 1000)); const h = String(Math.floor(s_ / 3600)).padStart(2, '0'), mi = String(Math.floor(s_ % 3600 / 60)).padStart(2, '0'), se = String(s_ % 60).padStart(2, '0'); $$('.cmp-left').forEach(b => { b.textContent = `${h}:${mi}:${se}`; }); document.querySelector('.dseg-left').textContent = `${h}:${mi}`; };
+  const tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); let s_ = Math.max(0, Math.round((m - d) / 1000)); const h = String(Math.floor(s_ / 3600)).padStart(2, '0'), mi = String(Math.floor(s_ % 3600 / 60)).padStart(2, '0'), se = String(s_ % 60).padStart(2, '0'); $$('.cmp-left').forEach(b => { b.textContent = `${h}:${mi}:${se}`; }); };
   tick(); setInterval(tick, 1000);
-  const pick_ = k => { $$('button', seg).forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k)); arc_.hidden = k !== 'sale'; camp.hidden = k !== 'camp'; document.querySelector('.d-why').textContent = k === 'sale' ? 'מבצעים עונתיים, שנמשכים שבועות.' : 'קמפיין: 24 שעות, ומחר הוא כבר לא כאן.'; if (k === 'sale') lay(pos); };
+  const pick_ = k => { $$('button', seg).forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k)); arc_.hidden = k !== 'sale'; camp.hidden = k !== 'camp'; if (k === 'sale') lay(pos); };
   seg.onclick = e => { const b = e.target.closest('button'); if (b) pick_(b.dataset.s); };
   camp.onclick = e => { const a = e.target.closest('.cmp'); if (!a) return; e.preventDefault(); const p_ = PLACES.find(p => p.t === a.dataset.to); if (p_) toStay(p_); else { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } };
   pick_('sale');

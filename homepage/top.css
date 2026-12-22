@@ -25,7 +25,7 @@
 }
 
 /* --- recent searches --- */
-.recent{margin-top:22px}.recent[hidden]{display:none}
+#deals .recent{margin-top:34px}.recent[hidden]{display:none}
 .recent h2{margin:0 0 10px;font:300 20px/1.2 var(--pf);color:var(--ink)}.recent h2 b{font-weight:700}
 .rc-row{display:flex;gap:10px;margin:0 -16px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}.rc-row::-webkit-scrollbar{display:none}
 .rc{flex:0 0 auto;display:flex;align-items:center;gap:10px;max-width:260px;padding:6px 14px 6px 6px;border:1px solid var(--ds-light-blue-2);border-radius:16px;background:#fff;color:var(--ink);text-align:right;cursor:pointer}
@@ -36,17 +36,15 @@
 .rc b svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--ds-blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rc small{font:400 12px/1.2 var(--pf);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (hover:hover){.rc:hover{border-color:#B9CDF2}}
-@media (min-width:1024px){ .recent{max-width:860px;margin:26px auto 0} .recent h2{font-size:22px} .rc-row{margin:0;padding:0;flex-wrap:wrap} }
+@media (min-width:1024px){ #deals .recent{margin-top:44px} .recent h2{font-size:24px} .rc-row{margin:0;padding:0;flex-wrap:wrap} }
 
 /* --- deals: sale or 24-hour campaign --- */
-.d-seg{display:grid;justify-items:center;gap:8px;margin:-6px auto 18px}
-.dseg{display:inline-flex;padding:4px;border-radius:999px;background:#EEF1F8}
-.dseg button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 18px;border:0;border-radius:999px;background:none;color:#4A5160;font:600 15px/1 var(--pf);cursor:pointer}
-.dseg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(4,15,33,.12)}
+.d-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:22px}
+.dseg{display:inline-flex;padding:3px;border-radius:999px;background:#EEF1F8}
+.dseg button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 16px;border:0;border-radius:999px;background:none;color:#4A5160;font:600 14px/1 var(--pf);cursor:pointer;white-space:nowrap}
+.dseg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 6px rgba(4,15,33,.12)}
 .dseg i,.cmp-t i{width:7px;height:7px;border-radius:50%;background:#F63DE4;box-shadow:0 0 0 0 rgba(246,61,228,.5);animation:cmpPing 1.6s ease-out infinite}
-.dseg b{font:500 13px/1 var(--pf);color:#C02FB4}
 @keyframes cmpPing{to{box-shadow:0 0 0 7px rgba(246,61,228,0)}}
-.d-why{margin:0;font:400 14px/1.3 var(--pf);color:var(--muted)}
 #deals .arc[hidden],.camp[hidden]{display:none}
 .camp{display:flex;gap:12px;padding:0 16px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.camp::-webkit-scrollbar{display:none}
 .cmp{position:relative;flex:0 0 82%;scroll-snap-align:center;height:400px;border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate}
