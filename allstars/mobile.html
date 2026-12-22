@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Allstars by Flyall · תצוגת מובייל</title>
+<title>Allstars by FlyAll · תצוגת מובייל</title>
 <style>
 /* the v2 site inside a phone, as large as the window allows — or, at a tap, the full desktop page.
    one iframe for both: switching only resizes it, so the page and where you are in it stay put */
@@ -32,7 +32,7 @@ body.is-phone .view{display:none}
 </style>
 </head>
 <body>
-<div class="phone"><iframe title="Allstars by Flyall" allow="web-share; clipboard-write"></iframe></div>
+<div class="phone"><iframe title="Allstars by FlyAll" allow="web-share; clipboard-write"></iframe></div>
 <div class="view" role="group" aria-label="תצוגה">
   <button type="button" data-v="mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>מובייל</button>
   <button type="button" data-v="desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>דסקטופ</button>
@@ -59,7 +59,7 @@ body.is-phone .view{display:none}
   const set = v => {
     document.body.classList.toggle('is-desk', v === 'desktop');
     view.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-    document.title = 'Allstars by Flyall · ' + (v === 'desktop' ? 'תצוגת דסקטופ' : 'תצוגת מובייל');
+    document.title = 'Allstars by FlyAll · ' + (v === 'desktop' ? 'תצוגת דסקטופ' : 'תצוגת מובייל');
     try { localStorage.setItem(KEY, v); } catch (e) {}
     fit();
   };

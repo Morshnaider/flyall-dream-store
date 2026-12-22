@@ -450,7 +450,7 @@ document.addEventListener('click', function (e) {
 }
 
 /* ============================================================
-   FLYALL HOME (a static copy of the live homepage, 18.10), with the Allstars by Flyall banner in the slot the
+   FLYALL HOME (a static copy of the live homepage, 18.10), with the Allstars by FlyAll banner in the slot the
    Christmas-markets banner holds today. Images load from flyall.co.il; nothing here searches or books.
    ============================================================ */
 *{box-sizing:border-box}
@@ -479,7 +479,7 @@ a{color:inherit}
 .search .f.dark{color:var(--ds-black);font-weight:600}
 .search .go{display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:16px;border-radius:25px;background:var(--ds-gradient);color:#fff;font:700 17px/1 var(--ds-font-btn)}
 
-/* ===== the Allstars by Flyall banner, in the Braze banner's own layout ("fa") ===== */
+/* ===== the Allstars by FlyAll banner, in the Braze banner's own layout ("fa") ===== */
 .dsb{display:flex;align-items:center;width:100%;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--ds-black);
   background:linear-gradient(100deg,#FFFFFF 0%,#FBF9FF 45%,#F1EAFF 100%);box-shadow:0 10px 30px rgba(58,26,124,.08)}
 .dsb__copy{flex:1 1 54%;padding:28px 44px 28px 16px;text-align:right}
@@ -593,7 +593,7 @@ a{color:inherit}
 .fa-join,.fa-dh__join{display:none}
 .search .go,.dsb,.deal{text-decoration:none}
 
-/* ===== 18.10: the Allstars by Flyall banner: dark, cinematic, POV films changing like stories (the store's own reels) ===== */
+/* ===== 18.10: the Allstars by FlyAll banner: dark, cinematic, POV films changing like stories (the store's own reels) ===== */
 .dx{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:28px;min-height:560px;color:#fff;text-decoration:none;background:#06070F;
   box-shadow:0 24px 60px rgba(58,26,124,.35)}
 .dx__film,.dx__film video{position:absolute;inset:0;width:100%;height:100%}
@@ -653,6 +653,9 @@ a{color:inherit}
 .dx__mark{display:block;text-align:right;font:700 46px/1 'Ploni',var(--ds-font-btn);color:#fff;letter-spacing:-.01em}
 .dx__h b{margin-top:8px;font:400 26px/1.15 'Ploni',var(--ds-font-btn)}
 @media (min-width:1024px){ .dx__eye{font-size:18px} .dx__mark{font-size:84px} .dx__h b{font-size:36px;margin-top:10px} }
+/* 22.12: the longer Allstars promise: two lines on desktop, and the button keeps its height */
+.dx__go{flex:none}
+@media (min-width:1024px){ .dx{min-height:560px} .dx__h b{font-size:30px} }
 /* 18.10: sound on demand: a round glass button; each story brings its own track (Mixkit, free licence) */
 .dx__snd{position:absolute;z-index:3;top:28px;inset-inline-end:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -793,7 +796,7 @@ a{color:inherit}
 
 </header>
 <script>
-/* the points left after a booking in this visit (as on the Allstars by Flyall pages) */
+/* the points left after a booking in this visit (as on the Allstars by FlyAll pages) */
 (function(){ try { var left = sessionStorage.getItem('flyall-left'); if (left === null) return; var n = (+left).toLocaleString('en-US');
   document.querySelectorAll('.fa-points__value').forEach(function(e){ e.textContent = n; });
   document.querySelectorAll('.fa-dh__points b').forEach(function(b){ b.innerHTML = b.innerHTML.replace(/\d[\d,]*/, n); }); } catch (e) {} })();
@@ -812,16 +815,16 @@ a{color:inherit}
     <a class="go" href="#">חיפוש מלון בחו״ל</a>
   </div>
 
-  <!-- 18.10: the Allstars by Flyall banner, in the slot of today's Christmas-markets banner: the store's own language,
+  <!-- 18.10: the Allstars by FlyAll banner, in the slot of today's Christmas-markets banner: the store's own language,
        POV films that change like stories, the dream's name on them, and the way in -->
   <div class="wrap">
-    <a class="dx" href="pov-reels-v2.html" aria-label="Allstars by Flyall · חבילות חלום">
+    <a class="dx" href="pov-reels-v2.html" aria-label="Allstars by FlyAll · הכוכבים הגדולים של עולם המוזיקה והספורט">
       <div class="dx__film" aria-hidden="true"><video class="dx__v on" muted loop playsinline preload="auto" poster="assets/posters/0_Concert_Crowd_720x1280.jpg" data-src="POV%20Videos/0_Concert_Crowd_720x1280.mp4"></video><video class="dx__v" muted loop playsinline preload="none" poster="assets/posters/0_Football_Soccer_720x1280.jpg" data-src="POV%20Videos/0_Football_Soccer_720x1280.mp4"></video><video class="dx__v" muted loop playsinline preload="none" poster="assets/posters/0_Festival_Music_Festival_720x1280.jpg" data-src="POV%20Videos/0_Festival_Music_Festival_720x1280.mp4"></video></div>
       <div class="dx__shade" aria-hidden="true"></div>
       <div class="dx__bars" aria-hidden="true"><i class="on"><b></b></i><i><b></b></i><i><b></b></i></div>
       <div class="dx__in">
         <p class="dx__eye"><i class="dx__spk"></i>חדש ב־<bdi>FlyAll</bdi></p>
-        <h3 class="dx__h"><span class="dx__mark" dir="ltr">Allstars<small>by Flyall</small></span><b>החלום הבא שלכם כבר כאן.</b></h3>
+        <h3 class="dx__h"><span class="dx__mark" dir="ltr">Allstars<small>by FlyAll</small></span><b>הכוכבים הגדולים של עולם המוזיקה והספורט - עכשיו במרחק נגיעה!</b></h3>
         <p class="dx__sub">הופעות, משחקים ופסטיבלים בחו״ל, עם טיסה ומלון. משלמים היום רק 20%, ואת השאר בכסף Flyall.</p>
         <div class="dx__nows" aria-live="polite"><p class="dx__now on"><span class="dx__lg"><img src="assets/logos/celine-dion.png" alt=""></span><b>סלין דיון</b><small>פריז · מאי 2027</small></p><p class="dx__now"><span class="dx__lg"><img src="assets/logos/barcelona.png" alt=""><img src="assets/logos/real-madrid.png" alt=""></span><b>אל קלאסיקו</b><small>מדריד · מאי 2027</small></p><p class="dx__now"><span class="dx__lg"><img src="assets/logos/tomorrowland.png" alt=""></span><b>Tomorrowland</b><small>בלגיה · יולי 2027</small></p></div>
         <span class="dx__go">ל־<bdi>Allstars</bdi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
