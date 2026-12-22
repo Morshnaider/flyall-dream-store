@@ -59,8 +59,9 @@ addEventListener('pageshow', e => { if (e.persisted) { $$('.tst-big').forEach(b 
 document.addEventListener('visibilitychange', () => { if (document.hidden && loud) tSound(false); });
 /* flights are sold on a white label. Here the tab first says so and leaves by a button, and Air Haifa, paid with points, is one quiet row under it: two buttons competed (Mor, 17.12.2026) */
 /* the flights tab is the hotels form, the same fields and Sol's line, and the button goes on to the white label (Mor, 22.12.2026: a copy of the live site's long form was not liked). Air Haifa stays one quiet row under the form */
-const flights = () => form().replaceAll('בחירת יעד או מלון בחו״ל', 'לאן טסים?').replaceAll('יעד או מלון בחו״ל', 'לאן טסים?').replace('צ׳ק אין', 'הלוך').replace('צ׳ק אאוט', 'חזור').replaceAll('מי נוסע?', 'מי טס?').replace(/(\d+) אורחים/g, '$1 נוסעים').replaceAll('אורח אחד', 'נוסע אחד').replaceAll(', 1 חדרים', '').replace('חיפוש מלון', 'חיפוש טיסה').replace('משהו שחשוב לך? סול תתחשב בזה', 'טיסה ישירה? בבוקר? סול תמצא לכם');
-const flyGo = () => { const g_ = S.ad + S.kids.length; addRecent({ k: 'fly', t: `טיסה ל${S.p.t}`, s: [nts() ? span_() : '', S.set ? (g_ === 1 ? 'נוסע אחד' : `${g_} נוסעים`) : ''].filter(Boolean).join(' · ') }); toast('החיפוש ממשיך באתר הטיסות של FlyAll'); setTimeout(() => window.open(AIR, '_blank', 'noopener'), 700); };
+const flights = () => form().replaceAll('בחירת יעד או מלון בחו״ל', 'לאן טסים?').replaceAll('יעד או מלון בחו״ל', 'לאן טסים?').replace('צ׳ק אין', 'הלוך').replace('צ׳ק אאוט', 'חזור').replaceAll('מי נוסע?', 'מי טס?').replace(/(\d+) אורחים/g, '$1 נוסעים').replaceAll('אורח אחד', 'נוסע אחד').replaceAll(', 1 חדרים', '').replace('חיפוש מלון', 'חיפוש טיסה').replace(/<label class="st-sol wish">[\s\S]*?<\/label>/, '');      /* no Sol inside the flights form: it sends fixed fields to the white label, and Sol cannot ride along. She is a way of her own, under it (Mor, 22.12.2026) */
+const solFly = () => `<div class="f-or"><span>או</span></div><button type="button" class="f-sol"><img src="sol/smile.jpg" alt=""><span><b>לחפש טיסה עם סול</b><small>מספרים לה במילים שלכם, והיא מוצאת</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
+const flyGo = () => { const g_ = S.ad + S.kids.length; addRecent({ k: 'fly', t: `טיסה ל${S.p.t}`, i: S.p.i, s: [nts() ? span_() : '', S.set ? (g_ === 1 ? 'נוסע אחד' : `${g_} נוסעים`) : ''].filter(Boolean).join(' · ') }); toast('החיפוש ממשיך באתר הטיסות של FlyAll'); setTimeout(() => window.open(AIR, '_blank', 'noopener'), 700); };
 const hfaRow = () => `<a class="f-hfa" href="https://flyall.co.il/air-haifa" target="_blank" rel="noopener"${who === 'guest' ? ' data-why="הנקודות הופכות לקרדיט לטיסות של אייר חיפה."' : ''}><span><b>טסים עם אייר חיפה</b>${who === 'guest' ? '<small class="f-only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></small>' : `<small>${BALANCE ? `יש לך ${ils(BALANCE)} לטיסה` : 'משלמים בנקודות'}</small>`}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><img class="f-plane" src="photos/airhaifa.webp" width="820" height="698" alt=""></a>`;
 
 const form = () => {                                    /* the fields open the search sheet (.st), say what was chosen there, and the button ends on the hotels page (Mor, 17.12.2026) */
@@ -74,7 +75,7 @@ const form = () => {                                    /* the fields open the s
 };
 const drawSearch = () => {
   const box = $('#widget .search'), top = $('#widget .tabs'); if (!top.children.length) top.innerHTML = kinds();
-  $$('#widget .tabs [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); box.classList.remove('dream'); tStop(); $('#widget .f-under').innerHTML = tab === 'fly' ? hfaRow() : '';
+  $$('#widget .tabs [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); box.classList.remove('dream'); tStop(); $('#widget .f-under').innerHTML = tab === 'fly' ? solFly() + hfaRow() : ''; { const fs = $('#widget .f-sol'); if (fs) fs.onclick = e => { e.stopPropagation(); FlySol.open(); }; }
   if (tab === 'fly') { box.innerHTML = flights(); wish_(box); return; }
   idea.lastChild.textContent = tab === PACKS ? 'לגלות חוויות' : 'לגלות יעדים'; idea.setAttribute('aria-label', tab === PACKS ? 'לגלות חוויות על הגלובוס' : 'לגלות יעדים על הגלובוס');
   if (tab === PACKS) { box.innerHTML = packForm(); $('.fld.to', box).append(idea); wish_(box); return; }      /* a form like the hotels', not a film (Mor, 20.12.2026: the film did not behave like the other tabs) */
@@ -1214,7 +1215,7 @@ const PBODY = {
 const goPack = () => { const w = (S.wish || '').trim(); location.href = toDream(`../pov-category-v2.html?c=${PK.k}${w ? `&sol=${encodeURIComponent(w)}` : ''}${PK.e === null ? '' : `#e=${PK.e}`}`); };      /* sol=: the Dream Store does not read it yet */
 const drawSt = moved => {                               /* moved: a card opens, not the same one again */
   const L_ = pk() ? PLINE : LINE, B_ = pk() ? PBODY : BODY;
-  stIn.innerHTML = Object.entries(L_).map(([k, [t, v]]) => k === S.open ? `<section class="st-card${moved ? ' grow' : ''}" data-c="${k}"><h3 tabindex="-1">${B_[k][0]}</h3>${B_[k][1]()}</section>` : `<button type="button" class="st-line" data-s="edit" data-k="${k}"><span>${t}</span><b>${v()}</b></button>`).join('') + (solo() && !pk() ? wishLine() : '');
+  stIn.innerHTML = Object.entries(L_).map(([k, [t, v]]) => k === S.open ? `<section class="st-card${moved ? ' grow' : ''}" data-c="${k}"><h3 tabindex="-1">${B_[k][0]}</h3>${B_[k][1]()}</section>` : `<button type="button" class="st-line" data-s="edit" data-k="${k}"><span>${t}</span><b>${v()}</b></button>`).join('') + (solo() && !pk() && tab !== 'fly' ? wishLine() : '');
   const w_ = $('.st-sol input', stIn); if (w_) { w_.value = S.wish || ''; w_.oninput = () => { S.wish = w_.value.slice(0, 120); }; w_.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('.st-go', st).click(); } }; }
   if (!pk() && S.open === 'where') drawHits(''); if (!pk() && S.open === 'when') { markDays(); tip(); const a_ = $('.is-a', stIn); if (a_) { const r = $('.st-roll', stIn); r.scrollTop += a_.getBoundingClientRect().top - r.getBoundingClientRect().top - 60; } }
   if (moved) { const h3 = $('h3[tabindex]', stIn); if (h3) h3.focus({ preventScroll: true }); } $('.st-go', st).textContent = pk() ? 'חיפוש חבילה' : solo() ? 'חיפוש' : open_() ? `למלונות ב${open_().t}` : 'להראות על הגלובוס';
@@ -1344,17 +1345,23 @@ function drawMe() { drawRecent(); }
 
 /* --- the user's recent searches, under the search (Mor, 22.12.2026). Demo searches, and any flight searched here comes first --- */
 function recent0() { return [
-  { k: 'stay', t: 'מלונות ברומא', s: '14–18 בינואר · 2 אורחים', i: 'photos/rome.jpg', to: 'רומא' },
-  { k: 'fly', t: 'טיסה לאתונה', s: 'הלוך ושוב · 2 נוסעים', i: 'photos/athens.jpg' },
-  { k: 'pack', t: 'Tomorrowland', s: 'בלגיה · יולי 2027 · חבילת חוויה', i: '../assets/posters/0_Festival_Music_Festival_720x1280.jpg' },
-  { k: 'stay', t: 'מלונות בבודפשט', s: '5–8 בפברואר · 2 אורחים', i: 'photos/budapest.jpg', to: 'בודפשט' },
+  { k: 'stay', t: 'מלונות ברומא', s: '14–18 בינואר · 2 אורחים', i: 'photos/rome.jpg', to: 'רומא', p: 'מ־₪389 ללילה', d: 'ירד ב־₪40' },
+  { k: 'fly', t: 'טיסה לאתונה', s: 'הלוך ושוב · 2 נוסעים', i: 'photos/athens.jpg', p: 'מ־₪612 לנוסע' },
+  { k: 'pack', t: 'Tomorrowland', s: 'בלגיה · יולי 2027', i: '../assets/posters/0_Festival_Music_Festival_720x1280.jpg', p: 'נשארו 6 חבילות', hot: 1 },
+  { k: 'stay', t: 'מלונות בבודפשט', s: '5–8 בפברואר · 2 אורחים', i: 'photos/budapest.jpg', to: 'בודפשט', p: 'מ־₪274 ללילה' },
 ]; }
 function addRecent(r) { let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {} mine = [r, ...mine.filter(x => x.t !== r.t)].slice(0, 4); try { sessionStorage.flyRecent = JSON.stringify(mine); } catch (e) {} drawRecent(); }
+/* Mor, 22.12.2026: the small chips felt tiny next to the rest of the page. Now "continue where you left off" cards, as KAYAK, Booking and Expedia do: a photo, what was searched, the price now and what changed, and one button to pick it up again */
 function drawRecent() {
   const box = document.querySelector('.recent'); if (!box) return; let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {}
-  const all = [...mine, ...(who === 'new' ? [] : recent0())].filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).slice(0, 6); box.hidden = !all.length; if (!all.length) return;
+  const all = [...mine, ...(who === 'new' ? [] : recent0())].filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).slice(0, 4); box.hidden = !all.length; if (!all.length) return;
+  all.forEach(r => { if (!r.i) { const pl = PLACES.find(p => r.t.endsWith(p.t)); if (pl) r.i = pl.i; } });
+  const KIND = { stay: 'מלון', fly: 'טיסה', pack: 'חבילת חוויה' };
   const ICO = { stay: '<path d="M3 19v-8m0 4h18m0 4v-6a3 3 0 0 0-3-3h-8v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/>', fly: '<path d="M10.5 13.5 4 12l-1 1 6 3 3 6 1-1-1.5-6.5L17 9.5c1.3-1.3 2-3 1.5-4-1-.5-2.7.2-4 1.5z"/>', pack: '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM10 6v12"/>' };
-  box.innerHTML = `<h2>החיפושים <b>האחרונים שלך</b></h2><div class="rc-row">${all.map((r, i) => `<button type="button" class="rc" data-r="${i}">${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : `<span class="rc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.k]}</svg></span>`}<span><b><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[r.k]}</svg>${r.t}</b><small>${r.s}</small></span></button>`).join('')}</div>`;
+  const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+  box.innerHTML = `<h2>להמשיך <b>מאיפה שעצרת</b></h2><div class="rc-row">${all.map((r, i) => `<button type="button" class="rc" data-r="${i}">
+    <span class="rc-ph">${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : `<i class="rc-blank">${ic(r.k)}</i>`}<em class="rc-k">${ic(r.k)}${KIND[r.k]}</em>${r.d ? `<em class="rc-d">↓ ${r.d}</em>` : ''}</span>
+    <span class="rc-tx"><b>${r.t}</b><small>${r.s || 'עוד בלי תאריכים'}</small>${r.p ? `<span class="rc-p${r.hot ? ' hot' : ''}">${r.p}</span>` : ''}<span class="rc-go">להמשיך לחפש<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span></button>`).join('')}</div>`;
   box.onclick = e => { const b = e.target.closest('.rc'); if (!b) return; const r = all[b.dataset.r];
     if (r.k === 'stay') toStay(PLACES.find(p => p.t === r.to) || PLACES[0]); else if (r.k === 'fly') window.open(AIR, '_blank', 'noopener'); else location.href = toDream('../pov-all-v2.html'); };
 }
