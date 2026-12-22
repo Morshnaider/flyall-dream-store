@@ -1490,5 +1490,7 @@ function drawRecent() {
     if (r.k === 'stay') openStay(r); else if (r.k === 'fly') window.open(AIR, '_blank', 'noopener'); else location.href = toDream(r.at ? `../allstars/pov-category-v2.html?c=${r.at[0]}#e=${r.at[1]}` : '../allstars/pov-all-v2.html'); };
 }
 drawMe();
+/* the price falls when the card comes into view, once */
+{ const v = $('.vs'), see = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.classList.add('on'); see.disconnect(); } }, { threshold: .6 }); see.observe(v); }
 
 }

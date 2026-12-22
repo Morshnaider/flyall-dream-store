@@ -77,22 +77,25 @@
 /* a guest's first shelf stands right under the opening: over the end of its landscape, not under it */
 #why{position:relative;z-index:1}
 
-/* for a guest it has no box: tinted looked dull under the photo, and white sat as a second white card under the search form. The words stand on the page itself, below the end of the landscape (Mor, 22.12.2026) */
-.is-thin.is-guest .trust{padding:0;border-radius:0;background:none}
-.is-thin.is-guest #why{margin-top:14px}
-/* small, a line under the search and not a second headline: the hotel search is what a guest should see first (Mor, 22.12.2026) */
-.is-thin.is-guest #shelves .trust h2{font-size:20px;line-height:1.25}
-.is-thin.is-guest .trust h2 b{display:inline}
-.is-thin.is-guest .trust>p{margin-top:2px;font-size:14px}
-.is-thin.is-guest .trust ul{margin-top:14px;padding:0;border:0}
-.is-thin.is-guest .trust li{gap:6px;font-size:14px}
-.is-thin.is-guest .trust :is(li img,.al){width:30px;height:30px}
-@media (min-width:1024px){.is-thin.is-guest .trust{padding:0 38px}.is-thin.is-guest #shelves .trust h2{font-size:24px}.is-thin.is-guest .trust ul{margin:0}.is-thin.is-guest .trust li{gap:9px}.is-thin.is-guest .trust :is(li img,.al){width:34px;height:34px}}
 /* its search button, and the globe under the bar: a see-through pill as big as the tabs. As a bare line it was tiny and lost (Mor, 22.12.2026) */
 .one-t{flex:1;min-width:0}
 #widget .one-go{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:46px;height:46px;margin-inline-end:0;border-radius:23px;background:linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4);color:#fff}#widget .one-go svg{width:21px;height:21px;color:#fff}.one-go i{display:none;font:600 16px/1 var(--pf)}
 #widget .f-under:has(.idea){display:flex;justify-content:center;margin-top:14px}
 body:not(.is-clean) .f-under .idea{height:48px;gap:10px;padding:0 18px 0 6px;border-radius:24px;background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-weight:600}#widget .f-under .idea span{font-size:16px}.f-under .idea canvas{width:36px;height:36px}
 @media (min-width:1024px){#widget .one-go{width:auto;padding:0 22px}.one-go i{display:block}}
-/* the phone: a tight list from the right, a line for each point. Picked by Mor out of three (22.12.2026: "it is all spacing"); three columns left holes between them */
-@media (max-width:1023px){.is-thin.is-guest #why{margin-top:0}.is-thin.is-guest .trust{display:grid;text-align:right}.is-thin.is-guest .trust ul{grid-template-columns:1fr;gap:10px;margin-top:12px}.is-thin.is-guest .trust li{flex-direction:row;align-items:center;gap:10px;font-size:16px;text-align:right}.is-thin.is-guest .trust li br{display:none}.is-thin.is-guest .trust :is(li img,.al){width:28px;height:28px}.is-thin.is-guest .trust li .only-t{margin:0;font-size:14px}.is-thin.is-guest .trust>p{order:3;margin-top:12px}}
+/* cheaper than Booking, shown and not told: for a guest only; a member keeps the quiet card at the end of the page */
+.vs{display:none}.is-thin.is-guest .trust{display:none}
+.is-thin.is-guest .vs{position:relative;display:grid;grid-template-columns:1fr 156px;align-items:center;gap:0 6px;padding:22px 20px 0;border-radius:30px;overflow:hidden;color:#fff;background:radial-gradient(90% 110% at 0 0,#F63DE4,transparent 62%),radial-gradient(90% 120% at 100% 100%,#1B5ECE,transparent 70%),#6A3BE0;box-shadow:0 20px 44px rgba(76,40,190,.28)}
+.is-thin.is-guest #shelves .vs h2{margin:0;font:700 27px/1.12 var(--pf);letter-spacing:-.01em;color:#fff}.vs h2 b{font-weight:700;color:#FFD36B}
+.vs-t p{margin:10px 0 0;font:400 14px/1.35 var(--pf)}.vs a{color:#fff;font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.vs-p{position:relative;height:172px}.vs-p img{position:absolute;left:10px;top:0;width:122px;height:150px;object-fit:cover;object-position:24% 50%;border:3px solid #fff;border-radius:20px;transform:rotate(-7deg);box-shadow:0 14px 30px rgba(20,8,70,.34)}
+.vs-b,.vs-f{position:absolute;margin:0;display:grid;gap:3px;border-radius:14px;font-family:var(--pf);text-align:center;direction:ltr}.vs-p span{font-size:12px;line-height:1;font-weight:600}
+.vs-b{right:0;top:12px;padding:8px 11px;background:#0B2A6B;color:#fff;transform:rotate(5deg);transition:opacity .4s .9s,scale .4s .9s}.vs-b s{position:relative;font-size:16px;line-height:1;font-weight:600;text-decoration:none}.vs-b s::after{content:"";position:absolute;left:-4px;right:-4px;top:46%;height:2.5px;border-radius:2px;background:#FF5C8A;transform:rotate(-8deg);transition:clip-path .45s .45s}
+.vs-f{right:4px;bottom:4px;padding:11px 15px;background:#fff;color:#1B5ECE;transform:rotate(-3deg);box-shadow:0 12px 28px rgba(20,8,70,.36);transition:scale .55s .95s cubic-bezier(.2,1.7,.4,1),opacity .2s .95s}.vs-f b{font-size:25px;line-height:1;font-weight:700;color:var(--ink)}
+.vs:not(.on) .vs-b s::after{clip-path:inset(0 100% 0 0)}.vs:not(.on) .vs-f{scale:.4;opacity:0}.vs.on .vs-b{scale:.94;opacity:.92}
+.vs ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin:16px -20px 0;padding:13px 8px 14px;list-style:none;background:rgba(18,6,72,.26)}.vs li{display:grid;gap:4px;text-align:center;font:400 13px/1.15 var(--pf)}.vs li+li{border-inline-start:1px solid rgba(255,255,255,.24)}.vs li b{font-size:15px;font-weight:700}
+@media (min-width:1024px){.is-thin.is-guest .vs{grid-template-columns:1fr auto 270px;gap:0 56px;padding:26px 46px}.is-thin.is-guest #shelves .vs h2{font-size:40px}.vs h2 br:first-of-type{display:none}.vs-t p{font-size:16px}.vs-p{grid-column:3;height:196px}.vs-p img{left:18px;width:176px;height:184px}.vs-b{right:14px;top:18px;padding:11px 15px}.vs-b s{font-size:20px}.vs-f{right:6px;bottom:6px;padding:14px 20px}.vs-f b{font-size:32px}.vs-p span{font-size:14px}.vs ul{grid-area:1/2;margin:0;padding:18px 8px;border-radius:22px}.vs li{min-width:126px;padding:0 14px;font-size:14px}.vs li b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.vs *,.vs *::after{transition:none!important}}
+/* signing in is a person and a word with no frame, like the member's corner. As a white pill with a blue line it looked like the chosen tab under it (Mor, 22.12.2026) */
+.is-thin :is(.fa-join,.fa-dh__in){direction:rtl;align-items:center;gap:7px;min-height:44px;padding:0 6px;border:0;background:none;box-shadow:none;color:var(--ink);font-weight:600}.is-thin :is(.fa-join,.fa-dh__in) .i{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vs-p small{position:absolute;left:14px;bottom:-6px;font:400 12px/1 var(--pf);opacity:.85}@media (min-width:1024px){.vs-p small{left:20px;bottom:-14px}}

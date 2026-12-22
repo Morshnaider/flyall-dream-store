@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דף הבית של FlyAll</title>
 <meta name="claude:search" content="אב-טיפוס לחיץ של דף הבית של FlyAll כחנות עם מדפים, בעיצוב של הדרים סטור. שתי גרסאות למסך הראשון, שלושה סוגי משתמש והערות לכל מדף.">
-<link rel="stylesheet" href="base.css?v=1797974829">
-<link rel="stylesheet" href="home.css?v=1797974829">
-<link rel="stylesheet" href="menu.css?v=1797974829">
-<link rel="stylesheet" href="clean.css?v=1797974829">
-<link rel="stylesheet" href="thin.css?v=1797974829">
-<link rel="stylesheet" href="mix.css?v=1797974829">
-<link rel="stylesheet" href="soft.css?v=1797974829">
-<link rel="stylesheet" href="chic.css?v=1797974829">
-<link rel="stylesheet" href="ask.css?v=1797974829">
-<link rel="stylesheet" href="sol.css?v=1797974829">
-<link rel="stylesheet" href="top.css?v=1797974829">
-<link rel="stylesheet" href="allstars.css?v=1797974829">
-<link rel="stylesheet" href="tone.css?v=1797974829">
-<link rel="stylesheet" href="type.css?v=1797974829">
+<link rel="stylesheet" href="base.css?v=1797975064">
+<link rel="stylesheet" href="home.css?v=1797975064">
+<link rel="stylesheet" href="menu.css?v=1797975064">
+<link rel="stylesheet" href="clean.css?v=1797975064">
+<link rel="stylesheet" href="thin.css?v=1797975064">
+<link rel="stylesheet" href="mix.css?v=1797975064">
+<link rel="stylesheet" href="soft.css?v=1797975064">
+<link rel="stylesheet" href="chic.css?v=1797975064">
+<link rel="stylesheet" href="ask.css?v=1797975064">
+<link rel="stylesheet" href="sol.css?v=1797975064">
+<link rel="stylesheet" href="top.css?v=1797975064">
+<link rel="stylesheet" href="allstars.css?v=1797975064">
+<link rel="stylesheet" href="tone.css?v=1797975064">
+<link rel="stylesheet" href="type.css?v=1797975064">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="thin-g" gradientUnits="userSpaceOnUse" x1="2" y1="12" x2="22" y2="12"><stop stop-color="#1B5ECE"/><stop offset=".5" stop-color="#824AEA"/><stop offset="1" stop-color="#F63DE4"/></linearGradient></defs></svg>
@@ -95,7 +95,7 @@
     <div class="ac">
       <button class="av" type="button" aria-label="החשבון שלי והתפריט" aria-haspopup="dialog" aria-expanded="false"></button>
       <a class="fa-points" href="#points" data-go="points"><span class="fa-sr">יתרת הנקודות שלי:</span><span class="fa-points__value">2,000 נק׳</span></a>
-      <a class="fa-join" href="#login" data-demo>כניסה</a>
+      <a class="fa-join" href="#login" data-demo><svg class="i" aria-hidden="true"><use href="#n-me"/></svg>כניסה</a>
       <button class="bag" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 8h13l1 12.500h-15zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg><b></b></button>
     </div>
 
@@ -135,7 +135,7 @@
       <div class="fa-dh__start">
         <button class="mnu" type="button" aria-label="תפריט" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <button class="fa-dh__avatar" type="button" aria-label="האזור שלי" aria-haspopup="dialog" aria-expanded="false"><span class="me1">מ</span></button>
-        <a class="fa-dh__in" href="#login" data-demo>כניסה</a>
+        <a class="fa-dh__in" href="#login" data-demo><svg class="i" aria-hidden="true"><use href="#n-me"/></svg>כניסה</a>
         <a class="fa-dh__points" href="#points" data-go="points"><span dir="rtl"><b>2,000</b> נק׳</span></a>
         <button class="bag" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 8h13l1 12.500h-15zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg><b></b></button>
         <a class="lk fa-dh__join" href="#card" data-go="card">הכרטיס</a>
@@ -334,6 +334,19 @@
 
     <section id="why" class="in">
       <p class="note"><b>למה דרכנו.</b> מיד אחרי המבצעים (מור, 17.12): קודם רואים מחיר, ואז למה לקנות אותו כאן. ההתחייבות למחיר היא המסר, ותשלומים ושירות בעברית תומכים בה.</p>
+      <!-- a guest sees the promise instead of reading it: one hotel, Booking's price crossed out, ours on top (Mor, 22.12.2026: the list read like a grocery list). The two prices are made up -->
+      <div class="vs">
+        <div class="vs-t">
+          <h2>זול יותר <br>מ־Booking.<br><b>בהתחייבות.</b></h2>
+          <p>מצאתם זול יותר? <a href="#">פנו אלינו</a></p>
+        </div>
+        <div class="vs-p">
+          <img src="photos/crete.jpg" alt="">
+          <p class="vs-b"><span>Booking</span><s>₪1,240</s></p>
+          <p class="vs-f"><span>FlyAll</span><b>₪1,090</b></p><small>להמחשה</small>
+        </div>
+        <ul><li><b>תשלומים</b>סוגרים היום</li><li><b>בעברית</b>שירות לקוחות</li><li><b>פי 2 באל על</b>בכרטיס FlyAll</li></ul>
+      </div>
       <div class="trust">
         <h2>זול יותר מ־Booking. <b class="grad">בהתחייבות.</b></h2>
         <p>מצאתם זול יותר? <a href="#">פנו אלינו</a></p>
@@ -418,12 +431,12 @@
   <div class="rk-foot"><button type="button" class="ds-btn ds-btn--primary hfa-on rk-go">לבחור את היעד הבא</button></div>
 </dialog>
 <div class="toast" role="status"></div>
-<script src="globe.js?v=1797974829"></script>
-<script src="menu.js?v=1797974829"></script>
-<script src="ask.js?v=1797974829"></script>
-<script src="sol.js?v=1797974829"></script>
-<script src="climb.js?v=1797974829"></script>
-<script src="living.js?v=1797974829"></script>
-<script src="home.js?v=1797974829"></script>
+<script src="globe.js?v=1797975064"></script>
+<script src="menu.js?v=1797975064"></script>
+<script src="ask.js?v=1797975064"></script>
+<script src="sol.js?v=1797975064"></script>
+<script src="climb.js?v=1797975064"></script>
+<script src="living.js?v=1797975064"></script>
+<script src="home.js?v=1797975064"></script>
 </body>
 </html>
