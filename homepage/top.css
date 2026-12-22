@@ -64,3 +64,12 @@
 #again:has(.recent[hidden]){display:none}
 .d-say .d-pts{width:max-content;margin-top:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font:600 13px/1 var(--pf);white-space:nowrap}
 @media (min-width:1024px){.is-split:not(.is-guest) .d-card .d-go{top:16px;bottom:auto}}   /* narrow cards: the play button leaves the line to the points */
+/* the coming trip in one line under the search, as Airbnb does: a small calendar page with the days left, and the way to the order (Mor, 22.12.2026) */
+.glance{display:none}
+.is-split.is-trip .glance{display:flex;align-items:center;gap:14px;margin:16px auto 0;padding:8px 10px 8px 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #E6E8F2,0 6px 18px rgba(58,26,124,.07);color:var(--ink);text-decoration:none;font-family:var(--pf)}
+.gl-cal{flex:none;display:grid;justify-items:center;width:46px;padding:12px 0 6px;border-radius:12px;background:linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) 0 0/100% 7px no-repeat,#F4F1FD}
+.gl-cal b{font:700 21px/1 var(--pf)}.gl-cal small{margin-top:2px;font:500 12px/1 var(--pf);color:var(--muted)}
+.gl-tx{flex:1;min-width:0}.gl-tx b{display:block;font:700 17px/1.2 var(--pf)}.gl-tx small{display:block;margin-top:2px;font:400 14px/1.3 var(--pf);color:var(--muted)}
+.glance .i{flex:none;width:20px;height:20px;fill:none;stroke:var(--ds-blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.glance:focus-visible{outline:3px solid var(--ds-purple);outline-offset:3px}
+@media (min-width:1024px){.is-split.is-trip .glance{width:max-content;min-width:360px;margin-top:22px;transition:transform .2s}.glance:hover{transform:translateY(-2px)}}

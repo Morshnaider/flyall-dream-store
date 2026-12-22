@@ -264,7 +264,7 @@ const drawLess = () => {
 /* --- before the flight --- */
 /* the same demo order as in my.js. Once its date has passed, both pages count from 16.12.2026 */
 const LEAVE = Date.UTC(2026, 11, 28), LEFT = (d => d > 0 ? d : 12)(Math.round((LEAVE - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5)), DAYS = LEFT === 1 ? 'יום' : 'ימים';
-$('.tk .fa-sr').textContent = `עוד ${LEFT} ${DAYS} לטיול בפריז. `; $('.tk-d').textContent = DAYS;
+$('.tk .fa-sr').textContent = `עוד ${LEFT} ${DAYS} לטיול בפריז. `; $('.tk-d').textContent = DAYS; $('.gl-n').textContent = LEFT; $('.gl-d').textContent = DAYS;
 /* the days turn over like a departures board, once, when the card is first seen */
 const flap = v => { $('.flap').innerHTML = String(v).split('').map(x => `<i>${x}</i>`).join(''); }; flap(LEFT);
 const flips = new IntersectionObserver(es => {
@@ -1106,7 +1106,7 @@ document.addEventListener('click', e => { const a = e.target.closest('.mine'); i
 const stayUrl = p => {                                  /* the hotels page (hotels.html), on the dates behind the price they tapped, for the people who are going */
   const kids = trip && trip.kids || 0, from = new Date(Date.UTC(mo(p) ? 2027 : 2026, MON[mo(p)][2] - 1, day1(p))), to = new Date(+from + nights(p) * 864e5), iso = d => d.toISOString().slice(0, 10);
   const q = new URLSearchParams({ city: p.t, country: p.c, from: iso(from), to: iso(to), adults: trip && trip.ad || 2, children: kids, night: night(p), img: p.i, pos: p.p || '', x: bill(p).rate });
-  if (S.wish && S.wish.trim()) q.set('sol', S.wish.trim()); return `hotels.html?${q}${location.hash}`; }, toStay = p => { location.href = stayUrl(p); };
+  if (S.wish && S.wish.trim()) q.set('sol', S.wish.trim()); return `hotels.html?${q}${location.hash}`; }, toStay = p => { const u = stayUrl(p); addRecent(stayRec(p, u)); location.href = u; };
 const go = (id, now) => {
   if (mn.open) mn.close();
   if (FlyAsk.on && id !== 'flights' && id !== 'home') { if (id === 'hotels') openSt('where'); else if (id === 'ask') FlyAsk.open(); else if (id === 'points') openRank(); else FlyAsk.full(); if (/^(hotels|ask|points)$/.test(id)) return; }      /* version C: they all happen on the globe */
@@ -1127,12 +1127,12 @@ const ORDER = {
   new: MEMBER, member: MEMBER, trip: ['deals', 'trip', ...MEMBER.filter(x => x !== 'deals')],      /* someone who has bought: the trip comes right after the deals, on every version (Mor, 17.12.2026), and the rest as for everyone: the extras near the end, then Sol (Mor). Never hide the extras */
 };
 /* two home pages (Mor, 22.12.2026: one for a guest, one for a member, and both are for booking a hotel first). The page since 22.12.2026 (Mor); the arrangement before it is kept, by `-old` in the address.
-   A guest: why here (the price promise over the search), hotels on sale, places with a price a night, then the card that helps to pay. A member: what is already theirs first, the trip and the searches. The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
+   A guest: why here (the price promise over the search), hotels on sale, places with a price a night, then the card that helps to pay. A member: the searches they left first. Someone with a trip gets one line about it under the search (.glance, as Airbnb does), so the deals stay on the first screen; it leads to their order, and the full trip card is further down (Mor, 22.12.2026). The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
 let split = true;
 const ORDER2 = {
   guest: ['again', 'deals', 'sol', 'card', 'dream', 'why', 'extras', 'faq'],
   member: ['again', 'deals', 'sol', 'dream', 'why', 'extras', 'faq'],
-  trip: ['trip', 'again', 'deals', 'sol', 'dream', 'why', 'extras', 'faq'],
+  trip: ['deals', 'again', 'trip', 'sol', 'dream', 'why', 'extras', 'faq'],
 };
 const HAS = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200 }, BUYER = { high: 1, plat: 1 };
 let booked = true;
@@ -1376,11 +1376,20 @@ function drawMe() { drawRecent(); }
 
 /* --- the user's recent searches, under the search (Mor, 22.12.2026). Demo searches, and any flight searched here comes first --- */
 function recent0() { return [
-  { k: 'stay', t: 'מלונות ברומא', s: '14–18 בינואר · 2 אורחים', i: 'photos/rome.jpg', to: 'רומא', p: 'מ־₪389 ללילה', d: 'ירד ב־₪40' },
+  { k: 'stay', t: 'מלונות ברומא', s: '14–18 בינואר · 2 אורחים', i: 'photos/rome.jpg', to: 'רומא', q: { from: '2027-01-14', to: '2027-01-18', night: 389 }, p: 'מ־₪389 לאדם ללילה', d: 'ירד ב־₪40' },
   { k: 'fly', t: 'טיסה לאתונה', s: 'הלוך ושוב · 2 נוסעים', i: 'photos/athens.jpg', p: 'מ־₪612 לנוסע' },
-  { k: 'pack', t: 'Tomorrowland', s: 'בלגיה · יולי 2027', i: '../assets/posters/0_Festival_Music_Festival_720x1280.jpg', p: 'נשארו 6 חבילות', hot: 1 },
-  { k: 'stay', t: 'מלונות בבודפשט', s: '5–8 בפברואר · 2 אורחים', i: 'photos/budapest.jpg', to: 'בודפשט', p: 'מ־₪274 ללילה' },
+  { k: 'pack', t: 'Tomorrowland', s: 'בלגיה · יולי 2027', i: '../assets/posters/0_Festival_Music_Festival_720x1280.jpg', p: 'נשארו 6 חבילות', hot: 1, at: ['fest', 1] },
+  { k: 'stay', t: 'מלונות בבודפשט', s: '5–8 בפברואר · 2 אורחים', i: 'photos/budapest.jpg', to: 'בודפשט', q: { from: '2027-02-05', to: '2027-02-08', night: 274 }, p: 'מ־₪274 לאדם ללילה' },
 ]; }
+/* a hotels page that was opened is a search to come back to, with its own dates, guests and price */
+function stayRec(p, url) {
+  const q = Object.fromEntries(new URL(url, location.href).searchParams), a = new Date(q.from), b = new Date(q.to), day = d => d.getUTCDate(), mon = d => d.toLocaleDateString('he-IL', { month: 'long', timeZone: 'UTC' }), g = +q.adults + +q.children;
+  return { k: 'stay', t: `מלונות ב${p.t}`, s: `${mon(a) === mon(b) ? `${day(a)}–${day(b)}` : `${day(a)} ב${mon(a)} – ${day(b)}`} ב${mon(b)} · ${g === 1 ? 'אורח אחד' : `${g} אורחים`}`, i: p.i, to: p.t, q: { from: q.from, to: q.to, night: +q.night, adults: +q.adults, children: +q.children }, p: `מ־${ils(+q.night)} לאדם ללילה` };
+}
+/* the card opens exactly what is written on it (Mor, 22.12.2026) */
+function openStay(r) {
+  const p = PLACES.find(x => x.t === r.to) || PLACES[0], q = new URLSearchParams({ city: p.t, country: p.c, adults: 2, children: 0, img: p.i, pos: p.p || '', x: bill(p).rate, ...r.q }); location.href = `hotels.html?${q}${location.hash}`;
+}
 function addRecent(r) { let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {} mine = [r, ...mine.filter(x => x.t !== r.t)].slice(0, 4); try { sessionStorage.flyRecent = JSON.stringify(mine); } catch (e) {} drawRecent(); }
 /* Mor, 22.12.2026: the small chips felt tiny next to the rest of the page. Now "continue where you left off" cards, as KAYAK, Booking and Expedia do: a photo, what was searched, the price now and what changed, and one button to pick it up again */
 function drawRecent() {
@@ -1394,7 +1403,7 @@ function drawRecent() {
     <span class="rc-ph">${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : `<i class="rc-blank">${ic(r.k)}</i>`}<em class="rc-k">${ic(r.k)}${KIND[r.k]}</em>${r.d ? `<em class="rc-d">↓ ${r.d}</em>` : ''}</span>
     <span class="rc-tx"><b>${r.t}</b><small>${r.s || 'עוד בלי תאריכים'}</small>${r.p ? `<span class="rc-p${r.hot ? ' hot' : ''}">${r.p}</span>` : ''}<span class="rc-go">להמשיך לחפש<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span></button>`).join('')}</div>`;
   box.onclick = e => { const b = e.target.closest('.rc'); if (!b) return; const r = all[b.dataset.r];
-    if (r.k === 'stay') toStay(PLACES.find(p => p.t === r.to) || PLACES[0]); else if (r.k === 'fly') window.open(AIR, '_blank', 'noopener'); else location.href = toDream('../allstars/pov-all-v2.html'); };
+    if (r.k === 'stay') openStay(r); else if (r.k === 'fly') window.open(AIR, '_blank', 'noopener'); else location.href = toDream(r.at ? `../allstars/pov-category-v2.html?c=${r.at[0]}#e=${r.at[1]}` : '../allstars/pov-all-v2.html'); };
 }
 drawMe();
 
