@@ -1145,10 +1145,10 @@ const ORDER = {
 /* two home pages (Mor, 22.12.2026: one for a guest, one for a member, and both are for booking a hotel first). The page since 22.12.2026 (Mor); the arrangement before it is kept, by `-old` in the address.
    A guest: why here (the price promise over the search), hotels on sale, places with a price a night, then the card that helps to pay. A member: the searches they left first. Someone with a trip gets one line about it under the search (.glance, as Airbnb does), so the deals stay on the first screen; it leads to their order, and the full trip card is further down (Mor, 22.12.2026). The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
 let split = true;
-const ORDER2 = {
-  guest: ['again', 'deals', 'sol', 'card', 'dream', 'why', 'extras', 'faq'],
-  member: ['again', 'deals', 'sol', 'dream', 'why', 'extras', 'faq'],
-  trip: ['deals', 'again', 'trip', 'sol', 'dream', 'why', 'extras', 'faq'],
+const ORDER2 = {      /* "בואו לראות איך זה שם" always sits right under the Dream Store (Mor, 22.12.2026) */
+  guest: ['again', 'deals', 'card', 'dream', 'sol', 'why', 'extras', 'faq'],
+  member: ['again', 'deals', 'dream', 'sol', 'why', 'extras', 'faq'],
+  trip: ['deals', 'again', 'trip', 'dream', 'sol', 'why', 'extras', 'faq'],
 };
 const HAS = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200 }, BUYER = { high: 1, plat: 1 };
 let booked = true;
