@@ -53,3 +53,7 @@
 @media (max-width:379px){.search .wish .st-ai{gap:3px;font-size:12px}.search .wish.wish{gap:7px;padding:0 9px}.search .wish .st-sol-in input{font-size:15px}}
 /* a name of two lines in the narrow cards of a wide screen used to lie on the photo */
 @media (min-width:1024px){.is-thin #extras .x-row:not(.x-goods) .x-card :is(video,.x-art img){height:calc(100% - 126px)}}
+
+/* the travellers are done: on to Sol's field */
+.st .st-next{flex:none;width:100%;height:48px;margin-top:10px;border:1.5px solid var(--ds-blue);border-radius:24px;background:#fff;color:var(--ds-blue);font-size:16px;font-weight:700}
+.st .st-sol:focus-within{box-shadow:0 0 0 2px var(--ds-purple),0 10px 30px rgba(58,26,124,.16)}
