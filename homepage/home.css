@@ -780,7 +780,7 @@ body:not(.is-clean) .idea{background:linear-gradient(180deg,rgba(255,255,255,.75
 .pager .nav.nav:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ds-purple)}
 .pager .dots{display:flex;gap:5px;padding:0 4px}
 .pager .dots b{width:6px;height:6px;border-radius:3px;background:rgba(40,30,90,.2);transition:width .3s,background .3s}
-.pager .dots b.on{width:16px;background:var(--ds-purple)}
+.pager .dots b.on{width:16px;background:var(--ds-blue)}      /* the blue of "לכל המבצעים" (Mor, 22.12.2026) */
 }
 
 /* the fashion page as a hot deal: the runway photo, held at the coat */

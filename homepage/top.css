@@ -85,3 +85,12 @@
 [data-trip="3"] .is-split.is-trip .glance{margin-top:0;margin-bottom:-12px;padding:12px 14px;gap:4px;font-size:18px;font-weight:400}
 [data-trip="3"] .glance i{display:none}[data-trip="3"] .glance svg{width:16px;height:16px;margin:0}
 @media (min-width:1024px){[data-trip="1"] .is-split.is-trip .glance{max-width:1060px;margin-inline:auto;padding-inline:18px;box-sizing:border-box}[data-trip="3"] .is-split.is-trip .glance{font-size:21px}}
+/* the flights search: a quiet form, and every field of the live site in the sheet (Mor, 22.12.2026) */
+.two.one{grid-template-columns:1fr}
+#widget .f-more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;min-height:44px;align-items:center;margin:-4px 0;padding:0 2px;border:0;background:none;color:var(--ds-blue);font:500 15px/1.2 var(--pf);text-align:right;cursor:pointer}.f-more span{padding:7px 12px;border-radius:16px;background:#EEF3FD}
+@media (min-width:1024px){#widget .f-more{grid-row:2;padding-inline:8px}}
+.st-pair{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.st-pair .st-line{min-width:0;gap:8px;padding:0 16px}.st-pair .st-line b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.st-seg{flex:none;display:flex;gap:4px;margin:0 0 14px;padding:4px;border-radius:24px;background:var(--tint,#F5F2FC)}.st-seg button{flex:1;height:44px;padding:0 4px;border:0;border-radius:22px;background:none;font-size:15px}.st-seg [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(24,32,96,.14);font-weight:700}
+.st-sw{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;padding:0;border:0;background:none;text-align:right}.st-sw+.st-sw{box-shadow:0 -1px 0 var(--hair,#EEEAF6)}.st-sw b{font:700 16px/1.2 var(--pf)}
+.st-sw i{position:relative;flex:none;width:48px;height:28px;border-radius:14px;background:#C9CCDA;transition:background .2s}.st-sw i::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}.st-sw[aria-checked=true] i{background:var(--ds-purple)}.st-sw[aria-checked=true] i::after{transform:translateX(-20px)}
+.st-air{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:18px;background:var(--tint,#F5F2FC);color:var(--ds-purple)}.st-hits [data-s=fl-from][aria-pressed=true] b::after{content:" ✓";color:var(--ds-purple)}

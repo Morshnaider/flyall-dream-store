@@ -1,0 +1,54 @@
+/* one scale for the page (Mor, 22.12.2026: "go over fonts, sizes and spacing, all the same"). Loaded last, for the look that is shown.
+   12 a tag, 14 small, 16 text and links, 18 a card's name and a main button, 23 a deal's title, 32 a big title on a photo, --h2 every section's heading.
+   --hg is the gap from a heading to what is under it, --gap (home.css) the gap between sections */
+.is-thin{--h2:28px;--hg:20px}
+@media (max-width:374px){.is-thin{--h2:25px}}
+@media (min-width:1024px){.is-thin{--h2:44px;--hg:28px}}
+.is-thin #shelves :is(.h,.recent h2,.trust h2,.b2__h){font-size:var(--h2);line-height:1.12;letter-spacing:-.01em}
+.is-thin .trust h2 b{font-weight:700}
+.is-thin #shelves .recent h2{margin-bottom:var(--hg)}
+.is-thin #shelves .x-h.d-top{margin-bottom:var(--hg)}
+/* 12 */
+.is-thin :is(.t-tag,.only-t){font-size:12px}
+/* 14 */
+.is-thin :is(.deal.crazy .cost>span,.deal.crazy .left,.deal.crazy .dates,.deal.crazy .in-pts,.d-pts,.card .fine,.idea span){font-size:14px}
+/* 16 */
+.is-thin :is(#widget .tabs button,.d-all,.deal:not(.crazy)>div>p,.deal.crazy .go,.rc-p,.rc-go,.stub small,.at__i,.at__p,.bx__mark small,.fa-join,#shelves .sub){font-size:16px}
+.is-thin .deal .td-left b{font-size:inherit}
+/* 18 */
+.is-thin :is(.tk .stub b,.tk-add h3,.deal.crazy h3,.at__p b,.bx__go,#widget .f-sol b){font-size:18px}
+.is-thin .at__p b{font-weight:700}
+/* 23 */
+.is-thin :is(.gc-in h2,.tk-n,.gc-say span){font-size:23px}
+/* 32 */
+.is-thin :is(.d-card .d-say>b,.tk h2>b,.gc-gift .g-f .g-l,.at__t b){font-size:32px}
+.is-thin .deal.crazy :is(.mad,.cost strong){font-size:32px}
+.is-thin .at__t b{font-weight:700}
+.is-thin .fa-header :is(a,button,span,b,bdi){font-family:var(--pf)}
+@media (min-width:1024px){.is-thin :is(.glance .gl-1,.glance .gl-1>*,.b2__o,.b2 .bx__mark small){font-size:23px}.is-thin .gc-in h2{font-size:32px}.is-thin .gc-say span{font-size:28px}}
+/* the search sheet */
+.st small,.st .st-sol-in small{font-size:14px}.st :is(.st-mo button,.st-seg button,.st-age label){font-size:16px}.st-top b{font-size:18px}
+#widget .f-more{font-size:14px}
+
+/* the Allstars mark, the same glass pill for a member; a guest has the one that opens the card's sheet */
+.b2__only{display:block;width:fit-content;margin:16px auto 0;padding:7px 14px;border-radius:99px;background:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)) padding-box,linear-gradient(100deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box;border:1px solid transparent;color:var(--ink);font:500 14px/1.1 var(--pf);letter-spacing:0;box-shadow:0 6px 16px rgba(58,26,124,.12)}.b2__only b{display:inline!important}
+.is-guest .b2__only{display:none}.is-guest .bx .only{padding:7px 14px;font-size:14px}
+@media (min-width:1024px){.b2__only{margin:20px 0 0}}
+
+/* Sol says she is an AI agent */
+.st-sol-in small b{font-weight:700;color:var(--ds-purple)}
+.st-ai{flex:none;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:13px;background:linear-gradient(100deg,#1B5ECE,#824AEA 60%,#C94BE6);color:#fff;font:700 14px/1 var(--pf);direction:ltr}.st-ai svg{width:12px;height:12px;fill:currentColor}
+
+/* "או" over the photo has to be readable */
+[data-view] #widget .f-or span{padding:5px 12px;border-radius:14px;background:rgba(255,255,255,.88);color:var(--ink);font-size:14px}[data-view] #widget .f-or::before,[data-view] #widget .f-or::after{background:rgba(255,255,255,.7)}
+
+/* the same gap under every section's heading, and every row starts on the page's own margin */
+.is-thin #shelves .x-row{margin-top:var(--hg)}
+.is-thin #shelves .x-h.d-top{margin-bottom:0}.is-thin #shelves .x-h.d-top+.x-row{margin-top:calc(var(--hg) - 6px)}
+.is-thin #deals .d-top~.arc{margin-top:-4px}
+.is-thin .b2__deck{margin-top:var(--hg)}
+.is-thin .rc-row{scroll-padding-inline:var(--gutter)}
+@media (min-width:1024px){.is-thin #deals .d-top~.arc{margin-top:4px}.is-thin .b2__deck{margin-top:0}.is-thin #shelves .x-h.d-top+.x-row{margin-top:var(--hg)}}
+@media (max-width:379px){.search .wish .st-ai{height:24px;padding:0 6px;gap:3px;font-size:12px}.search .wish.wish{gap:7px;padding:0 9px}.search .wish .st-sol-in input{font-size:15px}}
+/* a name of two lines in the narrow cards of a wide screen used to lie on the photo */
+@media (min-width:1024px){.is-thin #extras .x-row:not(.x-goods) .x-card :is(video,.x-art img){height:calc(100% - 126px)}}
