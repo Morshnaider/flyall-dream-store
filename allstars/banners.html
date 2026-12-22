@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Allstars by FlyAll · שלושה באנרים</title>
+<style>
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-regular-aaa.otf') format('opentype');font-weight:400}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-bold-aaa.otf') format('opentype');font-weight:700}
+body{margin:0;padding:28px 24px 60px;background:#E9EAF0;color:#0B0F22;font:400 17px/1.4 'Ploni',system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto 24px}
+h1{margin:0;font-size:28px;line-height:1.1}
+.sw{display:flex;gap:4px;padding:4px;border-radius:24px;background:#fff}
+.sw button{height:38px;padding:0 20px;border:0;border-radius:19px;background:none;font:700 16px/1 'Ploni',sans-serif;color:#4C5268;cursor:pointer}
+.sw button[aria-pressed=true]{background:#1B5ECE;color:#fff}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:32px;max-width:1240px;margin:0 auto}
+section{width:375px;max-width:100%}
+h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font-size:20px;line-height:1.1}
+h2 a{font-size:15px;font-weight:400;color:#1B5ECE}
+.f{position:relative;height:850px;border-radius:32px;overflow:hidden;background:#fff}
+iframe{border:0;width:100%;height:100%;display:block;transform-origin:0 0}
+.desk section{width:100%}
+.desk iframe{position:absolute;left:0;top:0;width:1280px;height:760px}
+</style>
+</head>
+<body>
+<header><h1>שלושה באנרים לכניסה ל־<bdi>Allstars</bdi></h1>
+<div class="sw" role="group" aria-label="תצוגה"><button type="button" data-v="m" aria-pressed="true">מובייל</button><button type="button" data-v="d" aria-pressed="false">דסקטופ</button></div></header>
+<main></main>
+<script>
+const N = ['השמות', 'הכרטיס', 'החלון'], main = document.querySelector('main');
+main.innerHTML = N.map((t, k) => '<section><h2>' + (k + 1) + '. ' + t + '<a href="home.html?banner=' + (k + 1) + '" target="_blank">לעמוד המלא</a></h2><div class="f"><iframe title="באנר ' + t + '" src="home.html?banner=' + (k + 1) + '&v=' + Date.now() + '"></iframe></div></section>').join('');
+const fr = [...document.querySelectorAll('iframe')];
+/* each frame is the real home page, scrolled to its banner */
+const at = f => { try { const w = f.contentWindow, b = w.document.querySelector('.bx'); if (b) { const r = b.getBoundingClientRect(); w.scrollTo({ top: w.scrollY + r.top - Math.max(100, (w.innerHeight - r.height) / 2 + 30), behavior: 'instant' }); } } catch (e) {} };
+const fit = () => { const d = document.body.classList.contains('desk'); fr.forEach(f => { const p = f.parentNode, s = d ? p.clientWidth / 1280 : 1; f.style.transform = d ? 'scale(' + s + ')' : ''; p.style.height = d ? 760 * s + 'px' : ''; }); setTimeout(() => fr.forEach(at), 120); };
+fr.forEach(f => f.addEventListener('load', () => { at(f); setTimeout(() => at(f), 600); }));
+document.querySelector('.sw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.body.classList.toggle('desk', b.dataset.v === 'd'); document.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit(); });
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
