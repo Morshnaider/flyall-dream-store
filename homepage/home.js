@@ -198,7 +198,7 @@ const [xRoad, xGoods] = $$('#extras .x-row');
 /* the Dream Store's own add-on cards (Mor, 17.12.2026): a film that fills the card and a glass bar with the name, the price and one white circle. Here the circle is a plus, because it puts the thing in the bag */
 const xPrice = p => `<p>₪${n(p)} <small class="x-pt">או ${n(p)} נק׳</small><small class="x-pt-g">או בנקודות הכרטיס</small></p>`;
 xRoad.innerHTML = ROAD.map(d => `<article class="x-card${d.soon ? ' x-later' : ''}" data-p="${d.p || 0}">${d.soon ? '<span class="x-tag">בקרוב</span>' : ''}${d.ico ? `<span class="x-ico">${ico(d.ico)}</span>` : d.art ? `<span class="x-art">${ART(d.art)}</span>` : `<span class="x-art"><img src="${addOnPic(d.i)}" alt="" loading="lazy" style="object-position:${d.pos}"></span>`}<div class="x-bar"><h3>${d.t}</h3>${d.soon ? `<p class="x-soon">${d.s}</p>` : xPrice(d.p) + plus(d.t)}</div></article>`).join('');
-xGoods.innerHTML = GOODS.map(([t, p, a]) => `<article class="x-good" data-p="${p}"><span class="x-art">${ART(a)}</span><div class="x-bar"><h4>${t}</h4>${xPrice(p)}${plus(t)}</div></article>`).join('');
+const shop = $('.shop'); $('.shop-grid').innerHTML = xGoods.innerHTML = GOODS.map(([t, p, a]) => `<article class="x-good" data-p="${p}"><span class="x-art">${ART(a)}</span><div class="x-bar"><h4>${t}</h4>${xPrice(p)}${plus(t)}</div></article>`).join('');
 /* --- the cart: a plus puts it in, the bag in the sticky header holds it. The bag shows up with the first product --- */
 const SHOP = [...ROAD.map(d => ({ ...d, where: d.at })), ...GOODS.map(([t, p, art]) => ({ t, p, art, where: 'נשלח עד הבית' }))];
 const cart = $('.cart'), bags = $$('.bag'), basket = new Map(JSON.parse((() => { try { return sessionStorage.getItem('cart'); } catch { return null; } })() || '[]')); let byPts = false;
@@ -209,6 +209,7 @@ const drawCart = () => {
   try { sessionStorage.setItem('cart', JSON.stringify([...basket])); } catch {}
   bags.forEach(b => { b.hidden = !c; $('b', b).textContent = c; b.setAttribute('aria-label', `העגלה שלי, ${many}`); });
   $$('.x-add').forEach(b => { const h = $('h3,h4', b.parentNode); b.setAttribute('aria-pressed', basket.has(h.dataset.t || h.textContent)); });
+  $('.shop-foot').hidden = !c; $('.shop-cart').textContent = `לעגלה, ${many}`;
   $('.x-sum').hidden = !c; $('.x-sum span').innerHTML = `${many}<b>${ils(s)}</b>`;
   $('.c-list').innerHTML = [...basket].map(([t, q]) => { const x = inCart(t); return `<li data-t="${t}"><span class="c-pic">${x.ico ? `<span class="x-ico">${ico(x.ico)}</span>` : x.art ? ART(x.art) : `<img src="${addOnPic(x.i)}" alt="" style="object-position:${x.pos}">`}</span><span class="c-name"><b>${t}</b><small>${x.where}</small></span><span class="c-q">${pm('more', t, q)}<output>${q}</output>${pm('less', t, q)}</span><b class="c-p">${ils(x.p * q)}</b></li>`; }).join('');
   $('.c-none').hidden = !!c; $('.c-foot').hidden = !c; $('.c-pts').hidden = !BALANCE; $('.c-pts small').textContent = `יש לך ${n(BALANCE)} נקודות`;
@@ -222,9 +223,12 @@ const fly = from => {                                    /* what was picked is s
 };
 $('#extras').addEventListener('click', e => {
   const b = e.target.closest('.x-add'); if (!b) return; const t = $('h3,h4', b.parentNode).textContent, put = !basket.has(t);
-  put ? basket.set(t, 1) : basket.delete(t); drawCart(); if (put) fly(b);
+  put ? basket.set(t, 1) : basket.delete(t); drawCart(); if (put && !shop.open) fly(b);
 });
 const openCart = () => { drawCart(); cart.showModal(); }; [...bags, $('.x-sum button')].forEach(b => { b.onclick = openCart; });
+/* everything sent home, in one place (Mor, 22.12.2026): the same products as the shelf, and the same cart */
+$('.shop-open').onclick = () => { shop.showModal(); shop.scrollTop = 0; };
+shop.addEventListener('click', e => { if (e.target === shop || e.target.closest('.c-x')) shop.close(); else if (e.target.closest('.shop-cart')) { shop.close(); openCart(); } });
 cart.onclick = e => {
   if (e.target === cart || e.target.closest('.c-x')) { cart.close(); return; }
   if (e.target.closest('.c-back')) { cart.close(); $('#extras').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); return; }

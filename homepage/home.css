@@ -885,3 +885,11 @@ body:not(.is-clean) .idea{background:linear-gradient(180deg,rgba(255,255,255,.75
 .tk-add li button{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0;border:0;background:none;color:var(--ink);font:400 16px/1 var(--pf);text-align:right;cursor:pointer}
 .tk-add .tk-ic{flex:none;width:24px;height:24px;fill:none;stroke:#1B5ECE;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tk-add li .i{width:20px;height:20px;margin-inline-start:auto;color:#9AA0AE}
+/* "נשלח עד הבית": the way to the product shop, built as "לכל המבצעים" is, and the shop as a sheet like the cart (Mor, 22.12.2026) */
+.x-h.d-top{margin-top:var(--gap);margin-bottom:22px}.x-h.d-top .h{margin-bottom:0}button.d-all{min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.shop{box-sizing:border-box;inset:auto 0 0;width:100%;max-width:none;max-height:88dvh;margin:0;padding:19px 20px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:34px 34px 0 0;background:#fff;color:var(--ink);font-family:var(--pf);direction:rtl;overflow-y:auto;overscroll-behavior:contain}
+.shop[open]{animation:c-in .34s var(--ease)}.shop::backdrop{background:rgba(12,8,42,.5)}.shop .c-top h2{font-weight:400}.shop .c-top h2 b{font-weight:700}
+.shop-s{margin:2px 0 18px;font:400 16px/1.35 var(--pf);color:var(--muted)}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shop-grid .x-good{width:auto;box-shadow:none}.shop-grid .x-good .x-bar{padding-right:12px}
+.shop-foot{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:0 -20px calc(-20px - env(safe-area-inset-bottom));padding:14px 20px calc(20px + env(safe-area-inset-bottom));background:#fff;z-index:3}.shop-foot[hidden]{display:none}.shop-cart{width:100%}
+@media (min-width:1024px){.shop{inset:0;width:min(860px,calc(100% - 80px));height:fit-content;max-height:calc(100dvh - 80px);margin:auto;padding:26px 28px 28px;border-radius:32px}.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (prefers-reduced-motion:reduce){.shop[open]{animation:none}}
