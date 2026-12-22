@@ -9,16 +9,16 @@
 
 /* 2: a dark opening, night blue to violet, with white words; the box is the light in it */
 [data-tone="2"] body.is-white.is-thin:not(.is-fan) .top{background:linear-gradient(160deg,#0B1B4D,#2B2A78 58%,#4B2F8F);border-radius:0 0 32px 32px;margin-bottom:28px}
-[data-tone="2"] :is(#searchhost h1,#searchhost h1 b,#searchhost .lead,.glance){color:#fff}
-[data-tone="2"] .glance svg{stroke:#fff}
+:is([data-tone="2"],[data-view="3"]) :is(#searchhost h1,#searchhost h1 b,#searchhost .lead,.glance){color:#fff}
+:is([data-tone="2"],[data-view="3"]) .glance svg{stroke:#fff}
 [data-tone="2"] #widget .search{box-shadow:0 18px 44px rgba(4,8,40,.34)}
 [data-tone="2"] #widget .fld,[data-tone="2"] .search .wish{border-color:#D3DAEE}
-[data-tone="2"] .f-or{color:#fff!important}
-[data-tone="2"] #widget .tabs button:not([aria-pressed=true]){background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);border-color:transparent;color:#fff}[data-tone="2"] #widget .tabs button:not([aria-pressed=true]) svg{stroke:#fff}
-[data-tone="2"] .fa-header:not(.glass){--fa-ink:#fff;color:#fff}
-[data-tone="2"] .fa-header:not(.glass) :is(.lk,.fa-points__value,.fa-dh__points,.fa-points,.mnu,.fa-dh__end a){color:#fff}
-[data-tone="2"] .fa-header:not(.glass) :is(.fa-logo,.fa-dh__logo img,.fa-dh__points img){filter:brightness(0) invert(1)}
-[data-tone="2"] .fa-header:not(.glass) :is(.fa-join,.fa-dh__in){border-color:rgba(255,255,255,.6);background:none;color:#fff}
+:is([data-tone="2"],[data-view="3"]) .f-or{color:#fff!important}
+:is([data-tone="2"],[data-view="3"]) #widget .tabs button:not([aria-pressed=true]){background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);border-color:transparent;color:#fff}:is([data-tone="2"],[data-view="3"]) #widget .tabs button:not([aria-pressed=true]) svg{stroke:#fff}
+:is([data-tone="2"],[data-view="3"]) .fa-header:not(.glass){--fa-ink:#fff;color:#fff}
+:is([data-tone="2"],[data-view="3"]) .fa-header:not(.glass) :is(.lk,.fa-points__value,.fa-dh__points,.fa-points,.mnu,.fa-dh__end a){color:#fff}
+:is([data-tone="2"],[data-view="3"]) .fa-header:not(.glass) :is(.fa-logo,.fa-dh__logo img,.fa-dh__points img){filter:brightness(0) invert(1)}
+:is([data-tone="2"],[data-view="3"]) .fa-header:not(.glass) :is(.fa-join,.fa-dh__in){border-color:rgba(255,255,255,.6);background:none;color:#fff}
 
 /* 3: the page stays white and the parts on it are tinted: the box and the tabs in a soft blue, the fields white */
 [data-tone="3"] #widget .search{background:#DDE4F8;box-shadow:none}
@@ -28,3 +28,17 @@
 /* 4: the page stays white and only the box is dark; the fields are white in it */
 [data-tone="4"] #widget .search{background:linear-gradient(150deg,#0F2260,#332D80);box-shadow:0 18px 40px rgba(15,22,80,.26)}
 [data-tone="4"] #widget .fld,[data-tone="4"] .search .wish{border-color:transparent}
+
+/* a calm landscape behind the opening: view-options.html, or ?view=1..3 (Mor, 22.12.2026). It fades out before the deals, and one view melts slowly into the next */
+.scene{position:absolute;inset:0 0 -30px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:60% 0;opacity:0;transition:opacity 1.2s ease}.scene img.on{opacity:1}
+.scene::after{content:"";position:absolute;inset:0;z-index:1}
+.is-fan .scene{display:none}
+[data-view] #widget .search{box-shadow:0 16px 40px rgba(12,24,70,.2)}
+[data-view] #widget .fld,[data-view] .search .wish{border-color:#D3DAEE}
+[data-view="1"] .scene::after{background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.1) 60%)}
+[data-view="2"] .scene::after{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.5) 45%,rgba(255,255,255,.2))}
+[data-view="3"] .scene::after{background:linear-gradient(rgba(7,20,62,.6),rgba(7,20,62,.42) 45%,rgba(7,20,62,.1))}
+:is([data-view="1"],[data-view="2"]) .glance svg{stroke:var(--ink)}
+[data-view="3"] #widget .tabs button:not([aria-pressed=true]){background:rgba(8,22,66,.34)!important}
+@media (prefers-reduced-motion:reduce){.scene img{transition:none}}

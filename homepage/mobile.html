@@ -45,7 +45,7 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
 const newest = () => fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).then(t => (t.match(/page = '(index\.html\?v=\d+)'/) || [])[1]).catch(() => {});
 if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) newest().then(p => location.replace((p || 'index.html') + (location.hash || '#a-high')));
 {
-  const frame = document.querySelector('iframe'), page = 'index.html?v=1797966574';
+  const frame = document.querySelector('iframe'), page = 'index.html?v=1797966922';
   frame.src = page + (location.hash || '#a-high');
   const fresh = () => newest().then(p => { if (!p || p === page || Date.now() - (sessionStorage.fresh || 0) < 25000) return; sessionStorage.fresh = Date.now(); location.reload(); });      /* at most one reload in 25 seconds, so two servers that disagree cannot make it loop */
   fresh(); setInterval(fresh, 30000); addEventListener('focus', fresh);

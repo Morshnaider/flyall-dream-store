@@ -139,8 +139,22 @@ const ONLY = '<span class="only"><span>בלעדי למחזיקי <b>כרטיס F
 const arc = $('.arc');
 arc.insertAdjacentHTML('beforeend', DEALS.map(d => `<a class="deal ${d.c}" href="${d.h}" ${d.hot ? 'aria-label="בעל הבית השתגע, מבצע השבוע: סנטוריני בחצי מחיר"' : d.fan || d.to || d.white ? '' : 'target="_blank" rel="noopener"'}${d.to ? ` data-to="${d.to}"` : ''} draggable="false"><img src="${d.i.includes('/') ? d.i : UP + d.i}" alt="" draggable="false">${d.day ? `<span class="week day">${d.day}</span>` : ''}${d.hot ? '<span class="week">מבצע השבוע</span><strong class="mad">בעל הבית<br>השתגע</strong>' : ''}<div>${d.only ? ONLY.replace('<span class="only"', `<span class="only" role="button" tabindex="0" data-why="${d.only}"`) : ''}<h3>${d.t}</h3>${d.hot ? '<p class="dates"></p><p class="cost"><strong></strong><span>לאדם ללילה,<br>במקום <s></s></span></p><p class="in-pts"></p>' : `<p>${d.p}</p>`}<span class="go">${d.gg ? `<span class="to-m">${d.go}</span><span class="to-g">${d.gg}</span>` : d.go}<svg class="i"><use href="#arr"/></svg></span>${d.hot ? '<span class="left">נשארו <b role="timer" aria-live="off"></b></span>' : ''}</div></a>`).join(''));
 { const td = $('.deal.today', arc); if (td) { $('.week', td).innerHTML = '<i></i>רק היום · 24 שעות'; $('.go', td).insertAdjacentHTML('beforebegin', '<p class="td-left">נגמר בעוד <b dir="ltr"></b></p>'); const b = $('.td-left b', td), tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s_ = Math.max(0, Math.round((m - d) / 1000)); b.textContent = [Math.floor(s_ / 3600), Math.floor(s_ % 3600 / 60), s_ % 60].map(v => String(v).padStart(2, '0')).join(':'); }; tick(); setInterval(tick, 1000); } }
-const cards = $$('.deal', arc), N = cards.length; let pos = 0, moved = false;
-const lay = p => { dotAt(p); cards.forEach((c, i) => {
+const cards = $$('.deal', arc), N = cards.length; let pos = 0, moved = false, x0 = null, p0 = 0;
+/* options for a calm landscape behind the opening (view-options.html, ?view=1..3): 1 is one view for everyone, 2 and 3 follow the deal in the middle of the deck. A deal with no place of its own gets the calm sea (Mor, 22.12.2026) */
+const VIEW = (/[?&]view=([1-3])/.exec(location.search) || [])[1];
+const SCENES = { today: ['athens', '62% 0%', 1.45], crazy: ['santorini', '22% 50%'], wed: ['phuket', '50% 40%'], night: ['newyork', '50% 50%'] }, SEA = ['crete', '58% 50%'];
+const scene = (() => {
+  if (!VIEW) return () => {};
+  document.documentElement.dataset.view = VIEW; const box = document.createElement('div'); box.className = 'scene'; box.setAttribute('aria-hidden', 'true'); $('.top').prepend(box); let now = '';
+  return k => {
+    const d = DEALS[k], [f, at, big = 1] = VIEW === '1' ? SEA : SCENES[d.c.split(' ')[1]] || (/כריסמס/.test(d.t) ? ['prague-xmas', '50% 40%'] : /תאילנד/.test(d.t) ? ['krabi', '50% 30%'] : SEA);
+    if (f === now) return; now = f; const i = new Image(); i.alt = ''; i.style.objectPosition = at; i.style.scale = innerWidth < 700 ? big : 1;
+    i.onload = () => { if (now !== f) return; box.append(i); requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add('on'))); setTimeout(() => { while (box.children.length > 1 && box.lastElementChild === i) box.firstElementChild.remove(); }, 1500); };
+    i.src = `photos/${f}.jpg`;
+  };
+})();
+addEventListener('message', e => { if (VIEW && e.data && Number.isInteger(e.data.deal)) { pos = e.data.deal; lay(pos); } });
+const lay = p => { dotAt(p); if (x0 === null) scene(((Math.round(p) % N) + N) % N); cards.forEach((c, i) => {
   let o = ((i - p) % N + N) % N; if (o > N / 2) o -= N;                 /* the short way round; positive = next = left */
   const a = Math.abs(o);
   c.style.transform = document.body.classList.contains('is-clean') ? `translate(calc(${-o} * (100% + 10px)))` : `translate(calc(${-o} * (100% + 14px)),${Math.min(a, 2.6) ** 2 * 20}px) rotate(${o * -6}deg) scale(${1 - Math.min(a, 3) * .08})`;
@@ -153,7 +167,6 @@ function dotAt(p) { const k = ((Math.round(p) % N) + N) % N; document.querySelec
 const step = k => { pos = Math.round(pos + k); lay(pos); };
 $('.nav.p').onclick = () => step(-1); $('.nav.n').onclick = () => step(1);
 arc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
-let x0 = null, p0 = 0;
 arc.addEventListener('pointerdown', e => { if (e.target.closest('.nav')) return; x0 = e.clientX; p0 = pos; moved = false; });
 addEventListener('pointermove', e => { if (x0 === null) return; const d = e.clientX - x0; if (Math.abs(d) > 6) { moved = true; arc.classList.add('drag'); } if (moved) { pos = p0 + d / (cards[0].offsetWidth + 14); lay(pos); } });
 const drop = () => { if (x0 === null) return; x0 = null; arc.classList.remove('drag'); const d = pos - p0; pos = Math.abs(d) > .18 && Math.abs(d) < .5 ? p0 + Math.sign(d) : Math.round(pos); lay(pos); };
