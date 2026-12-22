@@ -88,11 +88,11 @@
 .is-thin.is-guest .trust li{gap:6px;font-size:14px}
 .is-thin.is-guest .trust :is(li img,.al){width:30px;height:30px}
 @media (min-width:1024px){.is-thin.is-guest .trust{padding:0 38px}.is-thin.is-guest #shelves .trust h2{font-size:24px}.is-thin.is-guest .trust ul{margin:0}.is-thin.is-guest .trust li{gap:9px}.is-thin.is-guest .trust :is(li img,.al){width:34px;height:34px}}
-/* its search button, and the globe under the bar: a white pill as big as the tabs. As a bare line it was tiny and lost (Mor, 22.12.2026) */
+/* its search button, and the globe under the bar: a see-through pill as big as the tabs. As a bare line it was tiny and lost (Mor, 22.12.2026) */
 .one-t{flex:1;min-width:0}
 #widget .one-go{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:46px;height:46px;margin-inline-end:0;border-radius:23px;background:linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4);color:#fff}#widget .one-go svg{width:21px;height:21px;color:#fff}.one-go i{display:none;font:600 16px/1 var(--pf)}
 #widget .f-under:has(.idea){display:flex;justify-content:center;margin-top:14px}
-body:not(.is-clean) .f-under .idea{height:48px;gap:10px;padding:0 18px 0 6px;border-radius:24px;background:rgba(255,255,255,.88);box-shadow:0 6px 20px rgba(20,30,80,.14);color:var(--ink);font-weight:600}#widget .f-under .idea span{font-size:16px}.f-under .idea canvas{width:36px;height:36px}
+body:not(.is-clean) .f-under .idea{height:48px;gap:10px;padding:0 18px 0 6px;border-radius:24px;background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-weight:600}#widget .f-under .idea span{font-size:16px}.f-under .idea canvas{width:36px;height:36px}
 @media (min-width:1024px){#widget .one-go{width:auto;padding:0 22px}.one-go i{display:block}}
 /* the phone: a tight list from the right, a line for each point. Picked by Mor out of three (22.12.2026: "it is all spacing"); three columns left holes between them */
 @media (max-width:1023px){.is-thin.is-guest #why{margin-top:0}.is-thin.is-guest .trust{display:grid;text-align:right}.is-thin.is-guest .trust ul{grid-template-columns:1fr;gap:10px;margin-top:12px}.is-thin.is-guest .trust li{flex-direction:row;align-items:center;gap:10px;font-size:16px;text-align:right}.is-thin.is-guest .trust li br{display:none}.is-thin.is-guest .trust :is(li img,.al){width:28px;height:28px}.is-thin.is-guest .trust li .only-t{margin:0;font-size:14px}.is-thin.is-guest .trust>p{order:3;margin-top:12px}}
