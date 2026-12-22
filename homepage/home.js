@@ -1360,25 +1360,8 @@ $('#widget').addEventListener('submit', e => {
 $('#widget').addEventListener('change', e => { if (e.target.matches('.ff-d input')) { const l = e.target.closest('.ff-d'), v = e.target.value; l.classList.toggle('dark', !!v); $('span', l).textContent = v ? v.split('-').reverse().map(Number).join('.') : l.classList.contains('ff-back') ? 'תאריך חזרה' : 'תאריך יציאה'; } if (e.target.matches('.ff-way')) $('.ff-back', e.target.form).hidden = e.target.value === 'כיוון אחד'; if (e.target.closest('.ff-to')) e.target.closest('.ff-to').classList.remove('is-next'); });
 $('#widget').addEventListener('click', e => { if (e.target.closest('.ff-sol')) { e.stopPropagation(); FlySol.open(); } }, true);
 
-/* --- at the top, for whoever is signed in: the trip that is coming, and what the points already buy (Mor, 22.12.2026: the personal area was too far down) --- */
-function drawMe() {
-  const box = document.querySelector('.me'); if (!box) return; const signed = who !== 'guest'; box.hidden = !signed; drawRecent(); if (!signed) return;
-  const things = [
-    { t: 'לילה במלון בבנגקוק', p: 278, go: 'stay', to: 'בנגקוק' }, { t: 'העברה VIP לשדה', p: 390, go: 'extras' }, { t: 'טרקלין בנתב״ג', p: 180, go: 'extras' },
-    { t: 'Fast Track בבידוק', p: 120, go: 'extras' }, { t: 'eSIM ל־30 מדינות', p: 90, go: 'extras' }, { t: 'קרדיט לטיסה באייר חיפה', p: 1000, go: 'hfa' },
-  ];
-  const can = things.filter(x => x.p <= BALANCE).sort((a, b) => b.p - a.p).slice(0, 3);
-  const trip = booked ? `<a class="me-c me-trip" href="my.html"><img src="photos/paris.jpg" alt=""><span><small>ההזמנה שלי</small><b>עוד ${LEFT} ${DAYS} לפריז</b><em>28–31 בדצמבר · טיסה ומלון</em></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>` : '';
-  const pts = BALANCE ? `<div class="me-c me-pts"><span><small>הנקודות שלי</small><b>${n(BALANCE)} נק׳ = ${ils(BALANCE)}</b><em>אפשר כבר לקנות בהן:</em></span><div class="me-can">${can.map(x => `<button type="button" data-go="${x.go}"${x.to ? ` data-to="${x.to}"` : ''}>${x.t}<i>${n(x.p)} נק׳</i></button>`).join('')}</div></div>`
-    : `<div class="me-c me-pts"><span><small>הנקודות שלי</small><b>${ils(GIFT)} מתנה לרכישה הראשונה</b><em>כל קנייה בכרטיס צוברת נקודות לחופשה</em></span></div>`;
-  box.innerHTML = trip + pts; box.classList.toggle('one', !trip);
-}
-document.querySelector('.me').addEventListener('click', e => {
-  const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go;
-  if (g === 'stay') toStay(PLACES.find(p => p.t === b.dataset.to) || PLACES.find(p => p.t === 'פריז'));
-  else if (g === 'hfa') window.open('https://flyall.co.il/air-haifa', '_blank', 'noopener');
-  else document.getElementById('extras').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-});
+/* the trip and the points at the top were tried and removed (Mor, 22.12.2026). What is left of drawMe draws the recent searches */
+function drawMe() { drawRecent(); }
 
 /* --- the user's recent searches, under the search (Mor, 22.12.2026). Demo searches, and any flight searched here comes first --- */
 function recent0() { return [

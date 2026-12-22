@@ -24,22 +24,6 @@
   .ff-sol{justify-content:center}.ff-sol span{flex:none}.ff-sol b{display:inline;margin-inline-start:4px}
 }
 
-/* --- the personal strip at the top --- */
-.me{display:flex;gap:10px;margin:16px -16px 0;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
-.me::-webkit-scrollbar{display:none}
-.me[hidden]{display:none}
-.me-c{flex:0 0 86%;scroll-snap-align:start;display:flex;gap:12px;align-items:center;box-sizing:border-box;padding:10px 14px 10px 10px;border:1px solid var(--ds-light-blue-2);border-radius:20px;background:#fff;color:var(--ink);text-decoration:none;text-align:right}
-.me.one .me-c{flex-basis:100%}
-.me-c>span{flex:1;min-width:0;display:grid;gap:2px}
-.me-c small{font:500 12px/1.2 var(--pf);color:var(--muted)}.me-c b{font:700 16px/1.2 var(--pf)}.me-c em{font:400 13px/1.3 var(--pf);font-style:normal;color:#4A5160}
-.me-trip img{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}.me-trip .i{width:18px;height:18px;flex:none;color:var(--ds-blue)}
-.me-pts{flex-direction:column;align-items:stretch;padding:12px 14px}
-.me-pts>span{display:grid}
-.me-can{display:flex;flex-wrap:wrap;gap:6px}
-.me-can button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #D9CCFB;border-radius:999px;background:#F7F3FF;color:var(--ink);font:500 13px/1 var(--pf);cursor:pointer}
-.me-can i{font-style:normal;font-weight:400;color:#6B4FD8}
-@media (min-width:1024px){ .me{justify-content:center;margin:18px auto 0;padding:0;overflow:visible;max-width:860px} .me-c{flex:1 1 0} .me.one .me-c{flex:0 1 560px} .me-pts{flex-direction:row;align-items:center} .me-pts>span{flex:none} .me-can{flex:1;justify-content:flex-end} }
-
 /* --- recent searches --- */
 .recent{margin-top:22px}.recent[hidden]{display:none}
 .recent h2{margin:0 0 10px;font:300 20px/1.2 var(--pf);color:var(--ink)}.recent h2 b{font-weight:700}
@@ -51,7 +35,7 @@
 .rc b{display:flex;align-items:center;gap:5px;font:600 14px/1.2 var(--pf);white-space:nowrap}
 .rc b svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--ds-blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rc small{font:400 12px/1.2 var(--pf);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (hover:hover){.rc:hover,.me-c:hover{border-color:#B9CDF2}}
+@media (hover:hover){.rc:hover{border-color:#B9CDF2}}
 @media (min-width:1024px){ .recent{max-width:860px;margin:26px auto 0} .recent h2{font-size:22px} .rc-row{margin:0;padding:0;flex-wrap:wrap} }
 
 /* --- deals: sale or 24-hour campaign --- */
