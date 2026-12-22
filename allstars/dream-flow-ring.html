@@ -728,7 +728,7 @@ body.is-guest .lead__why{display:flex}
 .lead__why a{margin-top:14px;display:inline-flex;align-items:center;gap:6px;font:700 16px/1 var(--pf);color:var(--ds-blue);text-decoration:none}
 .lead__why a svg{flex:none}
 @media (min-width:1024px){
-  /* desktop: wider, lower tiles — label, number and unit read as one line ("כבר צברת 500 כסף Flyall") */
+  /* desktop: wider, lower tiles — label, number and unit read as one line ("כבר צברת 500 כסף FlyAll") */
   .lead__me{margin:28px 0 0;max-width:600px;gap:16px;padding:16px 20px 16px 24px}
   .lead__me__ic{width:52px;height:52px}
   .lead__me__ic svg{width:28px;height:28px}
@@ -1626,7 +1626,7 @@ body.past1 .rg.open .rg__more svg{transform:rotate(180deg)}
 
       <a class="fa-join" href="#join">הצטרף ל-FlyAll</a>
       <a class="fa-points" href="#points">
-        <span class="fa-sr">יתרת כסף Flyall שלי:</span>
+        <span class="fa-sr">יתרת כסף FlyAll שלי:</span>
         <span class="fa-points__value">2,000</span>
         <svg class="fa-points__coins" viewBox="86.625 25.125 18.75 13.75" aria-hidden="true"
              xmlns="http://www.w3.org/2000/svg"><path d="M100.375 28.9977V28.5625C100.375 26.6031 97.4195 25.125 93.5 25.125C89.5805 25.125 86.625 26.6031 86.625 28.5625V31.6875C86.625 33.3195 88.6758 34.6164 91.625 35.0047V35.4375C91.625 37.3969 94.5805 38.875 98.5 38.875C102.42 38.875 105.375 37.3969 105.375 35.4375V32.3125C105.375 30.6953 103.389 29.3969 100.375 28.9977ZM104.125 32.3125C104.125 33.3453 101.72 34.5 98.5 34.5C98.2086 34.5 97.9195 34.4898 97.6344 34.4711C99.3195 33.857 100.375 32.8594 100.375 31.6875V30.2609C102.709 30.6086 104.125 31.5523 104.125 32.3125ZM91.625 33.7383V31.8797C92.2467 31.9607 92.873 32.0009 93.5 32C94.127 32.0009 94.7533 31.9607 95.375 31.8797V33.7383C94.7542 33.83 94.1275 33.8757 93.5 33.875C92.8725 33.8757 92.2458 33.83 91.625 33.7383ZM99.125 30.5883V31.6875C99.125 32.343 98.1555 33.0469 96.625 33.4742V31.6484C97.6336 31.4039 98.4875 31.0398 99.125 30.5883ZM93.5 26.375C96.7195 26.375 99.125 27.5297 99.125 28.5625C99.125 29.5953 96.7195 30.75 93.5 30.75C90.2805 30.75 87.875 29.5953 87.875 28.5625C87.875 27.5297 90.2805 26.375 93.5 26.375ZM87.875 31.6875V30.5883C88.5125 31.0398 89.3664 31.4039 90.375 31.6484V33.4742C88.8445 33.0469 87.875 32.343 87.875 31.6875ZM92.875 35.4375V35.1117C93.0805 35.1195 93.2883 35.125 93.5 35.125C93.8031 35.125 94.0992 35.1148 94.3898 35.0977C94.7127 35.2132 95.0416 35.3113 95.375 35.3914V37.2242C93.8445 36.7969 92.875 36.093 92.875 35.4375ZM96.625 37.4883V35.625C97.2465 35.7085 97.8729 35.7503 98.5 35.75C99.127 35.7509 99.7533 35.7107 100.375 35.6297V37.4883C99.1316 37.6706 97.8684 37.6706 96.625 37.4883ZM101.625 37.2242V35.3984C102.634 35.1539 103.488 34.7898 104.125 34.3383V35.4375C104.125 36.093 103.155 36.7969 101.625 37.2242Z"/></svg>
@@ -1681,7 +1681,7 @@ body.past1 .rg.open .rg__more svg{transform:rotate(180deg)}
         <span class="fa-dh__rule" aria-hidden="true"><img src="assets/header-desktop/divider.svg" width="42" height="1" alt=""></span>
         <a class="fa-dh__join" href="#join">הצטרפות לכרטיס FlyAll</a>
         <a class="fa-dh__points" href="#points">
-          <span dir="rtl">ענת, יש לך <b>2,000 כסף Flyall</b> שמחכים לך</span>
+          <span dir="rtl">ענת, יש לך <b>2,000 כסף FlyAll</b> שמחכים לך</span>
           <img src="assets/header-desktop/coins.svg" width="32" height="32" alt="">
         </a>
       </div>
@@ -1755,7 +1755,7 @@ const fmt = n => Math.round(n).toLocaleString('en-US');
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 /* a guest has no points — the shekels lead in bold, the points follow small */
 const pts = (n, plus) => '<span class="pts' + (plus ? ' pts--plus' : '') + '">' + (plus ? '+' : '')
-  + fmt(n) + ' כסף Flyall / ₪' + '</span>';
+  + fmt(n) + ' כסף FlyAll / ₪' + '</span>';
 
 const PACKS = [
   { id: 'base', name: 'בסיס',  zone: 'יציע צד',   desc: 'מקומות מסומנים ביציע העליון, בצד ' + STAGE, up: 0,    color: '#7BC86C', z: 'side' },
@@ -1881,11 +1881,11 @@ const RING = el('aside', 'rg',
   +   '<circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="' + RC + '" stroke-dashoffset="' + RC + '"/></svg>'
   +   '<p class="rg__n"><b class="v-pct">0%</b></p></div>'   /* 18.10: the share already in hand, as on the points card, in place of "2,000 מתוך 5,700" */
   + '<div class="rg__tx"><p class="rg__t">הדרך לחוויה כבר התחילה</p>'
-  +   '<p class="rg__have">יש לכם <b>' + fmt(HAVE) + '</b> כסף Flyall</p>'   /* 18.10: as on the experience's card */
-  +   '<p class="rg__s" aria-live="polite">נשאר לכם לצבור עוד <b class="v-left" data-v="0">0</b> כסף Flyall, וכל החוויה מכוסה</p>'
+  +   '<p class="rg__have">יש לכם <b>' + fmt(HAVE) + '</b> כסף FlyAll</p>'   /* 18.10: as on the experience's card */
+  +   '<p class="rg__s" aria-live="polite">נשאר לכם לצבור עוד <b class="v-left" data-v="0">0</b> כסף FlyAll, וכל החוויה מכוסה</p>'
   +   '<p class="rg__pp">לאדם בחדר זוגי</p>'
-  +   '</div><button class="rg__more" type="button" aria-expanded="false" aria-label="פרטי כסף Flyall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
-  +   '<button class="rg__calc" type="button" aria-label="מחשבון כסף Flyall" title="מחשבון כסף Flyall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button>');
+  +   '</div><button class="rg__more" type="button" aria-expanded="false" aria-label="פרטי כסף FlyAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+  +   '<button class="rg__calc" type="button" aria-label="מחשבון כסף FlyAll" title="מחשבון כסף FlyAll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg></button>');
 RING.setAttribute('aria-label', 'הדרך לחוויה');
 /* 18.10: from step 2 the ring folds to one slim line; the arrow opens it again */
 RING.querySelector('.rg__more').onclick = () => {
@@ -1902,18 +1902,18 @@ const CALC = (() => {
   /* the lobby's calculator, the same design; here the months are known (the show), and the answer is measured against this booking */
   const cc = el('div', 'cc cc--cal',
       '<button class="cc__x" type="button" aria-label="סגירה">' + X_IC + '</button>'
-    + '<div class="cc__top"><span class="fa-card" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></span><h4 class="cc__h">כמה כסף Flyall <b>תצברו עד ' + EV.kind + '?</b></h4></div>'
+    + '<div class="cc__top"><span class="fa-card" aria-hidden="true"><b>FlyAll</b><i></i><span>•••• 2026</span></span><h4 class="cc__h">כמה כסף FlyAll <b>תצברו עד ' + EV.kind + '?</b></h4></div>'
     + '<div class="cal__row"><p>ההוצאה החודשית שלי בכרטיס</p><b class="cal__amt"></b></div>'
     + '<input class="cal__range" type="range" min="' + MIN + '" max="' + MAX + '" step="500" aria-label="הוצאה חודשית בכרטיס">'
     + '<div class="cal__ends"><span>₪' + fmt(MIN) + '</span><span>₪' + fmt(MAX) + '</span></div>'
     + '<div class="cal__res" aria-live="polite">'
-    +   '<p class="cal__lbl">כסף Flyall עתידי עד חיוב היתרה · ' + MONTHS + ' חודשים</p>'
-    +   '<p class="cal__big"><b class="cal__year"></b><small>כסף Flyall</small></p>'
-    +   '<p class="cal__eq">כל 1 כסף Flyall שווה ₪1</p>'
-    +   '<p class="cal__tot"><span>ביחד עם ' + fmt(HAVE) + ' כסף Flyall שכבר יש לכם</span><b class="cal__all"></b></p>'
+    +   '<p class="cal__lbl">כסף FlyAll עתידי עד חיוב היתרה · ' + MONTHS + ' חודשים</p>'
+    +   '<p class="cal__big"><b class="cal__year"></b><small>כסף FlyAll</small></p>'
+    +   '<p class="cal__eq">כל 1 כסף FlyAll שווה ₪1</p>'
+    +   '<p class="cal__tot"><span>ביחד עם ' + fmt(HAVE) + ' כסף FlyAll שכבר יש לכם</span><b class="cal__all"></b></p>'
     +   '<p class="cc__end"></p></div>'
     + '<a class="cc__go" href="#">חזרה להזמנה</a>');
-  cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון כסף Flyall');
+  cc.setAttribute('role', 'dialog'); cc.setAttribute('aria-modal', 'true'); cc.setAttribute('aria-label', 'מחשבון כסף FlyAll');
   document.body.append(scrim, cc);
   const q = c => cc.querySelector(c);
   let spend = 0, wasOk = false;
@@ -1957,14 +1957,14 @@ const CALC = (() => {
     range.value = spend;
     range.style.setProperty('--p', ((spend - MIN) / (MAX - MIN) * 100).toFixed(1) + '%'); range.style.setProperty('--pf', ((spend - MIN) / (MAX - MIN)).toFixed(4));
     roll(q('.cal__year'), earn);
-    q('.cal__all').textContent = fmt(tot) + ' כסף Flyall';
+    q('.cal__all').textContent = fmt(tot) + ' כסף FlyAll';
     const end = q('.cc__end');
     if (!left && !wasOk) setTimeout(() => greenConfetti(end), document.body.classList.contains('cl--open') ? 0 : 420);   /* on opening, after the sheet lands */
     wasOk = !left;
     end.classList.toggle('ok', !left);
     end.innerHTML = left
-      ? 'ההזמנה: <b>' + fmt(t) + ' כסף Flyall / ₪</b> · נשאר להשלים <b>' + fmt(left) + ' כסף Flyall / ₪</b>'
-      : 'ההוצאה החודשית הזו מכסה את כל ההזמנה (' + fmt(t) + ' כסף Flyall / ₪). טסים בחינם!';
+      ? 'ההזמנה: <b>' + fmt(t) + ' כסף FlyAll / ₪</b> · נשאר להשלים <b>' + fmt(left) + ' כסף FlyAll / ₪</b>'
+      : 'ההוצאה החודשית הזו מכסה את כל ההזמנה (' + fmt(t) + ' כסף FlyAll / ₪). טסים בחינם!';
   };
   const setSpend = v => { spend = Math.max(MIN, Math.min(MAX, v)); draw(); };
   range.oninput = () => setSpend(+range.value);
@@ -2122,12 +2122,12 @@ function sideHTML() {
     + (S.step || FD ? '' : '<details class="card acc"><summary>מה כלול בחבילה</summary><div class="acc__in">' + inclHTML(['כרטיס ל' + EV.kind.slice(1) + ' לפי החבילה', NIGHTS + ' לילות במלון', 'ארוחת בוקר', 'טיסות הלוך־חזור ישירות', 'כבודה 23 ק״ג + טרולי', 'תיק יד 8 ק״ג']) + '</div></details>')
     + (S.step ? '' : '<details class="card acc"><summary>תנאי שינוי וביטול</summary><p>כשמזמינים משלמים מקדמה של 20% ממחיר החבילה, ואת היתרה משלימים עד 60 יום לפני היציאה.</p><p class="acc__h"><b>כמה עולה לבטל?</b></p><ul class="acc__terms"><li><b>מיד אחרי ההזמנה:</b> אפשר לבטל לפי חוק הגנת הצרכן, בתנאים שהחוק קובע.</li><li><b>מסוף התקופה שבחוק ועד 60 יום לפני היציאה:</b> דמי הביטול הם המקדמה בלבד (20% ממחיר החבילה).</li><li><b>ב־60 הימים שלפני היציאה:</b> דמי הביטול הם מחיר החבילה המלא (100%).</li></ul></details>')
     + '<article class="card sum"><h3>סיכום</h3><dl>' + rows.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>'
-    + '<div class="sum__tot"><span>סה״כ</span><span>' + '<b>' + fmt(t) + ' כסף Flyall / ₪</b>' + '</span></div>'
+    + '<div class="sum__tot"><span>סה״כ</span><span>' + '<b>' + fmt(t) + ' כסף FlyAll / ₪</b>' + '</span></div>'
     /* 18.10: what is paid today, first and largest; the rest, quieter, under it */
-    + '<div class="sum__dep"><div class="sd__now"><span class="sd__lbl">היום משלמים רק<em>מקדמה של 20%</em></span><span class="sd__amt"><b>' + fmt(dep) + '<small>כסף Flyall / ₪</small></b></span></div>'   /* points first, ₪ small beside, as in the total */
-    +   '<div class="sd__later"><span>את היתרה משלמים עד ' + DUE + '</span><span class="sd__rest"><b>' + fmt(t - dep) + ' כסף Flyall / ₪</b></span></div>'
+    + '<div class="sum__dep"><div class="sd__now"><span class="sd__lbl">היום משלמים רק<em>מקדמה של 20%</em></span><span class="sd__amt"><b>' + fmt(dep) + '<small>כסף FlyAll / ₪</small></b></span></div>'   /* points first, ₪ small beside, as in the total */
+    +   '<div class="sd__later"><span>את היתרה משלמים עד ' + DUE + '</span><span class="sd__rest"><b>' + fmt(t - dep) + ' כסף FlyAll / ₪</b></span></div>'
     /* 18.10: points are a way to pay, not a must: points, money, or both together */
-    +   (isGuest() ? '' : '<p class="sd__ways"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.7-2.5 2-2.5.8-2.5 2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg><span><b>משלמים בכסף Flyall, ב־₪ או בשילוב.</b> כל 1 כסף Flyall שווה ₪1.</span></p>')
+    +   (isGuest() ? '' : '<p class="sd__ways"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.7-2.5 2-2.5.8-2.5 2 1.1 2 2.5 2 2.5-.8 2.5-2"/></svg><span><b>משלמים בכסף FlyAll, ב־₪ או בשילוב.</b> כל 1 כסף FlyAll שווה ₪1.</span></p>')
     +   '<p class="sd__fine">' + IC.info + '<span><b>סכום היתרה (80%)</b> ייקבע לפי שער ההמרה ביום החיוב, ולכן הוא עשוי להשתנות. נעדכן אתכם ב־SMS לפני החיוב.</span></p></div></article>';
 }
 
@@ -2184,24 +2184,24 @@ function payHTML() {
     /* a guest pays in full; the deposit stays in sight, locked, as what the card would open */
     const depOpt = g
       ? '<div class="opt opt--off" aria-disabled="true"><div class="opt__b"><h4>20% עכשיו, השאר לפני האירוע<span class="lock-tag">' + LOCK + 'למחזיקי כרטיס FlyAll</span></h4></div>'
-        + '<p class="pay__box">עם כרטיס FlyAll משלמים היום רק 20%, ואת היתרה מכסה הכסף Flyall שתצברו בכרטיס עד מועד החיוב. <a href="#join">הצטרפות לכרטיס</a></p></div>'
+        + '<p class="pay__box">עם כרטיס FlyAll משלמים היום רק 20%, ואת היתרה מכסה הכסף FlyAll שתצברו בכרטיס עד מועד החיוב. <a href="#join">הצטרפות לכרטיס</a></p></div>'
       : radio(S.pay === 'dep', 'dep', '<span class="radio"></span><div class="opt__b"><span class="reco reco--top">מומלץ</span><h4>20% עכשיו, השאר לפני האירוע</h4>'
         + '</div>'
         /* P1.1 (18.10): once BNPL is picked, the split itself: the deposit from the points you have, the rest 60 days before the event */
         + (S.pay === 'dep' ? '<ol class="pay__plan">'
-          + '<li><span class="pp__tx"><b>תשלום מקדמה</b></span><span class="pp__v"><b>' + fmt(dep) + '</b> כסף Flyall / ₪</span></li>'
-          + '<li><span class="pp__tx"><b>היתרה</b></span><span class="pp__v"><b>' + fmt(t - dep) + '</b> כסף Flyall / ₪</span><small class="pp__note">ישולמו 60 יום לפני האירוע, לפי יתרת כסף Flyall ביום החיוב</small></li>'
-          + '</ol><p class="pay__fine">' + IC.info + 'אם לא תצברו מספיק כסף Flyall עתידי, תחויבו ביתרה בשקלים.</p>' : ''), 'opt--wide');
-    return (g ? '' : '<div class="card"><h2>כסף Flyall</h2><div class="toggle" style="margin-top:12px"><span>תשלום בכסף Flyall שכבר יש לכם <b>(' + fmt(HAVE) + ' כסף Flyall)</b></span>'
-      + '<button class="sw" type="button" role="switch" aria-checked="' + S.usePts + '" data-pts aria-label="תשלום בכסף Flyall"></button></div></div>')
+          + '<li><span class="pp__tx"><b>תשלום מקדמה</b></span><span class="pp__v"><b>' + fmt(dep) + '</b> כסף FlyAll / ₪</span></li>'
+          + '<li><span class="pp__tx"><b>היתרה</b></span><span class="pp__v"><b>' + fmt(t - dep) + '</b> כסף FlyAll / ₪</span><small class="pp__note">ישולמו 60 יום לפני האירוע, לפי יתרת כסף FlyAll ביום החיוב</small></li>'
+          + '</ol><p class="pay__fine">' + IC.info + 'אם לא תצברו מספיק כסף FlyAll עתידי, תחויבו ביתרה בשקלים.</p>' : ''), 'opt--wide');
+    return (g ? '' : '<div class="card"><h2>כסף FlyAll</h2><div class="toggle" style="margin-top:12px"><span>תשלום בכסף FlyAll שכבר יש לכם <b>(' + fmt(HAVE) + ' כסף FlyAll)</b></span>'
+      + '<button class="sw" type="button" role="switch" aria-checked="' + S.usePts + '" data-pts aria-label="תשלום בכסף FlyAll"></button></div></div>')
       + '<div class="card pay"><h2>איך תרצו לשלם?</h2><div style="margin-top:12px">'
       + (g ? '' : depOpt)
       + radio(S.pay === 'full', 'full', '<span class="radio"></span><div class="opt__b"><h4>תשלום מלא עכשיו</h4>'
-        + (g ? '<p><b>₪' + fmt(t) + '</b> בכרטיס אשראי</p>' : '<p><b>' + fmt(t) + ' כסף Flyall / ₪</b></p>')
+        + (g ? '<p><b>₪' + fmt(t) + '</b> בכרטיס אשראי</p>' : '<p><b>' + fmt(t) + ' כסף FlyAll / ₪</b></p>')
         + '</div>' + (S.pay === 'full' ? instHTML(t) : ''), 'opt--wide')
       + (g ? depOpt : '')
       + '</div></div>'
-      + '<div class="card"><h2>פרטי תשלום</h2><p class="sub due">היום מחויב: <b>₪' + fmt((S.pay === 'dep' ? dep : t) - fromPts) + '</b>' + (fromPts ? ' + ' + fmt(fromPts) + ' כסף Flyall' : '') + '</p>'
+      + '<div class="card"><h2>פרטי תשלום</h2><p class="sub due">היום מחויב: <b>₪' + fmt((S.pay === 'dep' ? dep : t) - fromPts) + '</b>' + (fromPts ? ' + ' + fmt(fromPts) + ' כסף FlyAll' : '') + '</p>'
       + (S.pay === 'dep' ? '<p class="due__why">' + IC.info + '<span>פרטי הכרטיס נדרשים לחיוב היתרה, 60 יום לפני האירוע. היום לא תחויבו מעבר למקדמה.</span></p>' : '')
       + '<div class="fields"><div><label for="cc">מספר כרטיס</label><input id="cc" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="off"></div>'
       + '<div class="two"><div><label for="exp">תוקף</label><input id="exp" placeholder="MM/YY" autocomplete="off"></div><div><label for="cvv">CVV</label><input id="cvv" inputmode="numeric" placeholder="123" autocomplete="off"></div></div>'
@@ -2295,8 +2295,8 @@ const STEP_UI = [
       +   '<li class="is-now"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span><b>ההזמנה תאושר סופית תוך 48 שעות</b><small>בדרך כלל זה לוקח פחות. עד אז לא תחויבו</small></span></li>'
       +   '<li><i></i><span><b>' + (S.pay === 'dep' ? 'המקדמה תחויב' : 'התשלום יחויב') + ' ונשלח לכם אישור ברגע שההזמנה תאושר</b></span></li>'
       + '</ol>'
-      + '<ul class="booked__list"><li><span>' + (S.pay === 'dep' ? 'מקדמה של ' + fmt(dep) + ' כסף Flyall / ₪' : fmt(t) + ' כסף Flyall / ₪, התשלום המלא') + '</span><b>רק אחרי האישור</b></li>'
-      + (S.pay === 'dep' ? '<li><span>היתרה של ' + fmt(t - dep) + ' כסף Flyall / ₪, מכסף Flyall עתידי וב־₪</span><b>עד ' + DUE + '</b></li>' : '')
+      + '<ul class="booked__list"><li><span>' + (S.pay === 'dep' ? 'מקדמה של ' + fmt(dep) + ' כסף FlyAll / ₪' : fmt(t) + ' כסף FlyAll / ₪, התשלום המלא') + '</span><b>רק אחרי האישור</b></li>'
+      + (S.pay === 'dep' ? '<li><span>היתרה של ' + fmt(t - dep) + ' כסף FlyAll / ₪, מכסף FlyAll עתידי וב־₪</span><b>עד ' + DUE + '</b></li>' : '')
       + '<li><span>הכרטיסים ל' + EV.kind.slice(1) + ' יישלחו לכתובת המייל שלכם</span><b>7 ימים לפני</b></li></ul>'
       /* 18.10: what comes next: the trip in the calendar, and the booking in the personal area */
       + '<div class="bk-rows">'
