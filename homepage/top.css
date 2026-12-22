@@ -73,3 +73,15 @@
 .glance:focus-visible{outline:3px solid var(--ds-purple);outline-offset:6px;border-radius:12px}
 @media (hover:hover){.glance:hover i{transform:rotate(0)}}
 @media (min-width:1024px){.is-split.is-trip .glance{margin-top:28px;font-size:26px}}
+.gl-2,.glance em{display:none}
+/* 1: a row on the page's own lines: the print on the right, the way to the order on the left, as in the heading under it */
+[data-trip="1"] .is-split.is-trip .glance{width:auto;margin:26px 0 0;gap:14px;font-size:16px}
+[data-trip="1"] .gl-1{display:none}[data-trip="1"] .gl-2{display:grid;gap:4px;flex:1;min-width:0}[data-trip="1"] .gl-2 b{font:700 18px/1.2 var(--pf)}[data-trip="1"] .gl-2 small{font:400 15px/1.2 var(--pf);color:var(--muted)}
+[data-trip="1"] .glance em{display:block;font:600 15px/1 var(--pf);color:var(--ds-blue)}[data-trip="1"] .glance svg{margin-inline-start:-10px}
+/* 2: a whisper: small, one line, a round photo, close to the search it belongs to */
+[data-trip="2"] .is-split.is-trip .glance{margin-top:18px;gap:9px;font-size:16px;font-weight:400}
+[data-trip="2"] .glance i{width:30px;height:30px;border-width:2px;border-radius:50%;transform:none;background-size:120px auto;background-position:-12px -21px;box-shadow:0 2px 8px rgba(28,22,84,.18)}[data-trip="2"] .glance svg{width:15px;height:15px;margin-inline-start:-4px}
+/* 3: part of the greeting, over the search, where a guest reads the price promise */
+[data-trip="3"] .is-split.is-trip .glance{margin-top:12px;gap:4px;font-size:18px;font-weight:400}
+[data-trip="3"] .glance i{display:none}[data-trip="3"] .glance svg{width:16px;height:16px;margin:0}
+@media (min-width:1024px){[data-trip="1"] .is-split.is-trip .glance{max-width:1060px;margin-inline:auto;padding-inline:18px;box-sizing:border-box}[data-trip="3"] .is-split.is-trip .glance{font-size:21px}}

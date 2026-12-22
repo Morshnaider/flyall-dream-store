@@ -264,7 +264,9 @@ const drawLess = () => {
 /* --- before the flight --- */
 /* the same demo order as in my.js. Once its date has passed, both pages count from 16.12.2026 */
 const LEAVE = Date.UTC(2026, 11, 28), LEFT = (d => d > 0 ? d : 12)(Math.round((LEAVE - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5)), DAYS = LEFT === 1 ? 'יום' : 'ימים';
-$('.tk .fa-sr').textContent = `עוד ${LEFT} ${DAYS} לטיול בפריז. `; $('.tk-d').textContent = DAYS; $('.gl-n').textContent = LEFT; $('.gl-d').textContent = DAYS;
+$('.tk .fa-sr').textContent = `עוד ${LEFT} ${DAYS} לטיול בפריז. `; $('.tk-d').textContent = DAYS; $$('.gl-n').forEach(x => { x.textContent = LEFT; }); $$('.gl-d').forEach(x => { x.textContent = DAYS; });
+/* three ways to seat the coming trip, to choose between: trip-options.html (Mor, 22.12.2026) */
+{ const t = (/[?&]trip=([123])/.exec(location.search) || [])[1]; if (t) { document.documentElement.dataset.trip = t; if (t === '3') $('#searchhost .lead').after($('.glance')); } }
 /* the days turn over like a departures board, once, when the card is first seen */
 const flap = v => { $('.flap').innerHTML = String(v).split('').map(x => `<i>${x}</i>`).join(''); }; flap(LEFT);
 const flips = new IntersectionObserver(es => {
