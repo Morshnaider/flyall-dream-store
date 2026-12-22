@@ -106,13 +106,22 @@ const form = () => {                                    /* the fields open the s
     + wishLine().replace('class="st-sol"', 'class="st-sol wish"').replace(/placeholder="[^"]*"/, 'placeholder="מה חשוב לך? סול תתחשב בזה"')      /* quiet, one line: it is the one field nobody has to fill (Mor, 20.12.2026) */      /* Sol is a field of the form too, the same line as in the search sheet and the same text (Mor, 20.12.2026) */
     + `<button type="button" class="ds-btn ds-btn--primary" data-f="go">${s.go}</button>`;
 };
+/* the search folded into one field (Mor, 22.12.2026: "a lot goes on there"). A press opens the same sheet with every field, and the button comes only once there is something to search. An option beside the open form: ?search=short, the demo bar, or the buttons beside the phone */
+let SHORT = /[?&]search=short/.test(location.search);
+const shortForm = () => {
+  const p_ = tab === PACKS, y_ = tab === 'fly', g = S.ad + S.kids.length, ev = p_ && evOn(), m = missing();
+  const t = p_ ? ev ? ev.t : PK.k ? catOf(PK.k)[1] : '' : S.p ? S.p.t : '', when = p_ ? ev ? ev.d : PK.m ? monName(PK.m) : '' : y_ ? flDated() ? `<bdi>${flDates()}</bdi>` : '' : nts() ? `<bdi>${span_()}</bdi>` : '', who_ = y_ ? FL.set ? flCrew() : '' : S.set ? g === 1 ? 'אורח אחד' : `${g} אורחים` : '';
+  const ask = p_ ? 'איזו חוויה?' : y_ ? 'לאן טסים?' : 'לאן נוסעים?', sub = t || when || who_ ? [when || (p_ ? 'כל החודשים' : 'תאריכים'), who_ || (y_ ? 'נוסעים' : 'אורחים')].join(' · ') : p_ ? 'חודש · אורחים' : y_ ? 'תאריכים · נוסעים' : 'תאריכים · אורחים';
+  return `<div class="fld to one${t ? ' dark' : ''}"><button type="button" data-f="${m || (p_ ? 'what' : 'where')}" aria-haspopup="dialog">${p_ ? '<svg class="i" aria-hidden="true"><use href="#c-pack"/></svg>' : PIN}<span class="one-t"><b>${t || ask}</b><small>${sub}</small></span></button></div>` + (m ? '' : `<button type="button" class="ds-btn ds-btn--primary" data-f="go">${y_ ? 'חיפוש טיסה' : p_ ? 'חיפוש חבילה' : SEARCH.go}</button>`);
+};
 const drawSearch = () => {
   const box = $('#widget .search'), top = $('#widget .tabs'); if (!top.children.length) top.innerHTML = kinds();
   $$('#widget .tabs [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === tab)); box.classList.remove('dream'); tStop(); $('#widget .f-under').innerHTML = tab === 'fly' ? solFly() : ''; { const fs = $('#widget .f-sol'); if (fs) fs.onclick = e => { e.stopPropagation(); FlySol.open(); }; }
-  if (tab === 'fly') { box.innerHTML = flights(); wish_(box); return; }
+  box.classList.toggle('short', SHORT);
+  if (tab === 'fly') { box.innerHTML = SHORT ? shortForm() : flights(); wish_(box); return; }
   idea.lastChild.textContent = tab === PACKS ? 'לגלות חוויות' : 'לגלות יעדים'; idea.setAttribute('aria-label', tab === PACKS ? 'לגלות חוויות על הגלובוס' : 'לגלות יעדים על הגלובוס');
-  if (tab === PACKS) { box.innerHTML = packForm(); $('.fld.to', box).append(idea); wish_(box); return; }      /* a form like the hotels', not a film (Mor, 20.12.2026: the film did not behave like the other tabs) */
-  box.innerHTML = form();
+  if (tab === PACKS) { box.innerHTML = SHORT ? shortForm() : packForm(); $('.fld.to', box).append(idea); wish_(box); return; }      /* a form like the hotels', not a film (Mor, 20.12.2026: the film did not behave like the other tabs) */
+  box.innerHTML = SHORT ? shortForm() : form();
   if (!tab) $('.fld.to', box).append(idea, herPill);
   wish_(box);
 };
@@ -170,6 +179,7 @@ const scene = k => {
 };
 /* only the thin look of the shelves has it: the other looks, the fashion page and versions B and C keep their own top */
 const paintView = () => { const on = VIEW !== '0' && thin && ver === 'a' && !fan, de = document.documentElement; box.hidden = !on; if (on) de.dataset.view = STILLS[VIEW] ? STILLS[VIEW][1] : VIEW; else delete de.dataset.view; $('#sn').value = VIEW; $('#sn').disabled = !thin || ver !== 'a' || fan; };
+const setShort = v => { SHORT = v; $('#sk').value = v ? 'short' : ''; drawSearch(); show(); };
 const setView = v => { VIEW = String(v); lay(pos); show(); };
 addEventListener('message', e => { if (e.data && Number.isInteger(e.data.deal)) { pos = e.data.deal; lay(pos); } });
 const lay = p => { dotAt(p); if (x0 === null) scene(((Math.round(p) % N) + N) % N); cards.forEach((c, i) => {
@@ -1164,7 +1174,7 @@ const ORDER = {
    A guest: why here (the price promise over the search), hotels on sale, places with a price a night, then the card that helps to pay. A member: the searches they left first. Someone with a trip gets one line about it under the search (.glance, as Airbnb does), so the deals stay on the first screen; it leads to their order, and the full trip card is further down (Mor, 22.12.2026). The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
 let split = true;
 const ORDER2 = {      /* "בואו לראות איך זה שם" always sits right under the Dream Store (Mor, 22.12.2026) */
-  guest: ['again', 'deals', 'card', 'dream', 'sol', 'why', 'extras', 'faq'],
+  guest: ['deals', 'again', 'card', 'dream', 'sol', 'why', 'extras', 'faq'],
   member: ['again', 'deals', 'dream', 'sol', 'why', 'extras', 'faq'],
   trip: ['deals', 'again', 'trip', 'dream', 'sol', 'why', 'extras', 'faq'],
 };
@@ -1176,7 +1186,7 @@ const show = () => {
   visit = null; document.body.classList.remove('visit');
   const look = mix ? 'mix' : clean ? 'clean' : thin ? 'thin' : white ? 'white' : soft ? 'soft' : ''; document.body.classList.toggle('is-white', look === 'white' || look === 'thin'); document.body.classList.toggle('is-thin', look === 'thin'); document.body.classList.toggle('is-soft', look === 'soft'); document.body.classList.toggle('is-clean', clean || mix); document.body.classList.toggle('is-mix', mix);
   if ($('#sc').dataset.k !== look) { $('#sc').value = $('#sc').dataset.k = look; $('#sg').value = look === 'clean' || look === 'soft' ? 2 : 1; $('#sg').onchange(); }      /* the quiet look gets the planet as it is */
-  if (parent !== self) parent.postMessage({ clean, soft, who, split, view: VIEW }, '*'); paintView();
+  if (parent !== self) parent.postMessage({ clean, soft, who, split, view: VIEW, short: SHORT }, '*'); paintView();
   const b = ver === 'b', c = ver === 'c', host = $('#shelves'); BALANCE = HAS[who]; if (who === 'guest' || who === 'new') booked = false;
   document.body.classList.toggle('is-guest', who === 'guest'); document.body.classList.toggle('is-trip', booked); here('');
   FlyMenu.paint(who, BALANCE);
@@ -1200,6 +1210,7 @@ $('.demo').addEventListener('change', e => {
 });
 $$('.mnu').forEach(b => { b.onclick = () => { const m_ = FlyMenu.el; m_.showModal(); m_.scrollTop = 0; b.setAttribute('aria-expanded', true); m_.addEventListener('close', () => b.setAttribute('aria-expanded', false), { once: true }); }; });
 $('#sp').onchange = e => { e.stopPropagation(); ptsWay = e.target.value; try { sessionStorage.setItem('flyall-pts', ptsWay); } catch { } show(); };
+$('#sk').value = SHORT ? 'short' : ''; $('#sk').onchange = e => { e.stopPropagation(); setShort(e.target.value === 'short'); scrollTo({ top: 0 }); };
 $('#sn').onchange = e => { e.stopPropagation(); setView(e.target.value); scrollTo({ top: 0 }); };
 $('#so').onchange = e => { e.stopPropagation(); FlySol.way = e.target.value; show(); scrollTo({ top: 0 }); };
 $('#dm').onclick = e => e.currentTarget.setAttribute('aria-expanded', $('.demo').classList.toggle('open'));
@@ -1309,7 +1320,7 @@ const react = () => {                                   /* the world answers: pr
   touched = false; woke = 0; y0 = scrollY; panel(); base = rest(); sway = 0; flyTo(base, 1500, () => { sway = performance.now(); panel(); });
 };
 const endSt = then => {
-  if (S.a && !S.b && !(fl() && FL.one)) S.a = null; if (S.open === 'who') (fl() ? FL : S).set = true; const end = () => { st.close(); st.classList.remove('bye'); if (then) then(); else if (solo()) { drawRow(); if (O.hidden && (!tab || tab === PACKS || tab === 'fly')) { drawSearch(); const el = $$(`#widget [data-f=${S.open || 'go'}]`).find(x => x.offsetParent); if (el) el.focus({ preventScroll: true }); } } else if (dirty) react(); }; if (still) { end(); return; } st.classList.add('bye'); setTimeout(end, 220); };
+  if (S.a && !S.b && !(fl() && FL.one)) S.a = null; if (S.open === 'who') (fl() ? FL : S).set = true; const end = () => { st.close(); st.classList.remove('bye'); if (then) then(); else if (solo()) { drawRow(); if (O.hidden && (!tab || tab === PACKS || tab === 'fly')) { drawSearch(); const el = $$(`#widget [data-f=${S.open || 'go'}]`).find(x => x.offsetParent) || (SHORT && $('#widget .one button')); if (el) el.focus({ preventScroll: true }); } } else if (dirty) react(); }; if (still) { end(); return; } st.classList.add('bye'); setTimeout(end, 220); };
 st.addEventListener('click', e => {
   if (e.target === st || e.target === stIn) { endSt(); return; } const b = e.target.closest('[data-s]'); if (!b || b.disabled) return; const s = b.dataset.s, k = b.dataset.k;
   if (pk() && /^(pk-|go$|clear$)/.test(s)) {
@@ -1411,7 +1422,7 @@ drawSearch(); fromHash(); hint();
 { const g = new URLSearchParams(location.search).get('go'); if (g && /^(home|hotels|ask|deals|dream|points|earn)$/.test(g)) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => go(g, true), 350); } }      /* sent here from the menu of another page */
 /* --- the buttons beside the phone switch the segment (Mor, 20.12.2026). No popup on the way in: plain cards, full-screen stories and a popup with Sol were all tried that day and all dropped --- */
 addEventListener('message', e => {
-  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
+  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (typeof e.data.short === 'boolean') { setShort(e.data.short); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
   if (!e.data.seg) return; const w = e.data.seg, sw = $('#sw');
   if (sw.value !== w) { sw.value = w; sw.dispatchEvent(new Event('change', { bubbles: true })); }
   scrollTo({ top: 0 });
@@ -1456,11 +1467,11 @@ function stayRec(p, url) {
 function openStay(r) {
   const p = PLACES.find(x => x.t === r.to) || PLACES[0], q = new URLSearchParams({ city: p.t, country: p.c, adults: 2, children: 0, img: p.i, pos: p.p || '', x: bill(p).rate, ...r.q }); location.href = `hotels.html?${q}${location.hash}`;
 }
-function addRecent(r) { let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {} mine = [r, ...mine.filter(x => x.t !== r.t)].slice(0, 4); try { sessionStorage.flyRecent = JSON.stringify(mine); } catch (e) {} drawRecent(); }
+function addRecent(r) { if (who === 'guest') return; /* a guest is not signed in, so there is nothing to go on from (Mor, 22.12.2026) */ let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {} mine = [r, ...mine.filter(x => x.t !== r.t)].slice(0, 4); try { sessionStorage.flyRecent = JSON.stringify(mine); } catch (e) {} drawRecent(); }
 /* Mor, 22.12.2026: the small chips felt tiny next to the rest of the page. Now "continue where you left off" cards, as KAYAK, Booking and Expedia do: a photo, what was searched, the price now and what changed, and one button to pick it up again */
 function drawRecent() {
   const box = document.querySelector('.recent'); if (!box) return; let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {}
-  const all = [...mine, ...(who === 'new' || who === 'guest' && document.body.classList.contains('is-split') ? [] : recent0())].filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).slice(0, 4); box.hidden = !all.length; if (!all.length) return;
+  const all = who === 'guest' ? [] : [...mine, ...(who === 'new' ? [] : recent0())].filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).slice(0, 4); box.hidden = !all.length; if (!all.length) return;
   all.forEach(r => { if (!r.i) { const pl = PLACES.find(p => r.t.endsWith(p.t)); if (pl) r.i = pl.i; } });
   const KIND = { stay: 'מלון', fly: 'טיסה', pack: 'חבילת חוויה' };
   const ICO = { stay: '<path d="M3 19v-8m0 4h18m0 4v-6a3 3 0 0 0-3-3h-8v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/>', fly: '<path d="M10.5 13.5 4 12l-1 1 6 3 3 6 1-1-1.5-6.5L17 9.5c1.3-1.3 2-3 1.5-4-1-.5-2.7.2-4 1.5z"/>', pack: '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM10 6v12"/>' };
