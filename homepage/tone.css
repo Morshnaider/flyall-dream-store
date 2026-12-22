@@ -32,11 +32,13 @@
 /* a calm landscape behind the opening: view-options.html, or ?view=1..3 (Mor, 22.12.2026). It fades out before the deals, and one view melts slowly into the next */
 .scene{position:absolute;inset:0 0 -30px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:60% 0;opacity:0;transition:opacity 1.2s ease}.scene img.on{opacity:1}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
 .scene::after{content:"";position:absolute;inset:0;z-index:1}
 .is-fan .scene{display:none}
 [data-view] #widget .search{box-shadow:0 16px 40px rgba(12,24,70,.2)}
 [data-view] #widget .fld,[data-view] .search .wish{border-color:#D3DAEE}
 [data-view="1"] .scene::after{background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.1) 60%)}
+[data-view="1"] .scene:has(canvas)::after{background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.06) 40%)}
 [data-view="2"] .scene::after{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.5) 45%,rgba(255,255,255,.2))}
 [data-view="3"] .scene::after{background:linear-gradient(rgba(7,20,62,.6),rgba(7,20,62,.42) 45%,rgba(7,20,62,.1))}
 :is([data-view="1"],[data-view="2"]) .glance svg{stroke:var(--ink)}

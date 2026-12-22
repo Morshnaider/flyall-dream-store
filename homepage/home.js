@@ -140,16 +140,18 @@ const arc = $('.arc');
 arc.insertAdjacentHTML('beforeend', DEALS.map(d => `<a class="deal ${d.c}" href="${d.h}" ${d.hot ? 'aria-label="בעל הבית השתגע, מבצע השבוע: סנטוריני בחצי מחיר"' : d.fan || d.to || d.white ? '' : 'target="_blank" rel="noopener"'}${d.to ? ` data-to="${d.to}"` : ''} draggable="false"><img src="${d.i.includes('/') ? d.i : UP + d.i}" alt="" draggable="false">${d.day ? `<span class="week day">${d.day}</span>` : ''}${d.hot ? '<span class="week">מבצע השבוע</span><strong class="mad">בעל הבית<br>השתגע</strong>' : ''}<div>${d.only ? ONLY.replace('<span class="only"', `<span class="only" role="button" tabindex="0" data-why="${d.only}"`) : ''}<h3>${d.t}</h3>${d.hot ? '<p class="dates"></p><p class="cost"><strong></strong><span>לאדם ללילה,<br>במקום <s></s></span></p><p class="in-pts"></p>' : `<p>${d.p}</p>`}<span class="go">${d.gg ? `<span class="to-m">${d.go}</span><span class="to-g">${d.gg}</span>` : d.go}<svg class="i"><use href="#arr"/></svg></span>${d.hot ? '<span class="left">נשארו <b role="timer" aria-live="off"></b></span>' : ''}</div></a>`).join(''));
 { const td = $('.deal.today', arc); if (td) { $('.week', td).innerHTML = '<i></i>רק היום · 24 שעות'; $('.go', td).insertAdjacentHTML('beforebegin', '<p class="td-left">נגמר בעוד <b dir="ltr"></b></p>'); const b = $('.td-left b', td), tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s_ = Math.max(0, Math.round((m - d) / 1000)); b.textContent = [Math.floor(s_ / 3600), Math.floor(s_ % 3600 / 60), s_ % 60].map(v => String(v).padStart(2, '0')).join(':'); }; tick(); setInterval(tick, 1000); } }
 const cards = $$('.deal', arc), N = cards.length; let pos = 0, moved = false, x0 = null, p0 = 0;
-/* options for a calm landscape behind the opening (view-options.html, ?view=1..3): 1 is one view for everyone, 2 and 3 follow the deal in the middle of the deck. A deal with no place of its own gets the calm sea (Mor, 22.12.2026) */
-const VIEW = (/[?&]view=([1-3])/.exec(location.search) || [])[1];
+/* options for a calm landscape behind the opening (view-options.html, ?view=1..11): 1 and 4 to 9 are one view for everyone, 2 and 3 follow the deal in the middle of the deck, which moves on by itself until it is touched, 10 and 11 are one landscape that moves like a film (living.js). A deal with no place of its own gets the calm sea (Mor, 22.12.2026) */
+const VIEW = (/[?&]view=(1[01]|[1-9])/.exec(location.search) || [])[1];
 const SCENES = { today: ['athens', '62% 0%', 1.45], crazy: ['santorini', '22% 50%'], wed: ['phuket', '50% 40%'], night: ['newyork', '50% 50%'] }, SEA = ['crete', '58% 50%'];
+/* the still views: photo, place, and the look they wear (1 dark text on a light veil, 3 white text on a night veil) */
+const STILLS = { 1: [SEA, 1], 4: [['krabi', '50% 40%'], 3], 5: [['santorini', '34% 50%'], 1], 6: [['zanzibar', '80% 50%'], 1], 7: [['bali', '30% 60%'], 3], 8: [['paris', '12% 50%'], 3], 9: [['budapest', '50% 50%'], 3], 10: [['santorini', '38% 50%', 1, 1], 1], 11: [['phuket', '40% 50%', 1, 1], 3] }, LAND = STILLS[VIEW];
 const scene = (() => {
   if (!VIEW) return () => {};
-  document.documentElement.dataset.view = VIEW; const box = document.createElement('div'); box.className = 'scene'; box.setAttribute('aria-hidden', 'true'); $('.top').prepend(box); let now = '';
+  document.documentElement.dataset.view = LAND ? LAND[1] : VIEW; const box = document.createElement('div'); box.className = 'scene'; box.setAttribute('aria-hidden', 'true'); $('.top').prepend(box); let now = '';
   return k => {
-    const d = DEALS[k], [f, at, big = 1] = VIEW === '1' ? SEA : SCENES[d.c.split(' ')[1]] || (/כריסמס/.test(d.t) ? ['prague-xmas', '50% 40%'] : /תאילנד/.test(d.t) ? ['krabi', '50% 30%'] : SEA);
+    const d = DEALS[k], [f, at, big = 1, moves] = LAND ? LAND[0] : SCENES[d.c.split(' ')[1]] || (/כריסמס/.test(d.t) ? ['prague-xmas', '50% 40%'] : /תאילנד/.test(d.t) ? ['krabi', '50% 30%'] : SEA);
     if (f === now) return; now = f; const i = new Image(); i.alt = ''; i.style.objectPosition = at; i.style.scale = innerWidth < 700 ? big : 1;
-    i.onload = () => { if (now !== f) return; box.append(i); requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add('on'))); setTimeout(() => { while (box.children.length > 1 && box.lastElementChild === i) box.firstElementChild.remove(); }, 1500); };
+    i.onload = () => { if (now !== f) return; box.append(i); if (moves && !still) living(box, i, f, at.split(' ').map(x => parseFloat(x) / 100)); requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add('on'))); setTimeout(() => { while (box.children.length > 1 && box.lastElementChild === i) box.firstElementChild.remove(); }, 1500); };
     i.src = `photos/${f}.jpg`;
   };
 })();
@@ -165,6 +167,7 @@ const lay = p => { dotAt(p); if (x0 === null) scene(((Math.round(p) % N) + N) % 
 function dotAt(p) { const k = ((Math.round(p) % N) + N) % N; document.querySelectorAll('.pager .dots b').forEach((b, i) => b.classList.toggle('on', i === k)); }
 { const pg = document.createElement('div'); pg.className = 'pager'; pg.innerHTML = `<i class="dots" aria-hidden="true">${cards.map(() => '<b></b>').join('')}</i>`; pg.prepend($('.nav.p', arc)); pg.append($('.nav.n', arc)); arc.append(pg); }
 const step = k => { pos = Math.round(pos + k); lay(pos); };
+if (VIEW && !LAND && !still && !/[?&]auto=0/.test(location.search)) { const go = setInterval(() => { if (!document.hidden && scrollY < innerHeight / 2) step(1); }, 5000); arc.addEventListener('pointerdown', () => clearInterval(go)); arc.addEventListener('focusin', () => clearInterval(go)); }
 $('.nav.p').onclick = () => step(-1); $('.nav.n').onclick = () => step(1);
 arc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
 arc.addEventListener('pointerdown', e => { if (e.target.closest('.nav')) return; x0 = e.clientX; p0 = pos; moved = false; });
