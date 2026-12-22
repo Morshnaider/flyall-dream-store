@@ -1,28 +1,9 @@
 /* Mor, 22.12.2026: the flights form as on the live site, the personal strip at the top, recent searches, and a sale apart from a 24-hour campaign */
 
-/* --- flights --- */
-#widget .search.fly{gap:12px}
-.ff{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ff .fld{min-width:0;cursor:pointer}
-.ff-from,.ff-to,.ff-who,.ff-checks,.ff-go{grid-column:1/-1}
-.ff .fld input,.ff .fld select{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink);font:inherit;outline-offset:-4px;-webkit-appearance:none;appearance:none}
-.ff .fld input::placeholder{color:var(--muted)}
-.ff-d{position:relative}.ff-d span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.ff .ff-d input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.ff-d input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;cursor:pointer}
-.ff-d:focus-within{border-color:var(--ds-blue)}
-.ff-d[hidden]{display:none}
-.ff-sel{justify-content:space-between}.ff-sel::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid var(--ds-blue);border-width:0 0 1.6px 1.6px;transform:rotate(-45deg);flex:none}
-.ff-checks{display:flex;flex-wrap:wrap;gap:8px 18px;padding:2px 4px;font:400 14px/1.2 var(--pf);color:var(--ink)}
-.ff-checks label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}.ff-checks input{width:18px;height:18px;margin:0;accent-color:var(--ds-blue)}
-.ff-go{width:100%;margin-top:2px}
-.ff-sol{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px 10px 10px;border:0;border-radius:18px;background:linear-gradient(100deg,#EEF3FD,#F6EEFE 55%,#FDEEFA);color:var(--ink);text-align:right;cursor:pointer;font:400 14px/1.3 var(--pf)}
-.ff-sol img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}.ff-sol span{flex:1}.ff-sol b{display:block;font-weight:600;background:linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ff-sol .i{width:18px;height:18px;flex:none;color:var(--ds-blue)}
-@media (min-width:1024px){
-  #widget .search.fly{width:860px;padding:22px 22px 18px}
-  .ff{grid-template-columns:repeat(4,1fr)}.ff-from,.ff-to{grid-column:span 1}.ff-who{grid-column:span 2}.ff-checks{grid-column:1/-1}.ff-go{grid-column:2/4}
-  .ff-sol{justify-content:center}.ff-sol span{flex:none}.ff-sol b{display:inline;margin-inline-start:4px}
-}
+/* --- flights: the hotels form, and Air Haifa's row under it --- */
+#widget .f-under:empty{display:none}
+#widget .f-under{margin-top:12px}
+@media (min-width:1024px){ #widget .f-under{max-width:560px;margin:14px auto 0} }
 
 /* --- recent searches --- */
 #deals .recent{margin-top:34px}.recent[hidden]{display:none}
