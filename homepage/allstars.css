@@ -1,0 +1,67 @@
+/* The Allstars banner, option 2 ("the ticket") of allstars/banners.html, as built there (Mor, 22.12.2026). .at is .at here: the homepage has a .at of its own */
+.bx{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:28px;text-decoration:none;font-family:'Ploni',var(--ds-font);color:#fff;-webkit-tap-highlight-color:transparent}
+.bx *{box-sizing:border-box}
+.bx p,.bx h3{margin:0}
+.bx video{display:block;width:100%;height:100%;object-fit:cover}
+.bx__mark{direction:ltr;display:inline-flex;align-items:baseline;gap:7px;font:800 30px/1 'Ploni',sans-serif;letter-spacing:-.015em}
+.bx__mark small{font:600 15px/1 'Ploni',sans-serif;letter-spacing:0;opacity:.8}
+.bx__go{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 32px;border-radius:27px;background:linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4);color:#fff;font:700 18px/1 'Ploni',sans-serif;transition:transform .25s}
+.bx__go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bx:hover .bx__go{transform:translateY(-2px)}
+.bx:focus-visible{outline:3px solid #824AEA;outline-offset:4px}
+
+/* ---------- 2 · the ticket: what you get, as something you want to hold ---------- */
+.b2{color:#0B0F22;text-align:center;padding:32px 18px 22px;background:
+  radial-gradient(70% 45% at 100% 0%,#FBDDF8 0%,transparent 70%),radial-gradient(80% 50% at 0% 100%,#D5E2FF 0%,transparent 70%),#F2EFFC}
+.b2 .bx__mark{font-size:34px}
+.b2 .bx__mark b{font-weight:900;background:linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b2__h{margin-top:14px!important;font:300 29px/1.12 'Ploni',sans-serif;letter-spacing:-.01em}
+.b2__h b{display:block;font-weight:700}
+.b2__o{display:block;margin-top:12px;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:0;color:#4B32B8}
+.b2__deck{position:relative;height:350px;margin:26px auto 24px;width:272px}
+.at{position:absolute;inset:0;filter:drop-shadow(0 18px 26px rgba(47,24,104,.28));transition:transform .8s cubic-bezier(.3,1.15,.45,1),opacity .5s}
+.at.p0{z-index:3;transform:rotate(-3deg)}
+.at.p1{z-index:2;transform:translate(26px,6px) rotate(6deg) scale(.95)}
+.at.p2{z-index:1;transform:translate(-26px,8px) rotate(-10deg) scale(.92)}
+.at.out{z-index:4;transform:translate(-120%,-10px) rotate(-22deg);opacity:0}
+.at__c{height:100%;border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;
+  -webkit-mask:radial-gradient(circle 11px at 0 232px,transparent 10.5px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 232px,transparent 10.5px,#000 11px) 100% 0/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 232px,transparent 10.5px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 232px,transparent 10.5px,#000 11px) 100% 0/51% 100% no-repeat}
+.at__f{position:relative;height:232px;flex:none;background:#0B0F22 center/cover}
+.at__f::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,7,16,.85),transparent 60%)}
+.at__t{position:absolute;z-index:1;inset:auto 18px 16px;text-align:right;color:#fff}
+.at__t b{display:block;font:800 32px/1 'Ploni',sans-serif;letter-spacing:-.02em}
+.at__t span{display:block;margin-top:6px;font:500 16px/1 'Ploni',sans-serif}
+.at__s{flex:1;margin:0 14px;border-top:2px dashed #CFC8E6;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.at__i{display:flex;justify-content:space-around;font:600 15px/1 'Ploni',sans-serif;color:#0B0F22}
+.at__i span{display:flex;align-items:center;gap:6px}
+.at__i svg{width:19px;height:19px;fill:none;stroke:#824AEA;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.at__p{font:500 15px/1 'Ploni',sans-serif;color:#4C5268}
+.at__p b{font-weight:800;font-size:19px;color:#0B0F22}
+.at__t{transition:opacity .4s}.at:not(.p0) .at__t{opacity:0}
+
+@media (min-width:1024px){
+  .bx{border-radius:36px}
+  .bx__mark{font-size:44px}.bx__mark small{font-size:20px}
+  .bx__go{height:58px;font-size:19px;width:auto}
+  .b2{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:1fr auto auto 1fr;column-gap:20px;height:580px;padding:0 72px;text-align:right;justify-items:start}
+  .b2 .bx__mark{grid-area:1/1;align-self:end;font-size:58px}.b2 .bx__mark small{font-size:22px}
+  .b2__h{grid-area:2/1;font-size:46px;margin-top:22px!important}
+  .b2__o{font-size:24px;margin-top:18px}
+  .b2 .bx__go{grid-area:3/1;margin-top:34px}
+  .b2__deck{grid-area:1/2/5/3;align-self:center;justify-self:center;margin:0;width:310px;height:440px}
+  .at__f{height:310px}
+  .at__c{-webkit-mask-image:radial-gradient(circle 13px at 0 310px,transparent 12.5px,#000 13px),radial-gradient(circle 13px at 100% 310px,transparent 12.5px,#000 13px);
+    mask-image:radial-gradient(circle 13px at 0 310px,transparent 12.5px,#000 13px),radial-gradient(circle 13px at 100% 310px,transparent 12.5px,#000 13px)}
+  .at__t b{font-size:38px}
+  .at.p1{transform:translate(110px,14px) rotate(10deg) scale(.92)}
+  .at.p2{transform:translate(-110px,16px) rotate(-13deg) scale(.9)}
+}
+@media (prefers-reduced-motion:reduce){.at{transition:none}}
+
+/* in this page: inside the gutters, like the other cards; the card-holders' mark in ink, on a light ground */
+#dream .bx{margin:0 var(--gutter)}
+.is-guest .bx .only{margin:16px auto 0;background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(58,26,124,.12)}
+.is-guest .bx .only::before{background:linear-gradient(100deg,#1B5ECE,#824AEA 50%,#F63DE4)}
+@media (min-width:1024px){.is-guest .bx .only{display:flex;margin:20px 0 0;font-size:14px}}
+.b2__h .only b{display:inline}

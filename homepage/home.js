@@ -244,26 +244,22 @@ const drawLess = () => {
   $('.p-off').innerHTML = `יש לך <b>${ils(Math.floor(BALANCE * (thu ? NIGHT : 1)))} הנחה</b> מהנקודות${thu ? ', עד חצות' : ''}`;
 };
 
-/* --- Dream Store banner, as built --- */
-const FILMS = [
-  ['0_Concert_Crowd_720x1280', ['celine-dion'], 'סלין דיון', 'פריז · מאי 2027'],
-  ['0_Football_Soccer_720x1280', ['barcelona', 'real-madrid'], 'אל קלאסיקו', 'מדריד · מאי 2027'],
-  ['0_Festival_Music_Festival_720x1280', ['tomorrowland'], 'Tomorrowland', 'בלגיה · יולי 2027'],
-];
-$('.dx__film').innerHTML = FILMS.map(f => `<video muted loop playsinline preload="none" poster="${DS}posters/${f[0]}.jpg" data-src="../POV%20Videos/${f[0]}.mp4"></video>`).join('');
-$('.dx__bars').innerHTML = FILMS.map(() => '<i><b></b></i>').join('');
-$('.dx__nows').innerHTML = FILMS.map(f => `<p class="dx__now"><span class="dx__lg">${f[1].map(l => `<img src="${DS}logos/${l}.png" alt="">`).join('')}</span><b>${f[2]}</b><small>${f[3]}</small></p>`).join('');
-const vs = $$('.dx video'), bars = $$('.dx__bars i'), nows = $$('.dx__now'); let fi = 0, seen = false;
-const film = k => {
-  fi = k;
-  vs.forEach((v, j) => { v.classList.toggle('on', j === k); if (j !== k) v.pause(); });
-  bars.forEach((b, j) => { b.classList.remove('on'); b.classList.toggle('done', j < k); }); void arc.offsetWidth; bars[k].classList.add('on');
-  nows.forEach((p, j) => p.classList.toggle('on', j === k));
-  if (seen && !still) { const v = vs[k]; if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
-};
-film(0);
-if (!still) setInterval(() => { if (seen) film((fi + 1) % vs.length); }, 5000);
-const eye = new IntersectionObserver(es => { seen = es[0].isIntersecting; seen ? film(fi) : vs[fi].pause(); }, { threshold: .2 }); eye.observe($('.dx'));
+/* --- the Allstars banner: a deck of three packages, option 2 of allstars/banners.html (Mor, 22.12.2026) --- */
+{
+  const L = [
+    ['0_Concert_Crowd_720x1280', 'סלין דיון', 'פריז · מאי 2027', '5,700'],
+    ['0_Football_Soccer_720x1280', 'אל קלאסיקו', 'מדריד · מאי 2027', '6,200'],
+    ['0_Atmosphere_Vibrant_720x1280', 'Tomorrowland', 'בלגיה · יולי 2027', '6,100'],
+  ];
+  const I = [['כרטיס', '<path d="M4 7h16v3.5a1.8 1.8 0 0 0 0 3.5V17H4v-3a1.8 1.8 0 0 0 0-3.5z"/><path d="M14 7.5v9" stroke-dasharray="1.5 2.5"/>'], ['טיסה', '<path d="M21 3 3 10.5l6.5 3L12.5 20z"/><path d="M21 3 9.5 13.5"/>'], ['מלון', '<path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="11.5" r="1.8"/>']];
+  const inc = `<div class="at__i">${I.map(x => `<span><svg viewBox="0 0 24 24" aria-hidden="true">${x[1]}</svg>${x[0]}</span>`).join('')}</div>`;
+  $('.b2__deck').innerHTML = L.map((x, k) => `<div class="at p${k}"><div class="at__c"><div class="at__f"><video muted loop playsinline preload="none" poster="${DS}posters/${x[0]}.jpg" src="../POV%20Videos/${x[0]}.mp4"></video><p class="at__t"><b>${x[1]}</b><span>${x[2]}</span></p></div><div class="at__s">${inc}<p class="at__p">החל מ־<b>${x[3]}</b> כסף FlyAll / ₪</p></div></div></div>`).join('');
+  const at = $$('.b2__deck .at'); let i = 0, timer = 0, on = false;
+  const lay = () => at.forEach((t, k) => { const p = (k - i + 3) % 3, v = $('video', t); t.className = `at p${p}`; if (p === 0 && on && !still) v.play().catch(() => {}); else v.pause(); });
+  /* the front ticket is pulled away, and comes back at the end of the deck. Runs only in view */
+  const turn = () => { at[i].classList.add('out'); setTimeout(() => { i = (i + 1) % 3; lay(); }, 380); };
+  new IntersectionObserver(([x]) => { clearInterval(timer); on = x.isIntersecting; lay(); if (on && !still) timer = setInterval(turn, 3800); }, { threshold: .3 }).observe($('.bx'));
+}
 
 /* --- before the flight --- */
 /* the same demo order as in my.js. Once its date has passed, both pages count from 16.12.2026 */
