@@ -32,11 +32,11 @@ const TASTE = [
 let world_ = 0, loud = false, tstT = 0, nameT = 0, nameK = 0, tstEye = null; const tune = new Audio(); tune.loop = true; tune.preload = 'none';
 const taste = () => `<div class="tst"><div class="tst-film" aria-hidden="true">${TASTE.map(x => `<video muted loop playsinline preload="none" poster="${DS + x[2]}" data-src="../POV%20Videos/${x[1]}.mp4" style="object-position:${x[6]}"></video>`).join('')}</div>
     <div class="tst-top"><div class="tst-kinds" role="group" aria-label="איזו חוויה">${TASTE.map((x, k) => `<button type="button" data-w="${k}">${x[0]}</button>`).join('')}</div><button type="button" class="tst-snd" aria-label="מוזיקה"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
-    <div class="tst-in"><h2></h2><button type="button" class="tst-go"><span><b dir="ltr">Dream Store</b><small>לכל החוויות</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div></div>`;
+    <div class="tst-in"><h2></h2><button type="button" class="tst-go"><span><b dir="ltr">Allstars</b><small>לכל החוויות</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div></div>`;
 const tSound = on => { loud = on; const b = $('.tst-snd'); if (b) b.setAttribute('aria-pressed', on); if (!on) { tune.pause(); return; } if (tune.dataset.w !== String(world_)) { tune.src = TASTE[world_][3]; tune.dataset.w = world_; } tune.volume = .7; tune.play().catch(() => tSound(false)); };
 /* the headline is the events themselves, as on the Dream Store's own page: the logo, the name, where and when, one at a time, fading into the next
    (Mor, 20.12.2026: names instead of a sentence; chips were odd, "like here, where it changes") */
-const tName = (h, x) => { clearInterval(nameT); nameK = 0; h.innerHTML = `<span class="fa-sr">${x[0]} בדרים סטור</span><span class="tst-nows">${x[7].map(([n_, w_, l_], i) => `<span class="tst-now${i ? '' : ' on'}"${i ? ' aria-hidden="true"' : ''}>${l_.length ? `<span class="tst-lg">${l_.map(l => `<img src="${DS}logos/${l}.png" alt="">`).join('')}</span>` : ''}<b dir="auto">${n_}</b><small>${w_}</small></span>`).join('')}</span>`;
+const tName = (h, x) => { clearInterval(nameT); nameK = 0; h.innerHTML = `<span class="fa-sr">${x[0]} ב־Allstars</span><span class="tst-nows">${x[7].map(([n_, w_, l_], i) => `<span class="tst-now${i ? '' : ' on'}"${i ? ' aria-hidden="true"' : ''}>${l_.length ? `<span class="tst-lg">${l_.map(l => `<img src="${DS}logos/${l}.png" alt="">`).join('')}</span>` : ''}<b dir="auto">${n_}</b><small>${w_}</small></span>`).join('')}</span>`;
   const all = $$('.tst-now', h); if (still || all.length < 2) return; nameT = setInterval(() => { if (!h.isConnected) { clearInterval(nameT); return; } all[nameK].classList.remove('on'); all[nameK].setAttribute('aria-hidden', 'true'); nameK = (nameK + 1) % all.length; all[nameK].classList.add('on'); all[nameK].removeAttribute('aria-hidden'); }, 2600); };
 const tShow = (k, mine) => {                            /* the next world comes by itself until the person picks one, or turns the music on */
   const t = $('.tst'); if (!t) return; world_ = k; clearTimeout(tstT); const x = TASTE[k];
@@ -47,9 +47,9 @@ const tShow = (k, mine) => {                            /* the next world comes 
 const tStop = () => { clearTimeout(tstT); tSound(false); if (tstEye) { tstEye.disconnect(); tstEye = null; } };
 const tStart = () => { tstEye = new IntersectionObserver(es => { if (es[0].isIntersecting) tShow(world_); else { clearTimeout(tstT); $$('.tst video').forEach(v => v.pause()); if (loud) tSound(false); } }, { threshold: .25 }); tstEye.observe($('.tst')); };
 const tEnter = async () => {                            /* the card's own film grows over the screen, the name comes up, and the store is there */
-  const to = toDream('../pov-reels-v2.html'); clearTimeout(tstT); if (still) { location.href = to; return; }
+  const to = toDream('../allstars/pov-reels-v2.html'); clearTimeout(tstT); if (still) { location.href = to; return; }
   const t = $('.tst'), r = t.getBoundingClientRect(), v = $('video.on', t), big = document.createElement('div'), f = document.createElement('video'); big.className = 'tst-big'; Object.assign(f, { muted: true, loop: true, playsInline: true, poster: v.poster, src: v.src || v.dataset.src }); f.style.objectPosition = v.style.objectPosition; f.currentTime = v.currentTime;
-  big.innerHTML = '<p class="dx__mark" dir="ltr">Dream Store</p>'; big.prepend(f); document.body.append(big); f.play().catch(() => {}); const from = `inset(${Math.max(0, r.top)}px ${innerWidth - r.right}px ${Math.max(0, innerHeight - r.bottom)}px ${r.left}px round 24px)`;
+  big.innerHTML = '<p class="dx__mark" dir="ltr">Allstars</p>'; big.prepend(f); document.body.append(big); f.play().catch(() => {}); const from = `inset(${Math.max(0, r.top)}px ${innerWidth - r.right}px ${Math.max(0, innerHeight - r.bottom)}px ${r.left}px round 24px)`;
   $('p', big).animate([{ opacity: 0, transform: 'scale(.86)' }, { opacity: 0, transform: 'scale(.86)', offset: .3 }, { opacity: 1, transform: 'none' }], { duration: 1300, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
   await big.animate([{ clipPath: from }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 850, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' }).finished; await new Promise(d => setTimeout(d, 1100));
   const v0 = tune.volume, t0 = performance.now(), down = () => { const k = Math.min(1, (performance.now() - t0) / 420); if (loud) tune.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(down); }; down();
@@ -132,7 +132,7 @@ const DEALS = [
   { c: 'photo', i: 'christmas_800x560_ab392a08dc.png', t: 'שווקי הכריסמס', p: 'טיסות ליעדי כריסמס עד 499$. לקוחות הכרטיס נהנים מרכישה בנקודות', go: 'לרכישת טיסה', h: 'https://flyall.club/Christmas_2026' },
   { c: 'cut', i: 'thailand_800x560_1f3bdc8a35.png', t: 'תאילנד פי 1.5', p: 'הנקודות שלכם שוות פי 1.5 בחופשה הקרובה בתאילנד', go: 'לפרטים נוספים', h: 'https://flyall.co.il/thailand', only: 'הנקודות שוות פי 1.5 בחופשה בתאילנד.', gg: 'להנפקת הכרטיס' },
   { c: 'cut whole', i: 'photos/airhaifa.webp', t: 'טסים עם אייר חיפה', p: 'רוכשים בנקודות קרדיט לטיסות', go: 'למימוש הנקודות', h: 'https://flyall.co.il/air-haifa', only: 'הנקודות הופכות לקרדיט לטיסות של אייר חיפה.', gg: 'להנפיק כרטיס ולטוס' },
-  { c: 'photo', i: 'experiences_800x560_b94460b77d.png', t: 'חבילות חוויה', p: 'הופעות, אירועי ספורט, סקי ועוד חוויות בלתי נשכחות', go: 'לכל חבילות החוויה', h: '../pov-all-v2.html' },
+  { c: 'photo', i: 'experiences_800x560_b94460b77d.png', t: 'חבילות חוויה', p: 'הופעות, אירועי ספורט, סקי ועוד חוויות בלתי נשכחות', go: 'לכל חבילות החוויה', h: '../allstars/pov-all-v2.html' },
 ];
 /* what only the card can do, from the deck (Mor, 21.12.2026): a guest sees it is the card's, a member sees nothing (thin.css, .only) */
 const ONLY = '<span class="only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></span>';
@@ -1098,7 +1098,7 @@ const mn = FlyMenu.el;      /* menu.js */
 const here = id => $$('.fa-dh__end a').forEach(a => a.dataset.go === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 /* the Dream Store is the team's own prototype, next door: it opens as the same customer with the same points, and its logo leads back here as it was left */
 const toDream = x => {
-  const u = new URL(typeof x === 'number' ? `../pov-all-v2.html#e=${x}` : x, location.href); u.searchParams.set('who', who === 'guest' ? 'guest' : 'user');
+  const u = new URL(typeof x === 'number' ? `../allstars/pov-all-v2.html#e=${x}` : x, location.href); u.searchParams.set('who', who === 'guest' ? 'guest' : 'user');
   try { sessionStorage.setItem('flyall-left', BALANCE); sessionStorage.setItem('flyall-home', location.hash); } catch { } return u.href;
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href*="/pov-"]'); if (a) a.href = toDream(a.href); }, true);
@@ -1121,9 +1121,9 @@ const go = (id, now) => {
 };
 
 /* --- which shelves, in which order: the whole personalization layer is this table --- */
-const MEMBER = ['deals', 'why', 'dream', 'sol', 'extras', 'solband', 'faq'];      /* Dream Store before "בואו לראות איך זה שם" (Mor, 21.12.2026) */
+const MEMBER = ['deals', 'dream', 'sol', 'why', 'extras', 'solband', 'faq'];      /* Allstars before "בואו לראות איך זה שם" (Mor, 21.12.2026), "זול יותר מ־Booking" after it (Mor, 22.12.2026) */
 const ORDER = {
-  guest: ['deals', 'card', 'why', 'dream', 'sol', 'extras', 'solband', 'faq'],
+  guest: ['deals', 'card', 'dream', 'sol', 'why', 'extras', 'solband', 'faq'],
   new: MEMBER, member: MEMBER, trip: ['deals', 'trip', ...MEMBER.filter(x => x !== 'deals')],      /* someone who has bought: the trip comes right after the deals, on every version (Mor, 17.12.2026), and the rest as for everyone: the extras near the end, then Sol (Mor). Never hide the extras */
 };
 const HAS = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200 }, BUYER = { high: 1, plat: 1 };
@@ -1234,7 +1234,7 @@ const PBODY = {
   when: ['מתי?', () => `<div class="st-mo"><button type="button" data-s="pk-m" data-m="" aria-pressed="${!PK.m}">כל החודשים</button>${PMON.map(m => `<button type="button" data-s="pk-m" data-m="${m}" aria-pressed="${PK.m === m}">${monName(m)}</button>`).join('')}</div>`],
   who: BODY.who,
 };
-const goPack = () => { const w = (S.wish || '').trim(); location.href = toDream(`../pov-category-v2.html?c=${PK.k}${w ? `&sol=${encodeURIComponent(w)}` : ''}${PK.e === null ? '' : `#e=${PK.e}`}`); };      /* sol=: the Dream Store does not read it yet */
+const goPack = () => { const w = (S.wish || '').trim(); location.href = toDream(`../allstars/pov-category-v2.html?c=${PK.k}${w ? `&sol=${encodeURIComponent(w)}` : ''}${PK.e === null ? '' : `#e=${PK.e}`}`); };      /* sol=: the Dream Store does not read it yet */
 const drawSt = moved => {                               /* moved: a card opens, not the same one again */
   const L_ = pk() ? PLINE : LINE, B_ = pk() ? PBODY : BODY;
   stIn.innerHTML = Object.entries(L_).map(([k, [t, v]]) => k === S.open ? `<section class="st-card${moved ? ' grow' : ''}" data-c="${k}"><h3 tabindex="-1">${B_[k][0]}</h3>${B_[k][1]()}</section>` : `<button type="button" class="st-line" data-s="edit" data-k="${k}"><span>${t}</span><b>${v()}</b></button>`).join('') + (solo() && !pk() && tab !== 'fly' ? wishLine() : '');
@@ -1385,7 +1385,7 @@ function drawRecent() {
     <span class="rc-ph">${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : `<i class="rc-blank">${ic(r.k)}</i>`}<em class="rc-k">${ic(r.k)}${KIND[r.k]}</em>${r.d ? `<em class="rc-d">↓ ${r.d}</em>` : ''}</span>
     <span class="rc-tx"><b>${r.t}</b><small>${r.s || 'עוד בלי תאריכים'}</small>${r.p ? `<span class="rc-p${r.hot ? ' hot' : ''}">${r.p}</span>` : ''}<span class="rc-go">להמשיך לחפש<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span></button>`).join('')}</div>`;
   box.onclick = e => { const b = e.target.closest('.rc'); if (!b) return; const r = all[b.dataset.r];
-    if (r.k === 'stay') toStay(PLACES.find(p => p.t === r.to) || PLACES[0]); else if (r.k === 'fly') window.open(AIR, '_blank', 'noopener'); else location.href = toDream('../pov-all-v2.html'); };
+    if (r.k === 'stay') toStay(PLACES.find(p => p.t === r.to) || PLACES[0]); else if (r.k === 'fly') window.open(AIR, '_blank', 'noopener'); else location.href = toDream('../allstars/pov-all-v2.html'); };
 }
 drawMe();
 

@@ -19,8 +19,8 @@
   const part = (t, of) => `<nav aria-label="${t}"><h2>${t}</h2>${of.map(row).join('')}</nav>`;
   const mn = document.createElement('dialog'); mn.className = 'mn'; mn.setAttribute('aria-label', 'תפריט');
   mn.innerHTML = `<div class="mn_"><div class="mn-who"><a class="mn-acc"><i class="mn-av"></i><span><b></b><small></small></span></a><button class="mn-x" type="button" aria-label="סגירת התפריט">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>`
-    + part('מה מזמינים', [['bed', 'מלונות', 'href="#hotels" data-go="hotels"'], ['fly', 'טיסות', 'href="#flights" data-go="flights"'], ['tick', 'חבילות חוויה', 'href="../pov-all-v2.html"'], ['car', 'השכרת רכב', 'href="#car" data-demo', '<em>חדש</em>']])
-    + part('המועדון', [['coin', 'הנקודות שלי', 'href="#points" data-go="points"'], ['star', 'החלומות', 'href="../pov-reels-v2.html"'], ['card', 'איך צוברים', 'href="#faq" data-go="earn"']])
+    + part('מה מזמינים', [['bed', 'מלונות', 'href="#hotels" data-go="hotels"'], ['fly', 'טיסות', 'href="#flights" data-go="flights"'], ['tick', 'חבילות חוויה', 'href="../allstars/pov-all-v2.html"'], ['car', 'השכרת רכב', 'href="#car" data-demo', '<em>חדש</em>']])
+    + part('המועדון', [['coin', 'הנקודות שלי', 'href="#points" data-go="points"'], ['star', 'החלומות', 'href="../allstars/pov-reels-v2.html"'], ['card', 'איך צוברים', 'href="#faq" data-go="earn"']])
     + part('עוד', [['tag', 'כל המבצעים', 'href="#deals" data-go="deals"'], ['bag', 'ההזמנות שלי', 'href="my.html" class="mine"'], ['help', 'שירות לקוחות', 'href="#help" data-demo']])
     + '</div>';
   document.body.append(mn);
