@@ -58,8 +58,15 @@
 .st .st-next{flex:none;width:100%;height:48px;margin-top:10px;border:1.5px solid var(--ds-blue);border-radius:24px;background:#fff;color:var(--ds-blue);font-size:16px;font-weight:700}
 .st .st-sol:focus-within{box-shadow:0 0 0 2px var(--ds-purple),0 10px 30px rgba(58,26,124,.16)}
 
-/* one deal is marked, the week's: the others have no frame (Mor, 22.12.2026) */
-.is-thin .deal:not(.crazy){border:0}
+/* the promoted deal, any of them: a thin colour frame and a yellow label. The others have neither (Mor, 22.12.2026) */
+.deal:not(.promo) .week{display:none}
+.is-thin .deal:not(.promo){border:0;overflow:hidden}
+.is-thin .deal.crazy:not(.promo){background:#11121C;box-shadow:0 22px 44px rgba(var(--sh,58,26,124),.26)}
+.is-thin .deal.crazy:not(.promo) img,.is-thin .deal.crazy:not(.promo)::before{inset:0;width:100%;height:100%;border-radius:0}
+.is-thin .deal.promo{overflow:visible;padding:20px 18px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box;box-shadow:0 14px 40px rgba(58,26,124,.14)}
+.is-thin .deal.photo.promo img,.is-thin .deal.photo.promo::before{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:19px}
+.is-thin .deal.cut.promo{background:linear-gradient(200deg,#FFE9F6,#F3EDFF 45%,#E3EDFF) padding-box,linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4) border-box}
+.is-thin .deal .week{height:30px;padding:0 15px;top:-15px;font-size:14px}
 
 /* the search folded into one field */
 #widget .search.short{padding:8px;grid-template-columns:1fr}
@@ -69,3 +76,7 @@
 @media (min-width:1024px){#widget .search.short{width:680px;max-width:100%;border-radius:38px}#widget .search.short:has(.ds-btn){grid-template-columns:1fr auto}.search.short .fld.one{border-radius:30px}.search.short .ds-btn{height:56px;align-self:center}}
 /* a guest's first shelf stands right under the opening: over the end of its landscape, not under it */
 #why{position:relative;z-index:1}
+
+/* under the photo a tinted card looked dull: for a guest it is white with a soft shadow, like the search form and the card's shelf around it (Mor, 22.12.2026) */
+.is-thin.is-guest .trust{background:#fff;box-shadow:0 18px 50px rgba(58,26,124,.12)}
+.is-thin.is-guest .trust ul{border-color:#ECE8F6}

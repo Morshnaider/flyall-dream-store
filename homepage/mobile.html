@@ -22,6 +22,7 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
   .segs{position:fixed;left:24px;top:50%;transform:translateY(-50%);display:grid;gap:8px;width:196px;font-family:Rubik,Arial,sans-serif;direction:rtl}
   .segs-h{margin:0 0 2px;font:700 18px/1.2 Rubik,Arial,sans-serif;color:#040F21}.segs-n{margin:6px 0 0;font:400 13px/1.35 Rubik,Arial,sans-serif;color:#4A5165}
   .segs button{display:grid;gap:3px;padding:10px 12px;border:1px solid rgba(130,74,234,.18);border-radius:16px;background:rgba(255,255,255,.75);text-align:right;cursor:pointer;color:#040F21;font-family:inherit;transition:background .2s,border-color .2s}
+  .segs select{width:100%;height:44px;padding:0 12px;border:1px solid rgba(130,74,234,.18);border-radius:16px;background:#fff;color:#040F21;font:500 15px Rubik,Arial,sans-serif;cursor:pointer}
   .segs button:hover{background:#fff}.segs b{font:700 16px/1.1 Rubik,Arial,sans-serif}.segs small{font:400 13px/1.25 Rubik,Arial,sans-serif;color:#4A5165}
   .segs button[aria-pressed=true]{border-color:#1B5ECE;background:#fff;box-shadow:0 0 0 2px rgba(27,94,206,.25)}
   .phone::after{content:"";position:absolute;inset:0;border:15px solid #040F21;border-radius:51px;pointer-events:none}      /* the round corners are the phone's body lying over a square page. Rounding the page itself left Chrome's white square showing. 15 and 51 go together: the page's square corner has to stay under the body */
@@ -40,6 +41,8 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
   <p class="segs-h" style="margin-top:14px">החיפוש</p>
   <button type="button" data-s="open"><b>פתוח</b><small>כל השדות בעמוד</small></button>
   <button type="button" data-s="short"><b>מכווץ</b><small>שדה אחד, הכול נפתח בלחיצה</small></button>
+  <label class="segs-h" for="promo" style="margin-top:14px">המבצע המקודם</label>
+  <select id="promo"></select>
 </nav>
 <div class="phone"><iframe title="דף הבית של FlyAll במובייל" allow="autoplay"></iframe></div>
 <script>
@@ -48,7 +51,7 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
 const newest = () => fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).then(t => (t.match(/page = '(index\.html\?v=\d+)'/) || [])[1]).catch(() => {});
 if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) newest().then(p => location.replace((p || 'index.html') + (location.hash || '#a-high')));
 {
-  const frame = document.querySelector('iframe'), page = 'index.html?v=1797973821';
+  const frame = document.querySelector('iframe'), page = 'index.html?v=1797974078';
   frame.src = page + (location.hash || '#a-high');
   const fresh = () => newest().then(p => { if (!p || p === page || Date.now() - (sessionStorage.fresh || 0) < 25000) return; sessionStorage.fresh = Date.now(); location.reload(); });      /* at most one reload in 25 seconds, so two servers that disagree cannot make it loop */
   fresh(); setInterval(fresh, 30000); addEventListener('focus', fresh);
@@ -59,9 +62,10 @@ if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) newest().then(
   const segs = [...document.querySelectorAll('.segs [data-w]')], views = [...document.querySelectorAll('.segs [data-v]')];
   views.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ view: b.dataset.v }, '*'));      /* the landscape behind the opening (Mor, 22.12.2026) */
   const forms = [...document.querySelectorAll('.segs [data-s]')]; forms.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ short: b.dataset.s === 'short' }, '*'));      /* the search open, or folded into one field (Mor, 22.12.2026) */
+  const promo = document.querySelector('#promo'); promo.onchange = () => frame.contentWindow.postMessage({ promo: +promo.value }, '*');      /* which deal wears the yellow label and the frame: in the product this is set in Strapi (Mor, 22.12.2026) */
   let lastIn = 'high';      /* only two buttons beside the phone (Mor, 20.12.2026); which signed-in segment is picked in the demo panel inside the page */
   segs.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ seg: b.dataset.w === 'in' ? lastIn : 'guest' }, '*'));
-  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.soft === 'boolean') (e.data.who && e.data.who !== 'guest' && (lastIn = e.data.who), segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'guest') === (e.data.who === 'guest')))), views.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === e.data.view)), forms.forEach(b => b.setAttribute('aria-pressed', (b.dataset.s === 'short') === !!e.data.short)), document.body.classList.toggle('is-clean', !!e.data.clean), document.body.classList.toggle('is-soft', !!e.data.soft); });      /* the desk behind the phone follows the look inside it. The published page sends messages of its own, so only ours counts */
+  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.soft === 'boolean') (e.data.who && e.data.who !== 'guest' && (lastIn = e.data.who), segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'guest') === (e.data.who === 'guest')))), views.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === e.data.view)), e.data.deals && (promo.length || promo.append(...e.data.deals.map((t, i) => new Option(t, i))), promo.value = e.data.promo), forms.forEach(b => b.setAttribute('aria-pressed', (b.dataset.s === 'short') === !!e.data.short)), document.body.classList.toggle('is-clean', !!e.data.clean), document.body.classList.toggle('is-soft', !!e.data.soft); });      /* the desk behind the phone follows the look inside it. The published page sends messages of its own, so only ours counts */
   /* the Dream Store's logo leads to its own old home page: bring the visitor back to this one, as they left it */
   frame.addEventListener('load', () => { try { if (/(dream-store|allstars)\/home\.html$/.test(frame.contentWindow.location.pathname)) frame.contentWindow.location.replace(new URL(page + (sessionStorage.getItem('flyall-home') || '#a-high'), location.href)); } catch { } });
   addEventListener('hashchange', () => { frame.src = page + location.hash; });

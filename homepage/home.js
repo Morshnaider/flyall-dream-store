@@ -145,12 +145,13 @@ $('#widget').addEventListener('click', e => {
 
 /* --- deals: today's live offers on the Dream Store arc --- */
 const DEALS = [
-  /* the 24-hour campaign is always the first deal, with a clock. Only the deal of the week is marked: a frame and a label on top (Mor, 22.12.2026) */
-  { c: 'photo today', i: 'photos/athens.jpg', t: 'אתונה ב־30% הנחה', p: 'כל המלונות באתונה, עד חצות', go: 'לראות מלונות', h: '#', to: 'אתונה' },
-  { c: 'photo crazy', hot: 1, i: 'photos/santorini.jpg', t: 'סנטוריני', go: 'להזמין בחצי מחיר', h: '#' },
+  /* the 24-hour campaign is always the first deal, with a clock.
+     The yellow label and the thin colour frame belong to no deal: they are a setting (in Strapi: "promoted" on or off, and the label's text, `tag`), put on the one deal Mor wants to push, and the deck opens on it (Mor, 22.12.2026) */
+  { c: 'photo today', tag: 'רק היום', i: 'photos/athens.jpg', t: 'אתונה ב־30% הנחה', p: 'כל המלונות באתונה, עד חצות', go: 'לראות מלונות', h: '#', to: 'אתונה' },
+  { c: 'photo crazy', hot: 1, tag: 'מבצע השבוע', i: 'photos/santorini.jpg', t: 'סנטוריני', go: 'להזמין בחצי מחיר', h: '#' },
   /* the deck's other two weekly beats (Mor, 20.12.2026): Wednesday is the suppliers' deal, Thursday is "לילה לבן", points worth more until midnight */
-  { c: 'photo wed', i: 'photos/phuket.jpg', t: 'מבצע רביעי: פוקט', p: 'מחיר מיוחד מהספק: 5 לילות במלון על הים', go: 'לראות מחירים', h: '#', to: 'פוקט' },
-  { c: 'photo night', i: 'photos/newyork.jpg', t: 'לילה לבן', p: 'בכל חמישי עד חצות, הנקודות שוות פי 1.25', go: 'להזכיר לי ביום חמישי', h: '#', white: 1, only: 'בכל חמישי עד חצות, הנקודות שוות פי 1.25 בכל הזמנה.', gg: 'להנפקת הכרטיס' },
+  { c: 'photo wed', tag: 'כל רביעי', i: 'photos/phuket.jpg', t: 'מבצע רביעי: פוקט', p: 'מחיר מיוחד מהספק: 5 לילות במלון על הים', go: 'לראות מחירים', h: '#', to: 'פוקט' },
+  { c: 'photo night', tag: 'כל חמישי', i: 'photos/newyork.jpg', t: 'לילה לבן', p: 'בכל חמישי עד חצות, הנקודות שוות פי 1.25', go: 'להזכיר לי ביום חמישי', h: '#', white: 1, only: 'בכל חמישי עד חצות, הנקודות שוות פי 1.25 בכל הזמנה.', gg: 'להנפקת הכרטיס' },
   { c: 'photo fan-deal', i: 'photos/fashion-show.jpg', t: 'דף האופנה של FlyAll', p: 'שופינג במילאנו, תצוגות והרצאות', go: 'לפתוח את דף האופנה', h: '#fashion', fan: 1 },      /* a tap turns the page into the fashion page (Mor, 18.12.2026) */
   { c: 'photo', i: 'christmas_800x560_ab392a08dc.png', t: 'שווקי הכריסמס', p: 'טיסות ליעדי כריסמס עד 499$. לקוחות הכרטיס נהנים מרכישה בנקודות', go: 'לרכישת טיסה', h: 'https://flyall.club/Christmas_2026' },
   { c: 'cut', i: 'thailand_800x560_1f3bdc8a35.png', t: 'תאילנד פי 1.5', p: 'הנקודות שלכם שוות פי 1.5 בחופשה הקרובה בתאילנד', go: 'לפרטים נוספים', h: 'https://flyall.co.il/thailand', only: 'הנקודות שוות פי 1.5 בחופשה בתאילנד.', gg: 'להנפקת הכרטיס' },
@@ -160,9 +161,9 @@ const DEALS = [
 /* what only the card can do, from the deck (Mor, 21.12.2026): a guest sees it is the card's, a member sees nothing (thin.css, .only) */
 const ONLY = '<span class="only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></span>';
 const arc = $('.arc');
-arc.insertAdjacentHTML('beforeend', DEALS.map(d => `<a class="deal ${d.c}" href="${d.h}" ${d.hot ? 'aria-label="בעל הבית השתגע, מבצע השבוע: סנטוריני בחצי מחיר"' : d.fan || d.to || d.white ? '' : 'target="_blank" rel="noopener"'}${d.to ? ` data-to="${d.to}"` : ''} draggable="false"><img src="${d.i.includes('/') ? d.i : UP + d.i}" alt="" draggable="false">${d.hot ? '<span class="week">מבצע השבוע</span><strong class="mad">בעל הבית<br>השתגע</strong>' : ''}<div>${d.only ? ONLY.replace('<span class="only"', `<span class="only" role="button" tabindex="0" data-why="${d.only}"`) : ''}<h3>${d.t}</h3>${d.hot ? '<p class="dates"></p><p class="cost"><strong></strong><span>לאדם ללילה,<br>במקום <s></s></span></p><p class="in-pts"></p>' : `<p>${d.p}</p>`}<span class="go">${d.gg ? `<span class="to-m">${d.go}</span><span class="to-g">${d.gg}</span>` : d.go}<svg class="i"><use href="#arr"/></svg></span>${d.hot ? '<span class="left">נשארו <b role="timer" aria-live="off"></b></span>' : ''}</div></a>`).join(''));
+arc.insertAdjacentHTML('beforeend', DEALS.map(d => `<a class="deal ${d.c}" href="${d.h}" ${d.hot ? 'aria-label="בעל הבית השתגע: סנטוריני בחצי מחיר"' : d.fan || d.to || d.white ? '' : 'target="_blank" rel="noopener"'}${d.to ? ` data-to="${d.to}"` : ''} draggable="false"><img src="${d.i.includes('/') ? d.i : UP + d.i}" alt="" draggable="false">${d.hot ? '<strong class="mad">בעל הבית<br>השתגע</strong>' : ''}<div>${d.only ? ONLY.replace('<span class="only"', `<span class="only" role="button" tabindex="0" data-why="${d.only}"`) : ''}<h3>${d.t}</h3>${d.hot ? '<p class="dates"></p><p class="cost"><strong></strong><span>לאדם ללילה,<br>במקום <s></s></span></p><p class="in-pts"></p>' : `<p>${d.p}</p>`}<span class="go">${d.gg ? `<span class="to-m">${d.go}</span><span class="to-g">${d.gg}</span>` : d.go}<svg class="i"><use href="#arr"/></svg></span>${d.hot ? '<span class="left">נשארו <b role="timer" aria-live="off"></b></span>' : ''}</div></a>`).join(''));
 { const td = $('.deal.today', arc); if (td) { $('.go', td).insertAdjacentHTML('beforebegin', '<p class="td-left">נגמר בעוד <b dir="ltr"></b></p>'); const b = $('.td-left b', td), tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s_ = Math.max(0, Math.round((m - d) / 1000)); b.textContent = [Math.floor(s_ / 3600), Math.floor(s_ % 3600 / 60), s_ % 60].map(v => String(v).padStart(2, '0')).join(':'); }; tick(); setInterval(tick, 1000); } }
-const cards = $$('.deal', arc), N = cards.length; let pos = 0, moved = false, x0 = null, p0 = 0;
+const cards = $$('.deal', arc), N = cards.length; let PROMO = Math.min(N - 1, +(/[?&]promo=(\d+)/.exec(location.search) || [])[1] || 0), pos = PROMO, moved = false, x0 = null, p0 = 0;
 /* the landscape behind the opening (Mor, 22.12.2026): a still photo of the sun over the sea, and a light landscape that changes with the deal to switch to. The deals move by hand only. The rest are the options it was picked from (view-options.html):
    ?view=5 the sun over the sea, 2 (light) and 3 (dark) follow the deal in the middle of the deck, 0 none, 1 and 4 to 9 still photos, 10 and 11 move like a film (living.js). A deal with no place of its own gets the calm sea */
 let VIEW = (/[?&]view=(1[01]|\d)/.exec(location.search) || [])[1] || (/[?&]tone=/.test(location.search) ? '0' : '5');
@@ -192,6 +193,9 @@ const lay = p => { dotAt(p); if (x0 === null) scene(((Math.round(p) % N) + N) % 
 /* on the phone the arrows and a dot for each deal are one small pill under the cards (Mor, 18.12.2026: two loose arrows read as broken) */
 function dotAt(p) { const k = ((Math.round(p) % N) + N) % N; document.querySelectorAll('.pager .dots b').forEach((b, i) => b.classList.toggle('on', i === k)); }
 { const pg = document.createElement('div'); pg.className = 'pager'; pg.innerHTML = `<i class="dots" aria-hidden="true">${cards.map(() => '<b></b>').join('')}</i>`; pg.prepend($('.nav.p', arc)); pg.append($('.nav.n', arc)); arc.append(pg); }
+cards.forEach((c, k) => $('div', c).insertAdjacentHTML('beforebegin', `<span class="week">${DEALS[k].tag || 'מבצע מומלץ'}</span>`));      /* shown on the promoted one only (type.css) */
+const promo = i => { PROMO = i; cards.forEach((c, k) => c.classList.toggle('promo', k === i)); pos = i; lay(pos); };
+promo(PROMO);
 const step = k => { pos = Math.round(pos + k); lay(pos); };
 $('.nav.p').onclick = () => step(-1); $('.nav.n').onclick = () => step(1);
 arc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
@@ -209,7 +213,7 @@ arc.addEventListener('click', e => {
 });
 /* on Thursday the "לילה לבן" card is on now, and leads the deals */
 let wasThu = null;
-function nightCard() { const d = $('.deal.night'); if (!d) return; $('p', d).textContent = thu ? 'הלילה, עד חצות: הנקודות שלך שוות פי 1.25 בכל הזמנה' : 'בכל חמישי עד חצות, הנקודות שוות פי 1.25'; $('.go', d).firstChild.textContent = thu ? 'לחפש חופשה עכשיו' : 'להזכיר לי ביום חמישי'; d.classList.toggle('on', thu); if (wasThu !== thu) { wasThu = thu; pos = thu ? cards.indexOf(d) : 0; lay(pos); } }
+function nightCard() { const d = $('.deal.night'); if (!d) return; $('p', d).textContent = thu ? 'הלילה, עד חצות: הנקודות שלך שוות פי 1.25 בכל הזמנה' : 'בכל חמישי עד חצות, הנקודות שוות פי 1.25'; $('.go', d).firstChild.textContent = thu ? 'לחפש חופשה עכשיו' : 'להזכיר לי ביום חמישי'; d.classList.toggle('on', thu); if (wasThu !== thu) { wasThu = thu; pos = thu ? cards.indexOf(d) : PROMO; lay(pos); } }
 /* the fashion card says what a tap will do now */
 const fanCard = () => $$('.fan-deal', arc).forEach(d => { $('h3', d).textContent = fan ? 'דף האופנה פתוח' : 'דף האופנה של FlyAll'; $('p', d).textContent = fan ? 'לחיצה מחזירה לדף הרגיל' : 'שופינג במילאנו, תצוגות והרצאות'; $('.go', d).firstChild.textContent = fan ? 'לחזרה לדף הרגיל' : 'לפתוח את דף האופנה'; });
 
@@ -1186,7 +1190,7 @@ const show = () => {
   visit = null; document.body.classList.remove('visit');
   const look = mix ? 'mix' : clean ? 'clean' : thin ? 'thin' : white ? 'white' : soft ? 'soft' : ''; document.body.classList.toggle('is-white', look === 'white' || look === 'thin'); document.body.classList.toggle('is-thin', look === 'thin'); document.body.classList.toggle('is-soft', look === 'soft'); document.body.classList.toggle('is-clean', clean || mix); document.body.classList.toggle('is-mix', mix);
   if ($('#sc').dataset.k !== look) { $('#sc').value = $('#sc').dataset.k = look; $('#sg').value = look === 'clean' || look === 'soft' ? 2 : 1; $('#sg').onchange(); }      /* the quiet look gets the planet as it is */
-  if (parent !== self) parent.postMessage({ clean, soft, who, split, view: VIEW, short: SHORT }, '*'); paintView();
+  if (parent !== self) parent.postMessage({ clean, soft, who, split, promo: PROMO, deals: DEALS.map(d => d.hot ? 'בעל הבית השתגע' : d.t), view: VIEW, short: SHORT }, '*'); paintView();
   const b = ver === 'b', c = ver === 'c', host = $('#shelves'); BALANCE = HAS[who]; if (who === 'guest' || who === 'new') booked = false;
   document.body.classList.toggle('is-guest', who === 'guest'); document.body.classList.toggle('is-trip', booked); here('');
   FlyMenu.paint(who, BALANCE);
@@ -1422,7 +1426,7 @@ drawSearch(); fromHash(); hint();
 { const g = new URLSearchParams(location.search).get('go'); if (g && /^(home|hotels|ask|deals|dream|points|earn)$/.test(g)) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => go(g, true), 350); } }      /* sent here from the menu of another page */
 /* --- the buttons beside the phone switch the segment (Mor, 20.12.2026). No popup on the way in: plain cards, full-screen stories and a popup with Sol were all tried that day and all dropped --- */
 addEventListener('message', e => {
-  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (typeof e.data.short === 'boolean') { setShort(e.data.short); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
+  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (cards[e.data.promo]) { promo(e.data.promo); show(); $('#deals').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); return; } if (typeof e.data.short === 'boolean') { setShort(e.data.short); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
   if (!e.data.seg) return; const w = e.data.seg, sw = $('#sw');
   if (sw.value !== w) { sw.value = w; sw.dispatchEvent(new Event('change', { bubbles: true })); }
   scrollTo({ top: 0 });
