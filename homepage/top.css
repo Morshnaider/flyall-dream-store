@@ -26,7 +26,7 @@
 @media (min-width:1024px){ #deals .recent{margin-top:52px} .recent h2{font-size:32px;margin-bottom:20px} .rc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0;padding:0;overflow:visible} .rc-ph{height:190px} }
 
 /* --- deals: sale or 24-hour campaign --- */
-.d-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.d-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:0}
 .d-acts{display:flex;align-items:center}
 .d-all{display:inline-flex;align-items:center;gap:4px;color:var(--ds-blue);font:600 15px/1 var(--pf);text-decoration:none;white-space:nowrap}.d-all .i{width:16px;height:16px}
 @media (hover:hover){.d-all:hover{text-decoration:underline}}
@@ -59,3 +59,4 @@
 .hp-go{display:flex;justify-content:center;width:100%;text-decoration:none}
 .hp-no{display:flex;justify-content:center;align-items:center;width:100%;height:48px;margin-top:10px;border:1.5px solid var(--ds-blue);border-radius:999px;background:#fff;color:var(--ds-blue);font:600 16px/1 var(--pf);cursor:pointer}@media (hover:hover){.hp-no:hover{background:#EEF3FD}}
 @media (prefers-reduced-motion:reduce){.hp-plane,.hp-c,.hfa-pop[open]{animation:none}}
+#deals .d-top+.arc,#deals .d-top~.arc{margin-top:-8px}   /* the heading sits as close to the cards as the other sections' do (Mor, 22.12.2026) */
