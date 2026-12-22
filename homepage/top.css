@@ -40,10 +40,10 @@
 @media (prefers-reduced-motion:reduce){.deal.today .week.day i{animation:none}}
 /* flights: Sol apart from the form, a way of her own (Mor, 22.12.2026) */
 #widget .f-or{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--muted);font:500 13px/1 var(--pf)}#widget .f-or::before,#widget .f-or::after{content:"";flex:1;height:1px;background:var(--ds-light-blue-2)}
-#widget .f-sol{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:10px 14px 10px 10px;border:1px solid var(--ds-light-blue-2);border-radius:16px;background:linear-gradient(135deg,#F3F6FE,#F8F0FE);color:var(--ink);text-align:right;cursor:pointer}
-#widget .f-sol img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
-#widget .f-sol>span{display:grid;gap:3px;flex:1;min-width:0}#widget .f-sol b{font:700 15px/1.2 var(--pf)}#widget .f-sol small{font:400 13px/1.25 var(--pf);color:var(--muted)}
-#widget .f-sol .i{width:18px;height:18px;flex:none;fill:none;stroke:var(--ds-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#widget .f-sol{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:12px;padding:12px 14px 12px 12px;border:2px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#6E46E5 50%,#FF3CE2) border-box;box-shadow:0 10px 24px -10px rgba(78,60,190,.38);color:var(--ink);text-align:right;cursor:pointer}
+#widget .f-sol img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none}
+#widget .f-sol>span{display:grid;gap:4px;flex:1;min-width:0}#widget .f-sol b{font:700 17px/1.2 var(--pf)}#widget .f-sol small{font:400 14px/1.3 var(--pf);color:#3D4663;text-wrap:balance}
+#widget .f-sol .i{width:36px;height:36px;padding:9px;box-sizing:border-box;border-radius:50%;background:var(--ds-blue);flex:none;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* Air Haifa, once the search is set to a place it flies to (Mor, 22.12.2026) */
 .hfa-pop{width:min(360px,calc(100vw - 32px));padding:0 22px 20px;border:0;border-radius:26px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(23,40,90,.3);overflow:hidden}
 .hfa-pop::backdrop{background:rgba(16,24,48,.45);backdrop-filter:blur(3px)}

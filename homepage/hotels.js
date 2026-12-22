@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s), q = new URLSearchParams(location.searc
 const iso = /^\d{4}-\d\d-\d\d$/, num = (k, d, lo, hi) => { const v = parseFloat(q.get(k)); return v >= lo && v <= hi ? v : d; }, day = (k, d) => iso.test(q.get(k) || '') && !isNaN(Date.parse(q.get(k))) ? q.get(k) : d;
 const S = { city: (q.get('city') || 'לונדון').slice(0, 40), country: (q.get('country') || 'בריטניה').slice(0, 40), from: day('from', '2026-12-23'), to: day('to', '2026-12-30'), adults: num('adults', 2, 1, 6), children: num('children', 0, 0, 4) };
 const night = num('night', 440, 1, 20000), rate = num('x', 1, 1, 3), pic = /^(photos|media)\/[\w/-]+\.(jpg|png|webp)$/.test(q.get('img') || '') ? q.get('img') : 'photos/london.jpg';
-const home = /^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-white|-soft|-color)?(-split)?$/.test(location.hash) ? location.hash : '#a-high', who = home.split('-')[1], BAL = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200, trip: 1340 }[who];
+const home = /^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-white|-soft|-color)?(-split|-old)?$/.test(location.hash) ? location.hash : '#a-high', who = home.split('-')[1], BAL = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200, trip: 1340 }[who];
 const n = x => x.toLocaleString('en-US'), ils = x => '₪' + n(Math.ceil(x)), many = (k, one, more) => k === 1 ? one : `${k} ${more}`;
 const ROOM = '../assets/flow/room-';
 const HOTELS = [

@@ -1102,7 +1102,7 @@ const toDream = x => {
   try { sessionStorage.setItem('flyall-left', BALANCE); sessionStorage.setItem('flyall-home', location.hash); } catch { } return u.href;
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href*="/pov-"]'); if (a) a.href = toDream(a.href); }, true);
-document.addEventListener('click', e => { const a = e.target.closest('.mine'); if (a) { if (who === 'guest') { e.preventDefault(); mn.close(); toast('באתר האמיתי: קודם מתחברים'); } else a.href = `my.html#${ver}-${who}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : white ? '-white' : soft ? '-soft' : ''}${split ? '-split' : ''}`; } }, true);      /* my orders are a page of their own; the way back keeps the look and the person */
+document.addEventListener('click', e => { const a = e.target.closest('.mine'); if (a) { if (who === 'guest') { e.preventDefault(); mn.close(); toast('באתר האמיתי: קודם מתחברים'); } else a.href = `my.html#${ver}-${who}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : white ? '-white' : soft ? '-soft' : ''}${split ? '' : '-old'}`; } }, true);      /* my orders are a page of their own; the way back keeps the look and the person */
 const stayUrl = p => {                                  /* the hotels page (hotels.html), on the dates behind the price they tapped, for the people who are going */
   const kids = trip && trip.kids || 0, from = new Date(Date.UTC(mo(p) ? 2027 : 2026, MON[mo(p)][2] - 1, day1(p))), to = new Date(+from + nights(p) * 864e5), iso = d => d.toISOString().slice(0, 10);
   const q = new URLSearchParams({ city: p.t, country: p.c, from: iso(from), to: iso(to), adults: trip && trip.ad || 2, children: kids, night: night(p), img: p.i, pos: p.p || '', x: bill(p).rate });
@@ -1126,9 +1126,9 @@ const ORDER = {
   guest: ['deals', 'card', 'dream', 'sol', 'why', 'extras', 'solband', 'faq'],
   new: MEMBER, member: MEMBER, trip: ['deals', 'trip', ...MEMBER.filter(x => x !== 'deals')],      /* someone who has bought: the trip comes right after the deals, on every version (Mor, 17.12.2026), and the rest as for everyone: the extras near the end, then Sol (Mor). Never hide the extras */
 };
-/* two home pages (Mor, 22.12.2026: one for a guest, one for a member, and both are for booking a hotel first). An arrangement beside the current one, by `-split` in the address.
+/* two home pages (Mor, 22.12.2026: one for a guest, one for a member, and both are for booking a hotel first). The page since 22.12.2026 (Mor); the arrangement before it is kept, by `-old` in the address.
    A guest: why here (the price promise over the search), hotels on sale, places with a price a night, then the card that helps to pay. A member: what is already theirs first, the trip and the searches. The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
-let split = false;
+let split = true;
 const ORDER2 = {
   guest: ['again', 'deals', 'sol', 'card', 'dream', 'why', 'extras', 'faq'],
   member: ['again', 'deals', 'sol', 'dream', 'why', 'extras', 'faq'],
@@ -1158,10 +1158,10 @@ const show = () => {
   $('#sw').value = who; $('#sb').value = booked ? 'yes' : ''; $('#sb').disabled = who === 'guest' || who === 'new'; $('#sf').value = fan ? 'fashion' : ''; $('#sf').disabled = ver !== 'a'; $('#sd').value = thu ? 'thu' : ''; $('#sd').disabled = c || who === 'new' || who === 'guest';
   steer();
 };
-const fromHash = () => { const m = location.hash.replace('-member', '-high').match(/^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-thin|-white|-soft|-color)?(-split)?$/); if (m) { split = !!m[9]; ver = m[1]; who = m[2] === 'trip' ? 'high' : m[2]; thu = !!m[3]; two = !!m[4]; booked = m[5] ? m[5] === '-trip' : !!BUYER[who]; fan = !!m[6]; calm = m[7] !== '-full'; clean = m[8] === '-clean'; mix = m[8] === '-mix'; thin = m[8] === '-thin' || !m[8]; white = m[8] === '-white'; soft = m[8] === '-soft'; } show(); };
+const fromHash = () => { const m = location.hash.replace('-member', '-high').match(/^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-thin|-white|-soft|-color)?(-split|-old)?$/); if (m) { split = m[9] !== '-old'; ver = m[1]; who = m[2] === 'trip' ? 'high' : m[2]; thu = !!m[3]; two = !!m[4]; booked = m[5] ? m[5] === '-trip' : !!BUYER[who]; fan = !!m[6]; calm = m[7] !== '-full'; clean = m[8] === '-clean'; mix = m[8] === '-mix'; thin = m[8] === '-thin' || !m[8]; white = m[8] === '-white'; soft = m[8] === '-soft'; } show(); };
 $('.demo').addEventListener('change', e => {
   ver = $('#sv').value; split = $('#sr').value === 'split'; booked = who !== $('#sw').value ? !!BUYER[$('#sw').value] : $('#sb').value === 'yes'; who = $('#sw').value; thu = $('#sd').value === 'thu'; fan = $('#sf').value === 'fashion'; two = $('#sq').value === 'two'; calm = $('#se').value === 'calm'; clean = $('#sc').value === 'clean'; mix = $('#sc').value === 'mix'; thin = $('#sc').value === 'thin'; white = $('#sc').value === 'white'; soft = $('#sc').value === 'soft';
-  history.replaceState(null, '', `#${ver}-${who}${thu ? '-thu' : ''}${two ? '-two' : ''}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : thin ? '' : white ? '-white' : soft ? '-soft' : '-color'}${split ? '-split' : ''}`); scrollTo({ top: 0 });
+  history.replaceState(null, '', `#${ver}-${who}${thu ? '-thu' : ''}${two ? '-two' : ''}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : thin ? '' : white ? '-white' : soft ? '-soft' : '-color'}${split ? '' : '-old'}`); scrollTo({ top: 0 });
   show();
 });
 $$('.mnu').forEach(b => { b.onclick = () => { const m_ = FlyMenu.el; m_.showModal(); m_.scrollTop = 0; b.setAttribute('aria-expanded', true); m_.addEventListener('close', () => b.setAttribute('aria-expanded', false), { once: true }); }; });
