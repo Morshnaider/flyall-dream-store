@@ -38,8 +38,8 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
   <button type="button" data-o="split"><b>החדש</b><small>עמוד לאורח ועמוד לחבר</small></button>
   <button type="button" data-o=""><b>הקודם</b><small>להשוואה</small></button>
   <p class="segs-h" style="margin-top:14px">רקע הפתיחה</p>
-  <button type="button" data-v="10"><b>שמש על הים</b></button>
-  <button type="button" data-v="11"><b>מפרץ ועננים</b></button>
+  <button type="button" data-v="5"><b>שמש על הים</b><small>תמונה קבועה</small></button>
+  <button type="button" data-v="2"><b>מתחלף עם המבצע</b><small>בהיר, משתנה כשמזיזים את המבצעים</small></button>
 </nav>
 <div class="phone"><iframe title="דף הבית של FlyAll במובייל" allow="autoplay"></iframe></div>
 <script>
@@ -48,7 +48,7 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
 const newest = () => fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).then(t => (t.match(/page = '(index\.html\?v=\d+)'/) || [])[1]).catch(() => {});
 if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) newest().then(p => location.replace((p || 'index.html') + (location.hash || '#a-high')));
 {
-  const frame = document.querySelector('iframe'), page = 'index.html?v=1797967817';
+  const frame = document.querySelector('iframe'), page = 'index.html?v=1797972153';
   frame.src = page + (location.hash || '#a-high');
   const fresh = () => newest().then(p => { if (!p || p === page || Date.now() - (sessionStorage.fresh || 0) < 25000) return; sessionStorage.fresh = Date.now(); location.reload(); });      /* at most one reload in 25 seconds, so two servers that disagree cannot make it loop */
   fresh(); setInterval(fresh, 30000); addEventListener('focus', fresh);
