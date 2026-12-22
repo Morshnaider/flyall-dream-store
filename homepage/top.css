@@ -64,11 +64,12 @@
 #again:has(.recent[hidden]){display:none}
 .d-say .d-pts{width:max-content;margin-top:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font:600 13px/1 var(--pf);white-space:nowrap}
 @media (min-width:1024px){.is-split:not(.is-guest) .d-card .d-go{top:16px;bottom:auto}}   /* narrow cards: the play button leaves the line to the points */
-/* the coming trip: a quiet strip tucked under the search box, one line, the place only hinted at its end (Mor, 22.12.2026: a white line was banal, a dark photo ticket that slid out was too much on opening) */
+/* the coming trip: a small print of the place, tilted like the deal cards, and one line in the hand of the page's headings. No box, and clear of the search (Mor, 22.12.2026, after a white line, a photo ticket and a strip under the search box) */
 .glance{display:none}
-.is-split.is-trip #widget .search{position:relative;z-index:1}
-.is-split.is-trip .glance{--tuck:26px;box-sizing:border-box;display:flex;align-items:center;width:calc(100% - 28px);max-width:440px;height:calc(var(--tuck) + 56px);margin:calc(-1*var(--tuck)) auto 0;padding:var(--tuck) 18px 0;border-radius:0 0 20px 20px;background:linear-gradient(90deg,rgba(255,255,255,0) 20px,#fff 150px),url(photos/paris.jpg) -34px -28px/330px auto no-repeat,#fff;background-clip:padding-box;box-shadow:0 6px 18px rgba(58,26,124,.09);color:var(--ink);font:400 17px/1.2 var(--pf);text-decoration:none}
+.is-split.is-trip .glance{display:flex;align-items:center;gap:16px;width:max-content;max-width:100%;margin:24px auto 0;color:var(--ink);font:300 23px/1.15 var(--pf);text-decoration:none}
+.glance i{flex:none;width:46px;height:54px;border:3px solid #fff;border-radius:11px;background:url(photos/paris.jpg) -20px -19px/170px auto no-repeat;box-shadow:0 5px 14px rgba(28,22,84,.2);transform:rotate(6deg);transition:transform .25s}
 .glance b{font-weight:700}
-.is-split.is-trip #widget:has(.f-under:not(:empty))~.glance{--tuck:0px;margin-top:4px;border-radius:20px;background-position:0 0,-34px -56px}
-.glance:focus-visible{outline:3px solid var(--ds-purple);outline-offset:3px}
-@media (min-width:1024px){.is-split.is-trip .glance{max-width:360px}}
+.glance svg{flex:none;width:18px;height:18px;margin-inline-start:-8px;fill:none;stroke:var(--ds-blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.glance:focus-visible{outline:3px solid var(--ds-purple);outline-offset:6px;border-radius:12px}
+@media (hover:hover){.glance:hover i{transform:rotate(0)}}
+@media (min-width:1024px){.is-split.is-trip .glance{margin-top:28px;font-size:26px}}
