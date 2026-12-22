@@ -34,22 +34,26 @@ iframe{display:block;width:100%;height:100dvh;border:0;background:#FDFDFD}
 <nav class="segs" aria-label="מחובר או לא">
   <button type="button" data-w="in"><b>מחובר</b><small>הסגמנט נבחר בהדגמה</small></button>
   <button type="button" data-w="guest"><b>לא מחובר</b><small>אורח</small></button>
+  <p class="segs-h" style="margin-top:14px">סידור העמוד</p>
+  <button type="button" data-o=""><b>הנוכחי</b><small>כמעט אותו עמוד לכולם</small></button>
+  <button type="button" data-o="split"><b>המוצע</b><small>עמוד לאורח ועמוד לחבר</small></button>
 </nav>
 <div class="phone"><iframe title="דף הבית של FlyAll במובייל" allow="autoplay"></iframe></div>
 <script>
 /* on a phone the phone is the frame: open the page itself, full screen, so it scrolls natively. iPhone does not scroll a page inside an iframe reliably (Mor, 20.12.2026) */
-if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) location.replace('index.html?v=1797957247' + (location.hash || '#a-high'));
+if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) location.replace('index.html?v=1797957676' + (location.hash || '#a-high'));
 {
-  const frame = document.querySelector('iframe'), page = 'index.html?v=1797957247';
+  const frame = document.querySelector('iframe'), page = 'index.html?v=1797957676';
   frame.src = page + (location.hash || '#a-high');
   const fit = () => { const side = innerWidth >= 560 && matchMedia('(min-width:600px),(hover:hover) and (pointer:fine)').matches; document.body.classList.toggle('has-segs', side); const k = Math.min((innerWidth - (side ? 256 : 16)) / 420, (innerHeight - 24) / 874); k < 1 ? document.body.style.setProperty('--k', k) : document.body.style.removeProperty('--k'); };      /* a narrow or short window gets a smaller phone, not a page without one. A short one used to cut the height only, and the phone came out wide and squat (Mor, 20.12.2026) */
   const nav = document.querySelector('.segs'), phone = document.querySelector('.phone');
   const place = () => requestAnimationFrame(() => { nav.style.left = Math.max(16, phone.getBoundingClientRect().left - 226) + 'px'; });      /* the buttons sit just beside the phone, whatever its size */
   fit(); place(); addEventListener('resize', () => { fit(); place(); });
-  const segs = [...document.querySelectorAll('.segs button')];
+  const segs = [...document.querySelectorAll('.segs [data-w]')], ords = [...document.querySelectorAll('.segs [data-o]')];
+  ords.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ split: !!b.dataset.o }, '*'));      /* the current arrangement against the two home pages (Mor, 22.12.2026) */
   let lastIn = 'high';      /* only two buttons beside the phone (Mor, 20.12.2026); which signed-in segment is picked in the demo panel inside the page */
   segs.forEach(b => b.onclick = () => frame.contentWindow.postMessage({ seg: b.dataset.w === 'in' ? lastIn : 'guest' }, '*'));
-  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.soft === 'boolean') (e.data.who && e.data.who !== 'guest' && (lastIn = e.data.who), segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'guest') === (e.data.who === 'guest')))), document.body.classList.toggle('is-clean', !!e.data.clean), document.body.classList.toggle('is-soft', !!e.data.soft); });      /* the desk behind the phone follows the look inside it. The published page sends messages of its own, so only ours counts */
+  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.soft === 'boolean') (e.data.who && e.data.who !== 'guest' && (lastIn = e.data.who), segs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.w === 'guest') === (e.data.who === 'guest')))), ords.forEach(b => b.setAttribute('aria-pressed', !!b.dataset.o === !!e.data.split)), document.body.classList.toggle('is-clean', !!e.data.clean), document.body.classList.toggle('is-soft', !!e.data.soft); });      /* the desk behind the phone follows the look inside it. The published page sends messages of its own, so only ours counts */
   /* the Dream Store's logo leads to its own old home page: bring the visitor back to this one, as they left it */
   frame.addEventListener('load', () => { try { if (/(dream-store|allstars)\/home\.html$/.test(frame.contentWindow.location.pathname)) frame.contentWindow.location.replace(new URL(page + (sessionStorage.getItem('flyall-home') || '#a-high'), location.href)); } catch { } });
   addEventListener('hashchange', () => { frame.src = page + location.hash; });

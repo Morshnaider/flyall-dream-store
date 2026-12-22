@@ -408,7 +408,7 @@ const span = p => heads() * (p.pack ? 1 : nights(p)), night = p => Math.ceil(bil
 /* up to ₪5,000 a night. Most hotels are under ₪500, so the line is not even: its first half covers those, and the steps grow with the price */
 const LOW = 50, TOP = 5000, spot_ = v => Math.round(Math.cbrt(Math.max(0, v - LOW) / (TOP - LOW)) * 1000), money = () => { const v = LOW + (add.value / 1000) ** 3 * (TOP - LOW), s = v < 500 ? 10 : v < 1000 ? 50 : 100; return Math.round(v / s) * s; };
 const lit = p => !p.pack && fits(p) && night(p) <= money();      /* a package is never a price for a night */
-const lead = () => who === 'guest' ? 'כל קנייה בכרטיס FlyAll צוברת נקודות לחופשה' : thu && BALANCE ? `לילה לבן: הנקודות שלך שוות פי ${NIGHT}, עד חצות` : '';   /* a member's points already show in the header */
+const lead = () => who === 'guest' && document.body.classList.contains('is-split') ? 'מלונות זולים יותר מ־Booking. בהתחייבות.' : who === 'guest' ? 'כל קנייה בכרטיס FlyAll צוברת נקודות לחופשה' : thu && BALANCE ? `לילה לבן: הנקודות שלך שוות פי ${NIGHT}, עד חצות` : '';   /* a member's points already show in the header */
 /* the shelves greet by name */
 const hiA = () => {
   const h = $('.top h1'), l = $('.top .lead'), known = who !== 'guest';
@@ -1008,7 +1008,7 @@ const spot = s => PLACES.find(p => p.t === s.at), from = p => `<small class="nb"
 const drawTales = () => {
   $('.fash-row').innerHTML = PLACES.filter(p => p.fash).map(p => `<button type="button" class="fz" data-demo><img src="${p.i}" alt="" loading="lazy" style="object-position:${p.p}"><span><b>${p.t}</b><small>${p.c}, ${p.d}</small><em>${each(p)} ${per(p)}</em></span></button>`).join('');
   dRow.innerHTML = TALES.map((s, i) => { const p = spot(s), v = typeof s.f[0][0] === 'string' && s.f[0][0];
-    return `<button type="button" class="d-card" data-i="${i}" aria-haspopup="dialog">${v ? `<video muted playsinline preload="none" poster="sol/story/${v}.jpg" data-src="sol/story/${v}.mp4"></video>` : `<img src="${p.i}" alt="" loading="lazy" style="object-position:${p.p}">`}<span class="d-say"><b>${s.at}</b><span>${s.s}</span><span class="d-cost">${from(p)}</span></span><i class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button>`; }).join('');
+    return `<button type="button" class="d-card" data-i="${i}" aria-haspopup="dialog">${v ? `<video muted playsinline preload="none" poster="sol/story/${v}.jpg" data-src="sol/story/${v}.mp4"></video>` : `<img src="${p.i}" alt="" loading="lazy" style="object-position:${p.p}">`}<span class="d-say"><b>${s.at}</b><span>${s.s}</span><span class="d-cost">${from(p)}</span>${split && afterPts(p) ? `<span class="d-pts">${afterPts(p)}</span>` : ''}</span><i class="d-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></i></button>`; }).join('');
   eye_.disconnect(); seen_.clear(); $$('video', dRow).forEach(v => eye_.observe(v));
 };
 const seen_ = new Set(), eye_ = new IntersectionObserver(es => { es.forEach(e => seen_[e.isIntersecting ? 'add' : 'delete'](e.target)); rollT(); }, { threshold: .5 });
@@ -1102,7 +1102,7 @@ const toDream = x => {
   try { sessionStorage.setItem('flyall-left', BALANCE); sessionStorage.setItem('flyall-home', location.hash); } catch { } return u.href;
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href*="/pov-"]'); if (a) a.href = toDream(a.href); }, true);
-document.addEventListener('click', e => { const a = e.target.closest('.mine'); if (a) { if (who === 'guest') { e.preventDefault(); mn.close(); toast('באתר האמיתי: קודם מתחברים'); } else a.href = `my.html#${ver}-${who}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : white ? '-white' : soft ? '-soft' : ''}`; } }, true);      /* my orders are a page of their own; the way back keeps the look and the person */
+document.addEventListener('click', e => { const a = e.target.closest('.mine'); if (a) { if (who === 'guest') { e.preventDefault(); mn.close(); toast('באתר האמיתי: קודם מתחברים'); } else a.href = `my.html#${ver}-${who}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : white ? '-white' : soft ? '-soft' : ''}${split ? '-split' : ''}`; } }, true);      /* my orders are a page of their own; the way back keeps the look and the person */
 const stayUrl = p => {                                  /* the hotels page (hotels.html), on the dates behind the price they tapped, for the people who are going */
   const kids = trip && trip.kids || 0, from = new Date(Date.UTC(mo(p) ? 2027 : 2026, MON[mo(p)][2] - 1, day1(p))), to = new Date(+from + nights(p) * 864e5), iso = d => d.toISOString().slice(0, 10);
   const q = new URLSearchParams({ city: p.t, country: p.c, from: iso(from), to: iso(to), adults: trip && trip.ad || 2, children: kids, night: night(p), img: p.i, pos: p.p || '', x: bill(p).rate });
@@ -1126,6 +1126,14 @@ const ORDER = {
   guest: ['deals', 'card', 'dream', 'sol', 'why', 'extras', 'solband', 'faq'],
   new: MEMBER, member: MEMBER, trip: ['deals', 'trip', ...MEMBER.filter(x => x !== 'deals')],      /* someone who has bought: the trip comes right after the deals, on every version (Mor, 17.12.2026), and the rest as for everyone: the extras near the end, then Sol (Mor). Never hide the extras */
 };
+/* two home pages (Mor, 22.12.2026: one for a guest, one for a member, and both are for booking a hotel first). An arrangement beside the current one, by `-split` in the address.
+   A guest: why here (the price promise over the search), hotels on sale, places with a price a night, then the card that helps to pay. A member: what is already theirs first, the trip and the searches. The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
+let split = false;
+const ORDER2 = {
+  guest: ['again', 'deals', 'sol', 'card', 'dream', 'why', 'extras', 'faq'],
+  member: ['again', 'deals', 'sol', 'dream', 'why', 'extras', 'faq'],
+  trip: ['trip', 'again', 'deals', 'sol', 'dream', 'why', 'extras', 'faq'],
+};
 const HAS = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200 }, BUYER = { high: 1, plat: 1 };
 let booked = true;
 let ver = 'a';
@@ -1134,14 +1142,14 @@ const show = () => {
   visit = null; document.body.classList.remove('visit');
   const look = mix ? 'mix' : clean ? 'clean' : thin ? 'thin' : white ? 'white' : soft ? 'soft' : ''; document.body.classList.toggle('is-white', look === 'white' || look === 'thin'); document.body.classList.toggle('is-thin', look === 'thin'); document.body.classList.toggle('is-soft', look === 'soft'); document.body.classList.toggle('is-clean', clean || mix); document.body.classList.toggle('is-mix', mix);
   if ($('#sc').dataset.k !== look) { $('#sc').value = $('#sc').dataset.k = look; $('#sg').value = look === 'clean' || look === 'soft' ? 2 : 1; $('#sg').onchange(); }      /* the quiet look gets the planet as it is */
-  if (parent !== self) parent.postMessage({ clean, soft, who }, '*');
+  if (parent !== self) parent.postMessage({ clean, soft, who, split }, '*');
   const b = ver === 'b', c = ver === 'c', host = $('#shelves'); BALANCE = HAS[who]; if (who === 'guest' || who === 'new') booked = false;
   document.body.classList.toggle('is-guest', who === 'guest'); document.body.classList.toggle('is-trip', booked); here('');
   FlyMenu.paint(who, BALANCE);
   $$('.fa-points,.fa-dh__points').forEach(p => { const x = $$('b,span', p).filter(e => !e.children.length && /[\d,]{1,}/.test(e.textContent)).pop(); if (x) x.textContent = x.textContent.replace(/[\d,]+/, n(BALANCE)); });
   $('.top').hidden = b || c; O.hidden = !b; document.body.classList.toggle('is-fan', fan && ver === 'a'); if (!b) document.body.classList.toggle('is-chic', fan && ver === 'a'); if (talk && !b) out(); document.body.classList.toggle('res', !!talk && b);
   $$('#shelves > section').forEach(s => { s.hidden = true; });
-  const line_ = ORDER[booked ? 'trip' : ORDER[who] ? who : 'member']; (fan && ver === 'a' ? ['fash', ...line_] : line_).forEach(id => { const s = document.getElementById(id); s.hidden = id === 'solband' && (b || c); host.append(s); });
+  const O2 = split && ver === 'a', of_ = O2 ? ORDER2 : ORDER, line_ = of_[booked ? 'trip' : of_[who] ? who : 'member']; document.body.classList.toggle('is-split', O2); $(O2 ? '#again' : '#deals').append($('.recent')); $('#sr').value = split ? 'split' : ''; $('#sr').disabled = ver !== 'a'; (fan && ver === 'a' ? ['fash', ...line_] : line_).forEach(id => { const s = document.getElementById(id); s.hidden = id === 'solband' && (b || c); host.append(s); });
   FlyAsk.turnOn(c);
   hiA(); fanCard(); nightCard(); drawPts(c || ptsWay === 'av' && !b ? null : $(b ? '.say .pts' : '.top .pts')); ringAv(); $('#sp').hidden = ver !== 'a'; $('#sp').value = ptsWay; if (!b) drawSearch(); drawMe(); drawLess(); drawCart(); lay(pos); drawHot(); if (b) drawWorld(); drawTales();
   document.body.classList.toggle('is-calm', calm); $('#se').value = calm ? 'calm' : ''; $('#se').disabled = !b; document.body.classList.toggle('is-two', two); $('#sq').value = two ? 'two' : ''; $('#sq').disabled = !b;
@@ -1150,10 +1158,10 @@ const show = () => {
   $('#sw').value = who; $('#sb').value = booked ? 'yes' : ''; $('#sb').disabled = who === 'guest' || who === 'new'; $('#sf').value = fan ? 'fashion' : ''; $('#sf').disabled = ver !== 'a'; $('#sd').value = thu ? 'thu' : ''; $('#sd').disabled = c || who === 'new' || who === 'guest';
   steer();
 };
-const fromHash = () => { const m = location.hash.replace('-member', '-high').match(/^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-thin|-white|-soft|-color)?$/); if (m) { ver = m[1]; who = m[2] === 'trip' ? 'high' : m[2]; thu = !!m[3]; two = !!m[4]; booked = m[5] ? m[5] === '-trip' : !!BUYER[who]; fan = !!m[6]; calm = m[7] !== '-full'; clean = m[8] === '-clean'; mix = m[8] === '-mix'; thin = m[8] === '-thin' || !m[8]; white = m[8] === '-white'; soft = m[8] === '-soft'; } show(); };
+const fromHash = () => { const m = location.hash.replace('-member', '-high').match(/^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-thin|-white|-soft|-color)?(-split)?$/); if (m) { split = !!m[9]; ver = m[1]; who = m[2] === 'trip' ? 'high' : m[2]; thu = !!m[3]; two = !!m[4]; booked = m[5] ? m[5] === '-trip' : !!BUYER[who]; fan = !!m[6]; calm = m[7] !== '-full'; clean = m[8] === '-clean'; mix = m[8] === '-mix'; thin = m[8] === '-thin' || !m[8]; white = m[8] === '-white'; soft = m[8] === '-soft'; } show(); };
 $('.demo').addEventListener('change', e => {
-  ver = $('#sv').value; booked = who !== $('#sw').value ? !!BUYER[$('#sw').value] : $('#sb').value === 'yes'; who = $('#sw').value; thu = $('#sd').value === 'thu'; fan = $('#sf').value === 'fashion'; two = $('#sq').value === 'two'; calm = $('#se').value === 'calm'; clean = $('#sc').value === 'clean'; mix = $('#sc').value === 'mix'; thin = $('#sc').value === 'thin'; white = $('#sc').value === 'white'; soft = $('#sc').value === 'soft';
-  history.replaceState(null, '', `#${ver}-${who}${thu ? '-thu' : ''}${two ? '-two' : ''}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : thin ? '' : white ? '-white' : soft ? '-soft' : '-color'}`); scrollTo({ top: 0 });
+  ver = $('#sv').value; split = $('#sr').value === 'split'; booked = who !== $('#sw').value ? !!BUYER[$('#sw').value] : $('#sb').value === 'yes'; who = $('#sw').value; thu = $('#sd').value === 'thu'; fan = $('#sf').value === 'fashion'; two = $('#sq').value === 'two'; calm = $('#se').value === 'calm'; clean = $('#sc').value === 'clean'; mix = $('#sc').value === 'mix'; thin = $('#sc').value === 'thin'; white = $('#sc').value === 'white'; soft = $('#sc').value === 'soft';
+  history.replaceState(null, '', `#${ver}-${who}${thu ? '-thu' : ''}${two ? '-two' : ''}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : thin ? '' : white ? '-white' : soft ? '-soft' : '-color'}${split ? '-split' : ''}`); scrollTo({ top: 0 });
   show();
 });
 $$('.mnu').forEach(b => { b.onclick = () => { const m_ = FlyMenu.el; m_.showModal(); m_.scrollTop = 0; b.setAttribute('aria-expanded', true); m_.addEventListener('close', () => b.setAttribute('aria-expanded', false), { once: true }); }; });
@@ -1337,7 +1345,8 @@ drawSearch(); fromHash(); hint();
 { const g = new URLSearchParams(location.search).get('go'); if (g && /^(home|hotels|ask|deals|dream|points|earn)$/.test(g)) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => go(g, true), 350); } }      /* sent here from the menu of another page */
 /* --- the buttons beside the phone switch the segment (Mor, 20.12.2026). No popup on the way in: plain cards, full-screen stories and a popup with Sol were all tried that day and all dropped --- */
 addEventListener('message', e => {
-  if (e.source !== parent || !e.data || !e.data.seg) return; const w = e.data.seg, sw = $('#sw');
+  if (e.source !== parent || !e.data) return; if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
+  if (!e.data.seg) return; const w = e.data.seg, sw = $('#sw');
   if (sw.value !== w) { sw.value = w; sw.dispatchEvent(new Event('change', { bubbles: true })); }
   scrollTo({ top: 0 });
 });
@@ -1376,7 +1385,7 @@ function addRecent(r) { let mine = []; try { mine = JSON.parse(sessionStorage.fl
 /* Mor, 22.12.2026: the small chips felt tiny next to the rest of the page. Now "continue where you left off" cards, as KAYAK, Booking and Expedia do: a photo, what was searched, the price now and what changed, and one button to pick it up again */
 function drawRecent() {
   const box = document.querySelector('.recent'); if (!box) return; let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {}
-  const all = [...mine, ...(who === 'new' ? [] : recent0())].filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).slice(0, 4); box.hidden = !all.length; if (!all.length) return;
+  const all = [...mine, ...(who === 'new' || who === 'guest' && document.body.classList.contains('is-split') ? [] : recent0())].filter((r, i, a) => a.findIndex(x => x.t === r.t) === i).slice(0, 4); box.hidden = !all.length; if (!all.length) return;
   all.forEach(r => { if (!r.i) { const pl = PLACES.find(p => r.t.endsWith(p.t)); if (pl) r.i = pl.i; } });
   const KIND = { stay: 'מלון', fly: 'טיסה', pack: 'חבילת חוויה' };
   const ICO = { stay: '<path d="M3 19v-8m0 4h18m0 4v-6a3 3 0 0 0-3-3h-8v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/>', fly: '<path d="M10.5 13.5 4 12l-1 1 6 3 3 6 1-1-1.5-6.5L17 9.5c1.3-1.3 2-3 1.5-4-1-.5-2.7.2-4 1.5z"/>', pack: '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM10 6v12"/>' };
