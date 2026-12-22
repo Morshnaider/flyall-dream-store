@@ -35,9 +35,10 @@
 .is-guest .b2__only{display:none}.is-guest .bx .only{padding:7px 14px;font-size:14px}
 @media (min-width:1024px){.b2__only{margin:20px 0 0}}
 
-/* Sol says she is an AI agent */
-.st-sol-in small b{font-weight:700;color:var(--ds-purple)}
-.st-ai{flex:none;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:13px;background:linear-gradient(100deg,#1B5ECE,#824AEA 60%,#C94BE6);color:#fff;font:700 14px/1 var(--pf);direction:ltr}.st-ai svg{width:12px;height:12px;fill:currentColor}
+/* Sol says she is an AI agent, quietly: grey words with no fill (Mor, 22.12.2026: a filled chip took the focus). In the sheet the line itself says it */
+.st-sol-in small b{font-weight:600;color:inherit}
+.st-ai{flex:none;display:inline-flex;align-items:center;gap:4px;color:#6B6880;font:500 14px/1 var(--pf);direction:ltr}.st-ai svg{width:10px;height:10px;fill:currentColor}
+.st .st-ai{display:none}
 
 /* "או" over the photo has to be readable */
 [data-view] #widget .f-or span{padding:5px 12px;border-radius:14px;background:rgba(255,255,255,.88);color:var(--ink);font-size:14px}[data-view] #widget .f-or::before,[data-view] #widget .f-or::after{background:rgba(255,255,255,.7)}
@@ -49,6 +50,6 @@
 .is-thin .b2__deck{margin-top:var(--hg)}
 .is-thin .rc-row{scroll-padding-inline:var(--gutter)}
 @media (min-width:1024px){.is-thin #deals .d-top~.arc{margin-top:4px}.is-thin .b2__deck{margin-top:0}.is-thin #shelves .x-h.d-top+.x-row{margin-top:var(--hg)}}
-@media (max-width:379px){.search .wish .st-ai{height:24px;padding:0 6px;gap:3px;font-size:12px}.search .wish.wish{gap:7px;padding:0 9px}.search .wish .st-sol-in input{font-size:15px}}
+@media (max-width:379px){.search .wish .st-ai{gap:3px;font-size:12px}.search .wish.wish{gap:7px;padding:0 9px}.search .wish .st-sol-in input{font-size:15px}}
 /* a name of two lines in the narrow cards of a wide screen used to lie on the photo */
 @media (min-width:1024px){.is-thin #extras .x-row:not(.x-goods) .x-card :is(video,.x-art img){height:calc(100% - 126px)}}
