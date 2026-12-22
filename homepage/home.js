@@ -108,11 +108,14 @@ const form = () => {                                    /* the fields open the s
 };
 /* the search folded into one field (Mor, 22.12.2026: "a lot goes on there"). A press opens the same sheet with every field, and the button comes only once there is something to search. An option beside the open form: ?search=short, the demo bar, or the buttons beside the phone */
 let SHORT = /[?&]search=short/.test(location.search);
+/* the bar ends in a search button, and "no idea where" is a quiet line under it: beside the question the globe read as the main action (Mor, 22.12.2026) */
+const GO_ = '<span class="one-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><i>חיפוש</i></span>';
+const ideaIn = box => SHORT ? $('#widget .f-under') : $('.fld.to', box);
 const shortForm = () => {
   const p_ = tab === PACKS, y_ = tab === 'fly', g = S.ad + S.kids.length, ev = p_ && evOn(), m = missing();
   const t = p_ ? ev ? ev.t : PK.k ? catOf(PK.k)[1] : '' : S.p ? S.p.t : '', when = p_ ? ev ? ev.d : PK.m ? monName(PK.m) : '' : y_ ? flDated() ? `<bdi>${flDates()}</bdi>` : '' : nts() ? `<bdi>${span_()}</bdi>` : '', who_ = y_ ? FL.set ? flCrew() : '' : S.set ? g === 1 ? 'אורח אחד' : `${g} אורחים` : '';
   const ask = p_ ? 'איזו חוויה?' : y_ ? 'לאן טסים?' : 'לאן נוסעים?', sub = t || when || who_ ? [when || (p_ ? 'כל החודשים' : 'תאריכים'), who_ || (y_ ? 'נוסעים' : 'אורחים')].join(' · ') : p_ ? 'חודש · אורחים' : y_ ? 'תאריכים · נוסעים' : 'תאריכים · אורחים';
-  return `<div class="fld to one${t ? ' dark' : ''}"><button type="button" data-f="${m || (p_ ? 'what' : 'where')}" aria-haspopup="dialog">${p_ ? '<svg class="i" aria-hidden="true"><use href="#c-pack"/></svg>' : PIN}<span class="one-t"><b>${t || ask}</b><small>${sub}</small></span></button></div>` + (m ? '' : `<button type="button" class="ds-btn ds-btn--primary" data-f="go">${y_ ? 'חיפוש טיסה' : p_ ? 'חיפוש חבילה' : SEARCH.go}</button>`);
+  return `<div class="fld to one${t ? ' dark' : ''}"><button type="button" data-f="${m || (p_ ? 'what' : 'where')}" aria-haspopup="dialog">${p_ ? '<svg class="i" aria-hidden="true"><use href="#c-pack"/></svg>' : PIN}<span class="one-t"><b>${t || ask}</b><small>${sub}</small></span>${m ? GO_ : ''}</button></div>` + (m ? '' : `<button type="button" class="ds-btn ds-btn--primary" data-f="go">${y_ ? 'חיפוש טיסה' : p_ ? 'חיפוש חבילה' : SEARCH.go}</button>`);
 };
 const drawSearch = () => {
   const box = $('#widget .search'), top = $('#widget .tabs'); if (!top.children.length) top.innerHTML = kinds();
@@ -120,9 +123,9 @@ const drawSearch = () => {
   box.classList.toggle('short', SHORT);
   if (tab === 'fly') { box.innerHTML = SHORT ? shortForm() : flights(); wish_(box); return; }
   idea.lastChild.textContent = tab === PACKS ? 'לגלות חוויות' : 'לגלות יעדים'; idea.setAttribute('aria-label', tab === PACKS ? 'לגלות חוויות על הגלובוס' : 'לגלות יעדים על הגלובוס');
-  if (tab === PACKS) { box.innerHTML = SHORT ? shortForm() : packForm(); $('.fld.to', box).append(idea); wish_(box); return; }      /* a form like the hotels', not a film (Mor, 20.12.2026: the film did not behave like the other tabs) */
+  if (tab === PACKS) { box.innerHTML = SHORT ? shortForm() : packForm(); ideaIn(box).append(idea); wish_(box); return; }      /* a form like the hotels', not a film (Mor, 20.12.2026: the film did not behave like the other tabs) */
   box.innerHTML = SHORT ? shortForm() : form();
-  if (!tab) $('.fld.to', box).append(idea, herPill);
+  if (!tab) { ideaIn(box).append(idea); $('.fld.to', box).append(herPill); }
   wish_(box);
 };
 const wish_ = box => {

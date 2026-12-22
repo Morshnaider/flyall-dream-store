@@ -88,3 +88,9 @@
 .is-thin.is-guest .trust li{gap:6px;font-size:14px}
 .is-thin.is-guest .trust :is(li img,.al){width:30px;height:30px}
 @media (min-width:1024px){.is-thin.is-guest .trust{padding:0 38px}.is-thin.is-guest #shelves .trust h2{font-size:24px}.is-thin.is-guest .trust ul{margin:0}.is-thin.is-guest .trust li{gap:9px}.is-thin.is-guest .trust :is(li img,.al){width:34px;height:34px}}
+/* its search button, and the globe as a quiet line under the bar */
+.one-t{flex:1;min-width:0}
+#widget .one-go{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:46px;height:46px;margin-inline-end:0;border-radius:23px;background:linear-gradient(90deg,#1B5ECE,#824AEA 50%,#F63DE4);color:#fff}#widget .one-go svg{width:21px;height:21px;color:#fff}.one-go i{display:none;font:600 16px/1 var(--pf)}
+#widget .f-under:has(.idea){display:flex;justify-content:center;margin-top:10px}
+body:not(.is-clean) .f-under .idea{height:44px;gap:8px;padding:0 12px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);font-weight:500}.f-under .idea canvas{width:24px;height:24px}
+@media (min-width:1024px){#widget .one-go{width:auto;padding:0 22px}.one-go i{display:block}}
