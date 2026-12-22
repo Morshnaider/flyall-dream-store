@@ -46,10 +46,10 @@
 .d-all{display:inline-flex;align-items:center;gap:4px;color:var(--ds-blue);font:600 15px/1 var(--pf);text-decoration:none;white-space:nowrap}
 .d-all .i{width:16px;height:16px}
 @media (hover:hover){.d-all:hover{text-decoration:underline}}
-@media (max-width:1023px){   /* phone: the heading and the link on one line, the control under them at full width (Mor, 22.12.2026: the spacing looked odd) */
+@media (max-width:1023px){   /* phone: the heading on its own line, the control and the link on the next (Mor, 22.12.2026) */
   .d-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 12px;margin-bottom:26px}
-  .d-acts{display:contents}.d-all{grid-column:2;grid-row:1}
-  .dseg{grid-column:1/-1;display:flex}.dseg button{flex:1;justify-content:center}
+  .d-top h2{grid-column:1/-1}
+  .d-acts{display:contents}.dseg{grid-column:1;grid-row:2;justify-self:start}.d-all{grid-column:2;grid-row:2}
 }
 @media (min-width:1024px){ .camp{justify-content:center;overflow:visible} .cmp{flex:0 0 340px;height:440px} }
 @media (prefers-reduced-motion:reduce){ .dseg i,.cmp-t i{animation:none} }
