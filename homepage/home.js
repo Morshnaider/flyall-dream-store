@@ -122,6 +122,8 @@ $('#widget').addEventListener('click', e => {
 
 /* --- deals: today's live offers on the Dream Store arc --- */
 const DEALS = [
+  /* the 24-hour campaign is always the first deal, with a mark and a clock of its own (Mor, 22.12.2026) */
+  { c: 'photo today', day: 'רק היום', i: 'photos/athens.jpg', t: 'אתונה ב־30% הנחה', p: 'כל המלונות באתונה, עד חצות', go: 'לראות מלונות', h: '#', to: 'אתונה' },
   { c: 'photo crazy', hot: 1, i: 'photos/santorini.jpg', t: 'סנטוריני', go: 'להזמין בחצי מחיר', h: '#' },
   /* the deck's other two weekly beats (Mor, 20.12.2026): Wednesday is the suppliers' deal, Thursday is "לילה לבן", points worth more until midnight */
   { c: 'photo wed', day: 'כל רביעי', i: 'photos/phuket.jpg', t: 'מבצע רביעי: פוקט', p: 'מחיר מיוחד מהספק: 5 לילות במלון על הים', go: 'לראות מחירים', h: '#', to: 'פוקט' },
@@ -136,6 +138,7 @@ const DEALS = [
 const ONLY = '<span class="only"><span>בלעדי למחזיקי <b>כרטיס FlyAll</b></span></span>';
 const arc = $('.arc');
 arc.insertAdjacentHTML('beforeend', DEALS.map(d => `<a class="deal ${d.c}" href="${d.h}" ${d.hot ? 'aria-label="בעל הבית השתגע, מבצע השבוע: סנטוריני בחצי מחיר"' : d.fan || d.to || d.white ? '' : 'target="_blank" rel="noopener"'}${d.to ? ` data-to="${d.to}"` : ''} draggable="false"><img src="${d.i.includes('/') ? d.i : UP + d.i}" alt="" draggable="false">${d.day ? `<span class="week day">${d.day}</span>` : ''}${d.hot ? '<span class="week">מבצע השבוע</span><strong class="mad">בעל הבית<br>השתגע</strong>' : ''}<div>${d.only ? ONLY.replace('<span class="only"', `<span class="only" role="button" tabindex="0" data-why="${d.only}"`) : ''}<h3>${d.t}</h3>${d.hot ? '<p class="dates"></p><p class="cost"><strong></strong><span>לאדם ללילה,<br>במקום <s></s></span></p><p class="in-pts"></p>' : `<p>${d.p}</p>`}<span class="go">${d.gg ? `<span class="to-m">${d.go}</span><span class="to-g">${d.gg}</span>` : d.go}<svg class="i"><use href="#arr"/></svg></span>${d.hot ? '<span class="left">נשארו <b role="timer" aria-live="off"></b></span>' : ''}</div></a>`).join(''));
+{ const td = $('.deal.today', arc); if (td) { $('.week', td).innerHTML = '<i></i>רק היום · 24 שעות'; $('.go', td).insertAdjacentHTML('beforebegin', '<p class="td-left">נגמר בעוד <b dir="ltr"></b></p>'); const b = $('.td-left b', td), tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s_ = Math.max(0, Math.round((m - d) / 1000)); b.textContent = [Math.floor(s_ / 3600), Math.floor(s_ % 3600 / 60), s_ % 60].map(v => String(v).padStart(2, '0')).join(':'); }; tick(); setInterval(tick, 1000); } }
 const cards = $$('.deal', arc), N = cards.length; let pos = 0, moved = false;
 const lay = p => { dotAt(p); cards.forEach((c, i) => {
   let o = ((i - p) % N + N) % N; if (o > N / 2) o -= N;                 /* the short way round; positive = next = left */
@@ -1386,19 +1389,4 @@ function drawRecent() {
 }
 drawMe();
 
-/* --- "only today": the 24-hour campaign as a section of its own, a clock beside its title and its deals under it, as Gojek, Temu and Best Buy do (Mor, 22.12.2026). Sales stay the arc above it --- */
-{
-  const box = document.querySelector('.today');
-  const D = [
-    { i: 'photos/athens.jpg', b: '30%-', t: 'מלונות באתונה', p: '₪266', was: '₪380', u: 'ללילה', to: 'אתונה' },
-    { i: 'photos/dubai.jpg', b: 'x2 נקודות', t: 'כל מלון בדובאי', p: 'צוברים כפול', u: 'על כל הזמנה' , to: 'דובאי' },
-    { i: 'photos/rome.jpg', b: '25%-', t: 'מלונות ברומא', p: '₪199', was: '₪265', u: 'ללילה', to: 'רומא' },
-  ];
-  box.innerHTML = `<div class="td-h"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>רק היום</h2><span class="td-clock" dir="ltr" aria-label="הזמן שנשאר"><em></em>:<em></em>:<em></em></span></div><p class="td-s">מבצעים של 24 שעות. בחצות הם נגמרים</p>
-    <div class="td-row">${D.map(d => `<button type="button" class="td" data-to="${d.to}"><span class="td-ph"><img src="${d.i}" alt="" loading="lazy"><em>${d.b}</em></span><span class="td-tx"><b>${d.t}</b><span class="td-p"><strong>${d.p}</strong>${d.was ? `<s>${d.was}</s>` : ''}</span><small>${d.u}</small></span></button>`).join('')}</div>`;
-  const em = box.querySelectorAll('.td-clock em');
-  const tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s_ = Math.max(0, Math.round((m - d) / 1000)); [Math.floor(s_ / 3600), Math.floor(s_ % 3600 / 60), s_ % 60].forEach((v, k) => { em[k].textContent = String(v).padStart(2, '0'); }); };
-  tick(); setInterval(tick, 1000);
-  box.onclick = e => { const c = e.target.closest('.td'); if (!c) return; const p_ = PLACES.find(p => p.t === c.dataset.to); if (p_) toStay(p_); };
-}
 }
