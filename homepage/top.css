@@ -30,14 +30,9 @@
 .d-acts{display:flex;align-items:center}
 .d-all{display:inline-flex;align-items:center;gap:4px;color:var(--ds-blue);font:600 15px/1 var(--pf);text-decoration:none;white-space:nowrap}.d-all .i{width:16px;height:16px}
 @media (hover:hover){.d-all:hover{text-decoration:underline}}
-/* the 24-hour campaign, the first card of the arc: a pink mark with a beating dot, a pink ring, and a clock (Mor, 22.12.2026) */
-.deal.today{box-shadow:0 0 0 3px #F63DE4,0 16px 44px rgba(246,61,228,.3)}
-.deal.today .week.day{display:flex;align-items:center;gap:7px;background:#F63DE4;color:#fff}
-.deal.today .week.day i{width:7px;height:7px;border-radius:50%;background:#fff;animation:tdPing 1.6s ease-out infinite}
-@keyframes tdPing{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+/* the 24-hour campaign, the first card of the arc, with a clock (Mor, 22.12.2026) */
 .td-left{display:inline-flex;align-items:center;gap:6px;margin:2px 0 10px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:500 13px/1 var(--pf)}
 .td-left b{font-weight:700;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){.deal.today .week.day i{animation:none}}
 /* flights: Sol apart from the form, a way of her own (Mor, 22.12.2026) */
 #widget .f-or{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--muted);font:500 13px/1 var(--pf)}#widget .f-or::before,#widget .f-or::after{content:"";flex:1;height:1px;background:var(--ds-light-blue-2)}
 #widget .f-sol{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:12px;padding:12px 14px 12px 12px;border:2px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1B5ECE,#6E46E5 50%,#FF3CE2) border-box;box-shadow:0 10px 24px -10px rgba(78,60,190,.38);color:var(--ink);text-align:right;cursor:pointer}

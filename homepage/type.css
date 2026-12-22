@@ -57,3 +57,6 @@
 /* the travellers are done: on to Sol's field */
 .st .st-next{flex:none;width:100%;height:48px;margin-top:10px;border:1.5px solid var(--ds-blue);border-radius:24px;background:#fff;color:var(--ds-blue);font-size:16px;font-weight:700}
 .st .st-sol:focus-within{box-shadow:0 0 0 2px var(--ds-purple),0 10px 30px rgba(58,26,124,.16)}
+
+/* one deal is marked, the week's: the others have no frame (Mor, 22.12.2026) */
+.is-thin .deal:not(.crazy){border:0}
