@@ -1386,20 +1386,13 @@ function drawRecent() {
 }
 drawMe();
 
-/* --- deals: a sale runs for weeks, a campaign for 24 hours. A segmented control shows the two apart (Mor, 22.12.2026) --- */
+/* --- deals: no tabs (Mor, 22.12.2026: tabs under the search tabs were tiring). A sale is the arc, as it always was. The 24-hour campaign is one strip above it with a clock running down: the urgency is what tells the two apart --- */
 {
-  const seg = document.querySelector('.dseg'), camp = document.querySelector('.camp'), arc_ = document.querySelector('#deals .arc');
-  const CAMP = [
-    { i: 'photos/athens.jpg', t: 'אתונה ב־30% הנחה', p: 'כל המלונות באתונה, רק היום', go: 'לראות מלונות', to: 'אתונה' },
-    { i: 'photos/dubai.jpg', t: 'פי 2 נקודות', p: 'כל הזמנת מלון היום צוברת כפול', go: 'לחיפוש מלון' },
-    { i: 'photos/rome.jpg', t: 'רומא מ־₪199 ללילה', p: 'מחיר לאדם ללילה, רק ב־24 השעות האלה', go: 'לראות מלונות', to: 'רומא' },
-  ];
-  camp.innerHTML = CAMP.map(c => `<a class="cmp" href="#"${c.to ? ` data-to="${c.to}"` : ''}><img src="${c.i}" alt="" loading="lazy"><span class="cmp-in"><span class="cmp-t"><i></i>24 שעות · נגמר בעוד <b class="cmp-left" dir="ltr"></b></span><h3>${c.t}</h3><p>${c.p}</p><span class="cmp-go">${c.go}</span></span></a>`).join('');
-  const tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); let s_ = Math.max(0, Math.round((m - d) / 1000)); const h = String(Math.floor(s_ / 3600)).padStart(2, '0'), mi = String(Math.floor(s_ % 3600 / 60)).padStart(2, '0'), se = String(s_ % 60).padStart(2, '0'); $$('.cmp-left').forEach(b => { b.textContent = `${h}:${mi}:${se}`; }); };
+  const fl = document.querySelector('.flash'), C = { i: 'photos/athens.jpg', t: 'אתונה ב־30% הנחה', p: 'כל המלונות באתונה', to: 'אתונה' };
+  fl.innerHTML = `<img src="${C.i}" alt="" loading="lazy"><span class="fl-in"><span class="fl-k"><i></i>קמפיין 24 שעות · רק היום</span><b class="fl-t">${C.t}</b><small>${C.p}</small></span><span class="fl-clock" dir="ltr" aria-label="הזמן שנשאר"><em></em><u>:</u><em></em><u>:</u><em></em></span><span class="fl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>`;
+  const em = fl.querySelectorAll('.fl-clock em');
+  const tick = () => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s_ = Math.max(0, Math.round((m - d) / 1000)); [Math.floor(s_ / 3600), Math.floor(s_ % 3600 / 60), s_ % 60].forEach((v, k) => { em[k].textContent = String(v).padStart(2, '0'); }); };
   tick(); setInterval(tick, 1000);
-  const pick_ = k => { $$('button', seg).forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k)); arc_.hidden = k !== 'sale'; camp.hidden = k !== 'camp'; if (k === 'sale') lay(pos); };
-  seg.onclick = e => { const b = e.target.closest('button'); if (b) pick_(b.dataset.s); };
-  camp.onclick = e => { const a = e.target.closest('.cmp'); if (!a) return; e.preventDefault(); const p_ = PLACES.find(p => p.t === a.dataset.to); if (p_) toStay(p_); else { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } };
-  pick_('sale');
+  fl.onclick = e => { e.preventDefault(); const p_ = PLACES.find(p => p.t === C.to); if (p_) toStay(p_); };
 }
 }
