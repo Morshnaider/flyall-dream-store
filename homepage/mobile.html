@@ -58,7 +58,7 @@ const moving = p => /[?&]move=1/.test(location.search) ? p + (p.includes('?') ? 
 const newest = () => fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).then(t => (t.match(/page = '(index\.html\?v=\d+)'/) || [])[1]).catch(() => {});
 if (matchMedia('(max-width:600px) and (pointer:coarse)').matches) newest().then(p => location.replace(moving(p || 'index.html') + (location.hash || '#a-high')));
 {
-  const frame = document.querySelector('iframe'), page = 'index.html?v=1798028894';
+  const frame = document.querySelector('iframe'), page = 'index.html?v=1798029019';
   frame.src = moving(page) + (location.hash || '#a-high');
   const fresh = () => newest().then(p => { if (!p || p === page || Date.now() - (sessionStorage.fresh || 0) < 25000) return; sessionStorage.fresh = Date.now(); location.reload(); });      /* at most one reload in 25 seconds, so two servers that disagree cannot make it loop */
   fresh(); setInterval(fresh, 30000); addEventListener('focus', fresh);
