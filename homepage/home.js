@@ -107,7 +107,8 @@ const form = () => {                                    /* the fields open the s
     + `<button type="button" class="ds-btn ds-btn--primary" data-f="go">${s.go}</button>`;
 };
 /* the search folded into one field (Mor, 22.12.2026: "a lot goes on there"). A press opens the same sheet with every field, and the button comes only once there is something to search. An option beside the open form: ?search=short, the demo bar, or the buttons beside the phone */
-let SHORT = /[?&]search=short/.test(location.search);
+const HOMEX = (/[?&]home=(map|tiles|wall|world)\b/.exec(location.search) || [])[1] || '';      /* which home page this is, so the hotels page and the order know the way back */
+let SHORT = /[?&](search=short|home=)/.test(location.search);      /* the four other home pages (home-x.js) all open on the folded search */
 /* the bar ends in a search button, and "no idea where" is a quiet line under it: beside the question the globe read as the main action (Mor, 22.12.2026) */
 const GO_ = '<span class="one-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><i>חיפוש</i></span>';
 const ideaIn = box => SHORT ? $('#widget .f-under') : $('.fld.to', box);
@@ -1154,11 +1155,11 @@ const toDream = x => {
   try { sessionStorage.setItem('flyall-left', BALANCE); sessionStorage.setItem('flyall-home', location.hash); } catch { } return u.href;
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href*="/pov-"]'); if (a) a.href = toDream(a.href); }, true);
-document.addEventListener('click', e => { const a = e.target.closest('.mine'); if (a) { if (who === 'guest') { e.preventDefault(); mn.close(); toast('באתר האמיתי: קודם מתחברים'); } else a.href = `my.html#${ver}-${who}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : white ? '-white' : soft ? '-soft' : ''}${split ? '' : '-old'}`; } }, true);      /* my orders are a page of their own; the way back keeps the look and the person */
+document.addEventListener('click', e => { const a = e.target.closest('.mine'); if (a) { if (who === 'guest') { e.preventDefault(); mn.close(); toast('באתר האמיתי: קודם מתחברים'); } else a.href = `my.html${HOMEX ? '?home=' + HOMEX : ''}#${ver}-${who}${way_()}${fan ? '-fashion' : ''}${calm ? '' : '-full'}${mix ? '-mix' : clean ? '-clean' : white ? '-white' : soft ? '-soft' : ''}${split ? '' : '-old'}`; } }, true);      /* my orders are a page of their own; the way back keeps the look and the person */
 const stayUrl = p => {                                  /* the hotels page (hotels.html), on the dates behind the price they tapped, for the people who are going */
   const kids = trip && trip.kids || 0, from = new Date(Date.UTC(mo(p) ? 2027 : 2026, MON[mo(p)][2] - 1, day1(p))), to = new Date(+from + nights(p) * 864e5), iso = d => d.toISOString().slice(0, 10);
   const q = new URLSearchParams({ city: p.t, country: p.c, from: iso(from), to: iso(to), adults: trip && trip.ad || 2, children: kids, night: night(p), img: p.i, pos: p.p || '', x: bill(p).rate });
-  if (S.wish && S.wish.trim()) q.set('sol', S.wish.trim()); return `hotels.html?${q}${location.hash}`; }, toStay = p => { const u = stayUrl(p); addRecent(stayRec(p, u)); location.href = u; };
+  if (S.wish && S.wish.trim()) q.set('sol', S.wish.trim()); if (HOMEX) q.set('via', 'x-' + HOMEX); return `hotels.html?${q}${location.hash}`; }, toStay = p => { const u = stayUrl(p); addRecent(stayRec(p, u)); location.href = u; };
 const go = (id, now) => {
   if (mn.open) mn.close();
   if (FlyAsk.on && id !== 'flights' && id !== 'home') { if (id === 'hotels') openSt('where'); else if (id === 'ask') FlyAsk.open(); else if (id === 'points') openRank(); else FlyAsk.full(); if (/^(hotels|ask|points)$/.test(id)) return; }      /* version C: they all happen on the globe */
@@ -1205,7 +1206,7 @@ const show = () => {
   $$('.fa-points,.fa-dh__points').forEach(p => { const x = $$('b,span', p).filter(e => !e.children.length && /[\d,]{1,}/.test(e.textContent)).pop(); if (x) x.textContent = x.textContent.replace(/[\d,]+/, n(BALANCE)); });
   $('.top').hidden = b || c; O.hidden = !b; document.body.classList.toggle('is-fan', fan && ver === 'a'); if (!b) document.body.classList.toggle('is-chic', fan && ver === 'a'); if (talk && !b) out(); document.body.classList.toggle('res', !!talk && b);
   $$('#shelves > section').forEach(s => { s.hidden = true; });
-  const O2 = split && ver === 'a', of_ = O2 ? ORDER2 : ORDER, line_ = of_[booked ? 'trip' : of_[who] ? who : 'member']; document.body.classList.toggle('is-split', O2); $(O2 ? '#again' : '#deals').append($('.recent')); $('#sr').value = split ? 'split' : ''; $('#sr').disabled = ver !== 'a'; { const up = O2 && STAR ? ['dream', ...line_.filter(x => x !== 'dream')] : line_; document.body.classList.toggle('is-star', O2 && STAR); (fan && ver === 'a' ? ['fash', ...up] : up).forEach(id => { const s = document.getElementById(id); s.hidden = id === 'solband' && (b || c); host.append(s); }); }
+  const O2 = split && ver === 'a', of_ = O2 ? ORDER2 : ORDER, line_ = window.FlyX && ver === 'a' ? FlyX.order(who === 'guest', booked) : of_[booked ? 'trip' : of_[who] ? who : 'member']; document.body.classList.toggle('is-split', O2); $(O2 ? '#again' : '#deals').append($('.recent')); $('#sr').value = split ? 'split' : ''; $('#sr').disabled = ver !== 'a'; { const up = O2 && STAR ? ['dream', ...line_.filter(x => x !== 'dream')] : line_; document.body.classList.toggle('is-star', O2 && STAR); (fan && ver === 'a' ? ['fash', ...up] : up).forEach(id => { const s = document.getElementById(id); s.hidden = id === 'solband' && (b || c); host.append(s); }); }
   $('.b-ask').innerHTML = (BALANCE ? [PTS_ASK, 'סופ״ש זוגי עד 2,000 ש״ח'] : ['סופ״ש זוגי עד 2,000 ש״ח', 'הופעה או משחק באירופה']).map(t => `<button type="button">${t}</button>`).join('');
   FlyAsk.turnOn(c);
   hiA(); fanCard(); nightCard(); drawPts(c || ptsWay === 'av' && !b ? null : $(b ? '.say .pts' : '.top .pts')); ringAv(); $('#sp').hidden = ver !== 'a'; $('#sp').value = ptsWay; if (!b) drawSearch(); drawMe(); drawLess(); drawCart(); lay(pos); drawHot(); if (b) drawWorld(); drawTales();
@@ -1213,7 +1214,7 @@ const show = () => {
   $('#sv').value = ver; ['#sv', '#se', '#sq'].forEach(q => { $(q).hidden = ver === 'a'; });      /* the shelves are the chosen version (Mor, 17.12.2026). B and C are kept, by their address (#b-high, #c-high) */
   $('#so').hidden = ver !== 'a'; $('#so').value = FlySol.way; document.body.classList.toggle('way-field', FlySol.way === 'field' && ver === 'a'); if (ver !== 'a') FlySol.close(true);
   $('#sw').value = who; $('#sb').value = booked ? 'yes' : ''; $('#sb').disabled = who === 'guest' || who === 'new'; $('#sf').value = fan ? 'fashion' : ''; $('#sf').disabled = ver !== 'a'; $('#sd').value = thu ? 'thu' : ''; $('#sd').disabled = c || who === 'new' || who === 'guest';
-  steer();
+  steer(); if (window.FlyX) FlyX.paint();
 };
 const fromHash = () => { const m = location.hash.replace('-member', '-high').match(/^#(a|b|c)-(guest|new|basic|mid|high|plat|trip)(-thu)?(-two)?(-trip|-notrip)?(-fashion)?(-calm|-full)?(-clean|-mix|-thin|-white|-soft|-color)?(-split|-old)?$/); if (m) { split = m[9] !== '-old'; ver = m[1]; who = m[2] === 'trip' ? 'high' : m[2]; thu = !!m[3]; two = !!m[4]; booked = m[5] ? m[5] === '-trip' : !!BUYER[who]; fan = !!m[6]; calm = m[7] !== '-full'; clean = m[8] === '-clean'; mix = m[8] === '-mix'; thin = m[8] === '-thin' || !m[8]; white = m[8] === '-white'; soft = m[8] === '-soft'; } show(); };
 $('.demo').addEventListener('change', e => {
@@ -1486,7 +1487,7 @@ function stayRec(p, url) {
 }
 /* the card opens exactly what is written on it (Mor, 22.12.2026) */
 function openStay(r) {
-  const p = PLACES.find(x => x.t === r.to) || PLACES[0], q = new URLSearchParams({ city: p.t, country: p.c, adults: 2, children: 0, img: p.i, pos: p.p || '', x: bill(p).rate, ...r.q }); location.href = `hotels.html?${q}${location.hash}`;
+  const p = PLACES.find(x => x.t === r.to) || PLACES[0], q = new URLSearchParams({ city: p.t, country: p.c, adults: 2, children: 0, img: p.i, pos: p.p || '', x: bill(p).rate, ...r.q, ...(HOMEX && { via: 'x-' + HOMEX }) }); location.href = `hotels.html?${q}${location.hash}`;
 }
 function addRecent(r) { if (who === 'guest') return; /* a guest is not signed in, so there is nothing to go on from (Mor, 22.12.2026) */ let mine = []; try { mine = JSON.parse(sessionStorage.flyRecent || '[]'); } catch (e) {} mine = [r, ...mine.filter(x => x.t !== r.t)].slice(0, 4); try { sessionStorage.flyRecent = JSON.stringify(mine); } catch (e) {} drawRecent(); }
 /* Mor, 22.12.2026: the small chips felt tiny next to the rest of the page. Now "continue where you left off" cards, as KAYAK, Booking and Expedia do: a photo, what was searched, the price now and what changed, and one button to pick it up again */
@@ -1505,6 +1506,9 @@ function drawRecent() {
 }
 drawMe();
 /* the price falls when the card comes into view, once */
+/* what the other home pages (home-x.js, Mor, 23.12.2026) need from this one: the same places, prices, search and Sol */
+window.FlyHome = { PLACES, SAY, HFA, show, night, toStay, toDream, toast, go, openRank, AIR, ils, sol: t => herAt(t), get guest() { return who === 'guest'; }, get trip() { return booked; }, get points() { return BALANCE; }, covered: p => afterPts(p) === FULL,
+  search: (k, p) => { tab = k; if (p) S.p = p; drawSearch(); const m = missing(); if (m) openSt(m); } };
 { const v = $('.vs'), see = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.classList.add('on'); see.disconnect(); } }, { threshold: .6 }); see.observe(v); }
 
 }

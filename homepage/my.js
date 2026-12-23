@@ -18,7 +18,7 @@ const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`,
 const dates = p => { const a = p.from.split('.'), b = p.to.split('.'); return `⁦${a[0]}${a[1] === b[1] ? '' : '.' + a[1]}-${b[0]}.${b[1]}.${b[2]}⁩`; };
 const past = p => day(p.to) < TODAY, left = p => Math.round((day(p.from) - TODAY) / DAY), soon = d => d === 0 ? 'היום' : d === 1 ? 'מחר' : d <= 30 ? `עוד ${d} ימים` : `עוד ${Math.round(d / 30.4)} חודשים`;
 const state = p => p.off ? 'ההזמנה בוטלה' : past(p) ? 'ההזמנה הסתיימה' : 'הזמנה אושרה';
-const back = location.hash; $$('a[href="index.html"]').forEach(a => { a.href += back; });
+const back = location.hash; $$('a[href="index.html"]').forEach(a => { const hx = /[?&]home=(\w+)/.exec(location.search); a.href += (hx ? `?home=${hx[1]}` : '') + back; });
 const list = /-(new|guest)/.test(back) ? [] : TRIPS, went = list.filter(p => !p.off && past(p));
 let next = list.findIndex(p => !p.off && !past(p)); if (next < 0) next = Math.max(0, list.length - 1);
 

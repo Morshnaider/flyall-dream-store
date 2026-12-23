@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlyAll: שלושה קונספטים לעמוד הבית</title>
-<link rel="stylesheet" href="concept.css?v=1798027998">
+<title>FlyAll: שישה כיוונים לעמוד הבית</title>
+<link rel="stylesheet" href="concept.css?v=1798028894">
 <style>
 body{min-height:100dvh;background:#E9EBF2}
-.w{max-width:1560px;margin:0 auto;padding:22px 40px 56px}
+.w{max-width:2500px;margin:0 auto;padding:22px 28px 56px}
 .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
 h1{font-weight:300;font-size:40px;line-height:1.05;letter-spacing:-.02em}h1 b{font-weight:700}
 .sw{flex:none;display:flex;padding:4px;border-radius:28px;background:#fff}.sw button{height:46px;padding:0 24px;border-radius:23px;font-size:17px;font-weight:600;color:#4F576A}.sw [aria-pressed=true]{background:var(--ink);color:#fff}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}@media (max-width:1899px){.g{grid-template-columns:repeat(3,1fr);gap:56px 28px}}
 .o{min-width:0;display:grid;justify-items:center;align-content:start}
-.o h2{width:var(--pw);font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.015em}.o h2+p{width:var(--pw);min-height:46px;margin:4px 0 12px;font-size:17px;line-height:1.35;color:var(--mut)}
+.o h2{width:var(--pw);font-weight:700;font-size:25px;line-height:1.1;letter-spacing:-.015em}.o h2+p{width:var(--pw);min-height:46px;margin:4px 0 12px;font-size:17px;line-height:1.35;color:var(--mut)}
 .ph{position:relative;width:var(--pw);height:var(--phh);border-radius:calc(54px*var(--k));background:#0B0F1D;box-shadow:0 30px 70px rgba(16,24,64,.24)}
 .ph div{position:absolute;inset:calc(11px*var(--k));overflow:hidden;border-radius:calc(43px*var(--k));background:#fff}
 .ph iframe{display:block;width:390px;height:800px;border:0;transform:scale(var(--k));transform-origin:100% 0}
@@ -20,24 +20,30 @@ dl{width:var(--pw);margin:24px 0 0;display:grid;gap:14px}dt{font-size:15px;color
 /* on a phone: one concept at a time, picked by name */
 @media (max-width:899px){
   .w{padding:20px 0 40px}.hd{flex-direction:column;align-items:flex-start;gap:14px;margin:0 20px 16px}h1{font-size:32px}.sw{width:100%}.sw button{flex:1}
-  .g{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px 30px}.g::-webkit-scrollbar{display:none}.o{flex:none;width:calc(100vw - 40px);scroll-snap-align:center}
-  .dt{display:flex;gap:8px;margin:0 20px 18px}.dt button{flex:1;min-height:44px;border-radius:22px;font-size:16px;font-weight:600;background:rgba(255,255,255,.6)}.dt [aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+  .g{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px 30px}.g::-webkit-scrollbar{display:none}.o{flex:none;width:min(412px,calc(100vw - 40px));scroll-snap-align:center}
+  .dt{display:flex;gap:6px;margin:0 20px 18px;max-width:560px}.dt button{flex:1;min-width:0;min-height:44px;padding:0 4px;border-radius:22px;font-size:15px;font-weight:600;background:rgba(255,255,255,.6)}.dt [aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 }
 </style></head><body><div class="w">
-<header class="hd"><h1>עמוד הבית של FlyAll, <b>בשלוש דרכים</b></h1><div class="sw" role="group" aria-label="מי נכנס לעמוד"><button type="button" data-w="high" aria-pressed="true">לקוח מחובר</button><button type="button" data-w="guest" aria-pressed="false">אורח</button></div></header>
-<nav class="dt" aria-label="בחירת קונספט"><button type="button" aria-pressed="true">חיפוש</button><button type="button" aria-pressed="false">סול</button><button type="button" aria-pressed="false">תזוזה</button></nav>
+<header class="hd"><h1>עמוד הבית של FlyAll, <b>בשש דרכים</b></h1><div class="sw" role="group" aria-label="מי נכנס לעמוד"><button type="button" data-w="high" aria-pressed="true">לקוח מחובר</button><button type="button" data-w="guest" aria-pressed="false">אורח</button></div></header>
+<nav class="dt" aria-label="בחירת קונספט"><button type="button" aria-pressed="true">חיפוש</button><button type="button" aria-pressed="false">יעד</button><button type="button" aria-pressed="false">סול</button><button type="button" aria-pressed="false">מפה</button><button type="button" aria-pressed="false">אריחים</button><button type="button" aria-pressed="false">קיר</button></nav>
 <main class="g">
   <section class="o"><h2>החיפוש במרכז</h2><p>למי שכבר יודע מה הוא מחפש, ורוצה להזמין.</p><div class="ph"><div><iframe title="החיפוש במרכז" src="index.html#a-high" allow="autoplay"></iframe></div></div>
     <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>ארבעת המוצרים והטופס פתוחים במסך הראשון</dd></div><div><dt>שיתופי פעולה</dt><dd>אייר חיפה מופיעה אחרי שמחפשים טיסה ליעד שלה</dd></div><div><dt>סול</dt><dd>שדה בתוך הטופס, וליווי בצד המסך</dd></div></dl><a class="full" href="index.html#a-high" target="_blank">לפתוח במסך מלא</a></section>
+  <section class="o"><h2>נכנסים דרך היעד</h2><p>מקום אחד ממלא את המסך, והחלקה מביאה את הבא.</p><div class="ph"><div><iframe title="נכנסים דרך היעד" src="index.html?home=world#a-high" allow="autoplay"></iframe></div></div>
+    <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>החיפוש המקופל מעל התמונה, ומלון וטיסה על כל יעד</dd></div><div><dt>שיתופי פעולה</dt><dd>אייר חיפה היא כפתור הטיסה ביעדים שלה, Allstars הוא יעד</dd></div><div><dt>סול</dt><dd>בתוך כל יעד: שואלים אותה עליו</dd></div></dl><a class="full" href="index.html?home=world#a-high" target="_blank">לפתוח במסך מלא</a></section>
   <section class="o"><h2>סול בונה את הטיול</h2><p>למי שיש לו רעיון, ורוצה שמישהו יסדר את השאר.</p><div class="ph"><div><iframe title="סול בונה את הטיול" src="concept-sol.html#member" allow="autoplay"></iframe></div></div>
     <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>משפט אחד, ומסמנים מה נכנס לטיול</dd></div><div><dt>שיתופי פעולה</dt><dd>נכנסים לטיול עצמו: הטיסה, המבצע והנקודות</dd></div><div><dt>סול</dt><dd>היא העמוד: בונה, מסבירה ושמה לב לדברים</dd></div></dl><a class="full" href="concept-sol.html#member" target="_blank">לפתוח במסך מלא</a></section>
-  <section class="o"><h2>עמוד שזז קצת</h2><p>אותו חיפוש, והתמונות והיעדים מתעוררים כשגוללים.</p><div class="ph"><div><iframe title="עמוד שזז קצת" src="index.html?move=1#a-high" allow="autoplay"></iframe></div></div>
-    <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>החיפוש נשאר במקום ולא זז</dd></div><div><dt>שיתופי פעולה</dt><dd>אייר חיפה מופיעה אחרי שמחפשים טיסה ליעד שלה</dd></div><div><dt>סול</dt><dd>שדה בתוך הטופס, וליווי בצד המסך</dd></div></dl><a class="full" href="index.html?move=1#a-high" target="_blank">לפתוח במסך מלא</a></section>
+  <section class="o"><h2>לאן הכסף מגיע</h2><p>קובעים תקציב, והמפה מראה מה נכנס בו.</p><div class="ph"><div><iframe title="לאן הכסף מגיע" src="index.html?home=map#a-high" allow="autoplay"></iframe></div></div>
+    <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>החיפוש מעל המפה, ומכל יעד יוצאים למלון או לטיסה</dd></div><div><dt>שיתופי פעולה</dt><dd>כל שותף הוא שכבה על המפה: אייר חיפה, Allstars</dd></div><div><dt>סול</dt><dd>שכבה משלה: מסמנת איפה חם בפברואר</dd></div></dl><a class="full" href="index.html?home=map#a-high" target="_blank">לפתוח במסך מלא</a></section>
+  <section class="o"><h2>הכול באריחים</h2><p>מספר אחד גדול למעלה, וכל השאר באריחים.</p><div class="ph"><div><iframe title="הכול באריחים" src="index.html?home=tiles#a-high" allow="autoplay"></iframe></div></div>
+    <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>שדה אחד למעלה, וארבעה כפתורים עגולים מתחת למבצע</dd></div><div><dt>שיתופי פעולה</dt><dd>לכל שותף אריח קבוע משלו</dd></div><div><dt>סול</dt><dd>אחד מארבעת הכפתורים, ואריח עם שאלות</dd></div></dl><a class="full" href="index.html?home=tiles#a-high" target="_blank">לפתוח במסך מלא</a></section>
+  <section class="o"><h2>קיר תמונות</h2><p>גוללים תמונות, ושומרים את מה שאוהבים.</p><div class="ph"><div><iframe title="קיר תמונות" src="index.html?home=wall#a-high" allow="autoplay"></iframe></div></div>
+    <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>החיפוש על התמונות, ומכל תמונה יוצאים להזמנה</dd></div><div><dt>שיתופי פעולה</dt><dd>כל שותף הוא תמונה בקיר, לצד היעדים</dd></div><div><dt>סול</dt><dd>תמונה בקיר, ושאלה מתוך כל יעד</dd></div></dl><a class="full" href="index.html?home=wall#a-high" target="_blank">לפתוח במסך מלא</a></section>
 </main></div>
 <script>
 {
   const all = s => [...document.querySelectorAll(s)], g = document.querySelector('.g'), sw = all('.sw button'), tabs = all('.dt button'), cols = all('.o'), fr = all('iframe'), links = all('.full');
-  const fit = () => { const w = cols[0].clientWidth, k = Math.min(1, w / 412, Math.max(.68, (innerHeight - (innerWidth < 900 ? 90 : 214)) / 822)); document.body.style.cssText = `--k:${k};--pw:${412 * k}px;--phh:${822 * k}px`; };
+  const fit = () => { const w = cols[0].clientWidth, k = Math.min(1, w / 412, Math.max(.6, (innerHeight - (innerWidth < 900 ? 90 : 214)) / 822)); document.body.style.cssText = `--k:${k};--pw:${412 * k}px;--phh:${822 * k}px`; };
   fit(); addEventListener('resize', fit);
   let who = 'high'; const tag = p => p.startsWith('index') ? `#a-${who}` : who === 'guest' ? '#guest' : '#member', home = fr.map(f => f.getAttribute('src').split('#')[0]), tell = () => fr.forEach((f, i) => { let there = ''; try { there = f.contentWindow.location.pathname; } catch { } if (there && !there.endsWith(home[i].split('?')[0])) f.src = `${home[i]}${home[i].includes('?') ? '&' : '?'}r=${Date.now()}${tag(home[i])}`; else f.contentWindow.postMessage({ seg: who }, '*'); });      /* a phone that moved on to another page goes back to its home page */
   sw.forEach(b => { b.onclick = () => { who = b.dataset.w; sw.forEach(x => x.setAttribute('aria-pressed', x === b)); links.forEach(a => { const p = a.getAttribute('href').split('#')[0]; a.href = p + tag(p); }); tell(); }; });
