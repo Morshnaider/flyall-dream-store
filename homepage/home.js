@@ -286,7 +286,7 @@ cart.onclick = e => {
 $('.c-pts input').onchange = e => { byPts = e.target.checked; drawCart(); };
 /* --- the points, said as what they take off: one line in the budget card, next to the money (Mor). New users get their gift in the lead --- */
 const drawLess = () => {
-  $('#extras .sub').textContent = `מוסיפים רק מה שצריך.${BALANCE ? ' אפשר לשלם גם בנקודות.' : ''}`;
+  $('#extras .sub').textContent = `eSIM, טרקלין, העברה וביטוח${BALANCE ? ', גם בנקודות' : ''}`;
   $$('#extras .x-pt').forEach(x => { x.hidden = !BALANCE; });
   $('.p-off').hidden = !BALANCE;
   $('.p-off').innerHTML = `יש לך <b>${ils(Math.floor(BALANCE * (thu ? NIGHT : 1)))} הנחה</b> מהנקודות${thu ? ', עד חצות' : ''}`;
@@ -1028,7 +1028,7 @@ const drawWorld = () => { hi = hc = 0;
 const HOT = PLACES.find(p => p.deal), mad = $('.crazy');
 /* points where the decision is (Mor, 18.12.2026, option B): the tier is a ring on the avatar, and the balance is inside each price, not a block over the search. The pill stays in the presenter's bar */
 let ptsWay = (() => { try { return sessionStorage.getItem('flyall-pts') || 'av'; } catch { return 'av'; } })();
-const afterPts = p => { if (!BALANCE || ptsWay !== 'av') return ''; const s = bill(p), left = s.net - worth(p); return left <= 0 ? 'כולו על הנקודות שלך' : `${ils(Math.ceil(left / span(p)))} אחרי הנקודות שלך`; };      /* the whole stay, for the people on the price, spread back over a person and a night */
+const afterPts = p => { if (!BALANCE || ptsWay !== 'av') return ''; const s = bill(p), left = s.net - worth(p); return left <= 0 ? 'מכוסה בנקודות שלך' : `${ils(Math.ceil(left / span(p)))} אחרי הנקודות שלך`; };      /* the whole stay, for the people on the price, spread back over a person and a night */
 const ringAv = () => { const me = RANKS[rankAt()], on = ptsWay === 'av' && who !== 'guest'; $$('.av,.fa-dh__avatar').forEach(a => { const mob = a.classList.contains('av'), base_ = mob ? 'החשבון שלי והתפריט' : 'האזור שלי'; a.classList.toggle('tier-av', on); if (on) a.dataset.t = me.k; else delete a.dataset.t; const m = $('.av-mark', a); if (m) m.remove(); if (on) a.insertAdjacentHTML('beforeend', `<i class="av-mark" aria-hidden="true">${ETCH(me.k)}</i>`); a.setAttribute('aria-label', on ? `${base_}, מעמד ${me.t}` : base_); }); document.body.classList.toggle('pts-av', ptsWay === 'av'); $$('.fa-points,.fa-dh__points').forEach(x => { x.classList.toggle('pts-go', on); x.classList.toggle('tier-av', on); if (on) x.dataset.t = me.k; else delete x.dataset.t; const c_ = $('.pts-coin', x); if (c_) c_.remove(); if (on) x.insertAdjacentHTML('afterbegin', `<i class="pts-coin" aria-hidden="true">${ETCH(me.k)}</i>`); if (on && !$('.pts-chev', x)) x.insertAdjacentHTML('beforeend', '<svg class="pts-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'); if (on) x.setAttribute('aria-label', `מעמד ${me.t}, ${n(BALANCE)} נקודות. לכל המעמדות`); else x.removeAttribute('aria-label'); }); };
 const inPts = v => BALANCE ? `או ${n(Math.ceil(Math.round(v) / (thu ? NIGHT : 1)))} נק׳` : '';      /* whoever has points sees every price in points too (Mor, 17.12.2026) */
 const drawHot = () => {
@@ -1142,6 +1142,7 @@ const TK_ROWS = [
   box.innerHTML = `<h3>להוסיף לטיול לפריז</h3><ul>${TK_ROWS.map(([t, d]) => `<li><button type="button"><svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></li>`).join('')}</ul>`;
   box.addEventListener('click', e => { if (e.target.closest('button')) $('#extras').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); });
 }
+$('.b-ask').onclick = e => { const b = e.target.closest('button'); if (b) herAt(b.textContent); };
 $('#solband form').onsubmit = e => { e.preventDefault(); const i = $('#solband input'), said = i.value.trim() || i.placeholder; i.value = ''; ver === 'a' ? herAt(said) : meet(said); };
 
 /* --- the menu. Hotels opens the search by dates (version A's first screen stands in for that page); the logo goes back --- */
@@ -1181,10 +1182,12 @@ const ORDER = {
    A guest: why here (cheaper than Booking), the card, then the deals. A member: the searches they left first. Someone with a trip gets one line about it under the search (.glance, as Airbnb does), so the deals stay on the first screen; it leads to their order, and the full trip card is further down (Mor, 22.12.2026). The recent searches leave the deals for a shelf of their own (#again), and Sol's band goes: Sol is in the search and in the corner */
 let split = true;
 const ORDER2 = {      /* "בואו לראות איך זה שם" always sits right under the Dream Store (Mor, 22.12.2026) */
-  guest: ['why', 'card', 'deals', 'again', 'dream', 'sol', 'extras', 'faq'],
-  member: ['again', 'deals', 'dream', 'sol', 'why', 'extras', 'faq'],
-  trip: ['deals', 'again', 'trip', 'dream', 'sol', 'why', 'extras', 'faq'],
+  guest: ['why', 'card', 'deals', 'again', 'dream', 'sol', 'extras', 'solband', 'faq'],
+  member: ['deals', 'again', 'dream', 'sol', 'why', 'extras', 'solband', 'faq'],
+  trip: ['deals', 'again', 'trip', 'dream', 'sol', 'why', 'extras', 'solband', 'faq'],
 };
+/* from the feedback page (Mor, 23.12.2026): once Allstars is live it comes right after the search, before the deals. A switch beside the phone, or ?allstars=live */
+let STAR = /[?&]allstars=live/.test(location.search);
 const HAS = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200 }, BUYER = { high: 1, plat: 1 };
 let booked = true;
 let ver = 'a';
@@ -1193,14 +1196,15 @@ const show = () => {
   visit = null; document.body.classList.remove('visit');
   const look = mix ? 'mix' : clean ? 'clean' : thin ? 'thin' : white ? 'white' : soft ? 'soft' : ''; document.body.classList.toggle('is-white', look === 'white' || look === 'thin'); document.body.classList.toggle('is-thin', look === 'thin'); document.body.classList.toggle('is-soft', look === 'soft'); document.body.classList.toggle('is-clean', clean || mix); document.body.classList.toggle('is-mix', mix);
   if ($('#sc').dataset.k !== look) { $('#sc').value = $('#sc').dataset.k = look; $('#sg').value = look === 'clean' || look === 'soft' ? 2 : 1; $('#sg').onchange(); }      /* the quiet look gets the planet as it is */
-  if (parent !== self) parent.postMessage({ clean, soft, who, split, promo: PROMO, deals: DEALS.map(d => d.hot ? 'בעל הבית השתגע' : d.t), view: VIEW, short: SHORT }, '*'); paintView();
+  if (parent !== self) parent.postMessage({ clean, soft, who, split, promo: PROMO, deals: DEALS.map(d => d.hot ? 'בעל הבית השתגע' : d.t), view: VIEW, short: SHORT, star: STAR }, '*'); paintView();
   const b = ver === 'b', c = ver === 'c', host = $('#shelves'); BALANCE = HAS[who]; if (who === 'guest' || who === 'new') booked = false;
   document.body.classList.toggle('is-guest', who === 'guest'); document.body.classList.toggle('is-trip', booked); here('');
   FlyMenu.paint(who, BALANCE);
   $$('.fa-points,.fa-dh__points').forEach(p => { const x = $$('b,span', p).filter(e => !e.children.length && /[\d,]{1,}/.test(e.textContent)).pop(); if (x) x.textContent = x.textContent.replace(/[\d,]+/, n(BALANCE)); });
   $('.top').hidden = b || c; O.hidden = !b; document.body.classList.toggle('is-fan', fan && ver === 'a'); if (!b) document.body.classList.toggle('is-chic', fan && ver === 'a'); if (talk && !b) out(); document.body.classList.toggle('res', !!talk && b);
   $$('#shelves > section').forEach(s => { s.hidden = true; });
-  const O2 = split && ver === 'a', of_ = O2 ? ORDER2 : ORDER, line_ = of_[booked ? 'trip' : of_[who] ? who : 'member']; document.body.classList.toggle('is-split', O2); $(O2 ? '#again' : '#deals').append($('.recent')); $('#sr').value = split ? 'split' : ''; $('#sr').disabled = ver !== 'a'; (fan && ver === 'a' ? ['fash', ...line_] : line_).forEach(id => { const s = document.getElementById(id); s.hidden = id === 'solband' && (b || c); host.append(s); });
+  const O2 = split && ver === 'a', of_ = O2 ? ORDER2 : ORDER, line_ = of_[booked ? 'trip' : of_[who] ? who : 'member']; document.body.classList.toggle('is-split', O2); $(O2 ? '#again' : '#deals').append($('.recent')); $('#sr').value = split ? 'split' : ''; $('#sr').disabled = ver !== 'a'; { const up = O2 && STAR ? ['dream', ...line_.filter(x => x !== 'dream')] : line_; document.body.classList.toggle('is-star', O2 && STAR); (fan && ver === 'a' ? ['fash', ...up] : up).forEach(id => { const s = document.getElementById(id); s.hidden = id === 'solband' && (b || c); host.append(s); }); }
+  $('.b-ask').innerHTML = (BALANCE ? [PTS_ASK, 'סופ״ש זוגי עד 2,000 ש״ח'] : ['סופ״ש זוגי עד 2,000 ש״ח', 'הופעה או משחק באירופה']).map(t => `<button type="button">${t}</button>`).join('');
   FlyAsk.turnOn(c);
   hiA(); fanCard(); nightCard(); drawPts(c || ptsWay === 'av' && !b ? null : $(b ? '.say .pts' : '.top .pts')); ringAv(); $('#sp').hidden = ver !== 'a'; $('#sp').value = ptsWay; if (!b) drawSearch(); drawMe(); drawLess(); drawCart(); lay(pos); drawHot(); if (b) drawWorld(); drawTales();
   document.body.classList.toggle('is-calm', calm); $('#se').value = calm ? 'calm' : ''; $('#se').disabled = !b; document.body.classList.toggle('is-two', two); $('#sq').value = two ? 'two' : ''; $('#sq').disabled = !b;
@@ -1408,11 +1412,19 @@ const fillIn = (know, p) => {                            /* only what was said, 
   return { did: `מילאתי בחיפוש: ${did.join(', ')}`, undo: () => { Object.assign(S, was_); draw_([]); } };
 };
 const cards3 = (of, know) => FlyAskAs(know, () => of.map(p => ({ t: p.t, img: pic(p) || '', pos: pos_(p) || '', price: `${p.pack ? '' : 'החל מ־'}${ils(night(p))}${nest ? ' ללילה' : ''}`, sub: nest ? about(p) : p.pack ? `לאדם, ${p.d}` : `לאדם ללילה, ${about(p)}`, href: p.pack ? p.e !== undefined ? toDream(p.e) : '#' : stayUrl(p) })));
+/* what the points give, asked in one tap (the feedback page: "מה אני יכול לקנות בנקודות שלי?"): what they are worth, hotels they cover in full, and the add-ons they cover */
+const PTS_ASK = 'מה אני יכול לקנות בנקודות שלי?', FULL = 'מכוסה בנקודות שלך';
+const ptsBuy = () => {
+  FlyAsk.forget(); const next = ['סופ״ש זוגי עד 2,000 ש״ח', 'בטן גב לשבוע, במקום חם']; if (!BALANCE) return { line: 'עוד אין לך נקודות. כל קנייה בכרטיס FlyAll צוברת נקודות לחופשה.', next };
+  const all = PLACES.filter(p => !p.pack && p.i), full = all.filter(p => afterPts(p) === FULL), of = (full.length ? full : all).slice(0, 3), adds = SHOP.filter(x => x.p <= BALANCE).slice(0, 3).map(x => x.t);
+  return { line: `יש לך <b>${n(BALANCE)} נקודות</b>, ששוות <b>${ils(BALANCE)}</b>. ${full.length ? 'הן מכסות מלון שלם ביעדים האלה' : 'הן מורידות מהמחיר של כל מלון, למשל'}${adds.length ? `, או תוספות כמו ${adds.slice(0, -1).join(', ')}${adds.length > 1 ? /^[א-ת]/.test(adds[adds.length - 1]) ? ' ו' : ' ו־' : ''}${adds[adds.length - 1]}` : ''}.`, cards: cards3(of, null), next };
+};
 FlySol.init({
   get page() { return nest ? 'world' : 'home'; }, head: () => nest ? 'לאן בא לכם?' : 'איזו חופשה מחפשים?', slot: () => herSlots[nest ? 1 : 0], opener: () => nest ? $$('.slg').find(b => b.offsetParent) : FlySol.way === 'field' ? herPill : call,
-  asks: () => nest ? ['איפה חם בפברואר?', 'משהו קרוב וזול', 'עיר רומנטית לסופ״ש'] : booked ? ['מה חסר לטיול בפריז?', 'סופ״ש זוגי עד 2,000 ש״ח', 'בטן גב לשבוע, במקום חם'] : ['סופ״ש זוגי עד 2,000 ש״ח', 'בטן גב לשבוע, במקום חם', 'הופעה או משחק באירופה'],
+  asks: () => nest ? ['איפה חם בפברואר?', 'משהו קרוב וזול', 'עיר רומנטית לסופ״ש'] : booked ? [...(BALANCE ? [PTS_ASK] : []), 'מה חסר לטיול בפריז?', 'סופ״ש זוגי עד 2,000 ש״ח', 'בטן גב לשבוע, במקום חם'] : [...(BALANCE ? [PTS_ASK] : []), 'סופ״ש זוגי עד 2,000 ש״ח', 'בטן גב לשבוע, במקום חם', 'הופעה או משחק באירופה'],
   size: h => { herH = h; docked(); }, opened: () => steer(), mind: () => FlyAsk.mind(), recall: m => FlyAsk.recall(m), forget: () => FlyAsk.forget(),
   think: said => {
+    if (!nest && /לקנות בנקודות|לקבל בנקודות/.test(said)) return ptsBuy();
     if (booked && !nest && /חסר|לפני הטיסה|להזמין לטיול|טרקלין|העברה|e-?sim|איסים/i.test(said)) { $('#extras').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); return { line: 'הטיסה והמלון כבר מסודרים. נשאר להוסיף <b>eSIM, העברה לשדה או טרקלין</b>. הבאתי אתכם אליהם, כאן מאחור.', next: ['סופ״ש זוגי עד 2,000 ש״ח', 'בטן גב לשבוע, במקום חם'] }; }
     if (/^איפה/.test(said) || FlySol.starts(said)) FlyAsk.forget();      /* a new question, not more about the last one */
     const a = FlyAsk.think(said), of = (a.of || []).filter(Boolean), told = {}; hear(said, told); const know = a.know ? { ...a.know, ...told } : null; if (of.length === 1 && !of[0].pack && told.where && (told.dates || told.kids || told.m != null) && !/\?|מתי|מתאים|כדאי/.test(said)) { a.line = `הכנתי את החיפוש ל<b>${of[0].t}</b>. ${SAY[of[0].t]}.`; a.next = ['מתי הכי זול?', 'מה עושים שם?']; }      /* told, not asked: a search, not a question about the place */
@@ -1429,7 +1441,7 @@ drawSearch(); fromHash(); hint();
 { const g = new URLSearchParams(location.search).get('go'); if (g && /^(home|hotels|ask|deals|dream|points|earn)$/.test(g)) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => go(g, true), 350); } }      /* sent here from the menu of another page */
 /* --- the buttons beside the phone switch the segment (Mor, 20.12.2026). No popup on the way in: plain cards, full-screen stories and a popup with Sol were all tried that day and all dropped --- */
 addEventListener('message', e => {
-  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (cards[e.data.promo]) { promo(e.data.promo); show(); $('#deals').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); return; } if (typeof e.data.short === 'boolean') { setShort(e.data.short); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
+  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (cards[e.data.promo]) { promo(e.data.promo); show(); $('#deals').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); return; } if (typeof e.data.star === 'boolean') { STAR = e.data.star; show(); scrollTo({ top: 0 }); return; } if (typeof e.data.short === 'boolean') { setShort(e.data.short); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
   if (!e.data.seg) return; const w = e.data.seg, sw = $('#sw');
   if (sw.value !== w) { sw.value = w; sw.dispatchEvent(new Event('change', { bubbles: true })); }
   scrollTo({ top: 0 });
@@ -1483,7 +1495,7 @@ function drawRecent() {
   const KIND = { stay: 'מלון', fly: 'טיסה', pack: 'חבילת חוויה' };
   const ICO = { stay: '<path d="M3 19v-8m0 4h18m0 4v-6a3 3 0 0 0-3-3h-8v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/>', fly: '<path d="M10.5 13.5 4 12l-1 1 6 3 3 6 1-1-1.5-6.5L17 9.5c1.3-1.3 2-3 1.5-4-1-.5-2.7.2-4 1.5z"/>', pack: '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM10 6v12"/>' };
   const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
-  box.innerHTML = `<h2>להמשיך <b>מאיפה שעצרת</b></h2><div class="rc-row">${all.map((r, i) => `<button type="button" class="rc" data-r="${i}">
+  box.innerHTML = `<h2>להמשיך <b>מאיפה שעצרת</b></h2><p class="sub">החיפושים האחרונים שלך, במחיר של עכשיו</p><div class="rc-row">${all.map((r, i) => `<button type="button" class="rc" data-r="${i}">
     <span class="rc-ph">${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : `<i class="rc-blank">${ic(r.k)}</i>`}<em class="rc-k">${ic(r.k)}${KIND[r.k]}</em>${r.d ? `<em class="rc-d">↓ ${r.d}</em>` : ''}</span>
     <span class="rc-tx"><b>${r.t}</b><small>${r.s || 'עוד בלי תאריכים'}</small>${r.p ? `<span class="rc-p${r.hot ? ' hot' : ''}">${r.p}</span>` : ''}<span class="rc-go">להמשיך לחפש<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span></button>`).join('')}</div>`;
   box.onclick = e => { const b = e.target.closest('.rc'); if (!b) return; const r = all[b.dataset.r];

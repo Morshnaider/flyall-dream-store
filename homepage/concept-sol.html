@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyAll: סול בונה את הטיול</title>
+<link rel="stylesheet" href="concept.css?v=1798027306">
+<style>
+/* one sentence builds the whole trip. Paper, big type, and only the words you can change have colour */
+body{background:#F4F1FA;padding-bottom:110px;overflow-x:hidden}
+main{max-width:560px;margin:0 auto;padding:0 20px}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:560px;margin:0 auto;padding:0 20px}.hd img{width:96px;height:auto}
+.hd button{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:600;font-size:16px}.hd .i{width:21px;height:21px}
+.sol{display:flex;align-items:center;gap:12px;margin-top:6px}
+.face{position:relative;flex:none;width:58px;height:58px;border-radius:50%;padding:2.500px;background:var(--grad)}.face video,.face img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #F4F1FA}
+.sol p{font-size:18px;line-height:1.25}.sol small{display:block;font-size:14px;color:var(--mut)}
+.say{margin:20px 0 0;font-weight:300;font-size:43px;line-height:1.24;letter-spacing:-.02em}
+.say button{font-weight:700;letter-spacing:-.02em;color:#5A35C8;border-bottom:3px solid #CDBDF5;line-height:1.02;transition:color .2s,border-color .2s}
+.say button[aria-expanded=true]{color:#C22AB6;border-color:var(--pink)}
+.opts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px -20px 0;padding:2px 20px}.opts::-webkit-scrollbar{display:none}
+.opts button{flex:none;height:44px;padding:0 18px;border-radius:22px;background:#fff;font-size:16px;font-weight:500}.opts [aria-pressed=true]{background:var(--ink);color:#fff}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.kinds button{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;height:78px;border-radius:22px;background:#E7E1F5;font-size:16px;font-weight:500;color:#443C5E;transition:.2s}
+.kinds .i{width:25px;height:25px}.kinds [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 10px 24px rgba(58,26,124,.12)}.kinds [aria-pressed=true] .i{color:var(--purple)}
+.kinds [aria-pressed=true]::after{content:"";position:absolute;top:7px;left:7px;width:17px;height:17px;border-radius:50%;background:var(--purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4L18 8'/%3E%3C/svg%3E") center/13px no-repeat}
+.kinds .soon{background:none;box-shadow:inset 0 0 0 1.500px #D6CDEB;color:#6A6382}.kinds .soon small{font-size:12px;line-height:1}
+.ask{display:flex;align-items:center;margin-top:10px;height:54px;padding:0 20px 0 5px;border-radius:27px;background:#fff}.ask input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:16px}.ask input::placeholder{color:#5D6373}.ask:focus-within{box-shadow:0 0 0 2px var(--purple)}
+.ask button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff}
+/* the trip that comes out of the sentence */
+.trip{margin-top:26px;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(58,26,124,.16)}
+.tp{position:relative;height:216px;color:#fff;overflow:hidden}.tp>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tp::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,7,22,.82),transparent 68%)}
+.tp div{position:absolute;z-index:1;inset:auto 22px 18px}.tp h2{font-weight:700;font-size:40px;line-height:1;letter-spacing:-.02em}.tp p{margin-top:6px;font-size:17px}
+.hint{display:flex;gap:11px;align-items:center;padding:16px 20px;background:#F7F3FF;font-size:16px;line-height:1.3}.hint img{flex:none;width:34px;height:34px;border-radius:50%}
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;margin:0 20px;padding:15px 0;border-bottom:1px solid #EAE6F3}
+.row>img,.row>i{width:62px;height:62px;border-radius:18px;object-fit:cover}.row>i{display:grid;place-items:center;background:#EFEAFB;color:var(--purple)}.row>img.hfa{object-fit:contain;background:#E4F1FB;padding:3px}
+.row b{display:block;font-weight:700;font-size:18px;line-height:1.2}.row small{display:block;margin-top:3px;font-size:15px;color:var(--mut);line-height:1.25}.row small.g{color:#0F7A47;font-weight:600}.row strong{font-weight:700;font-size:18px;text-align:left}.row s{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.pts{display:flex;align-items:center;justify-content:space-between;gap:14px;width:calc(100% - 40px);margin:0 20px;padding:15px 0;text-align:right;font-size:17px}.pts i{flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:#C9C3D8;transition:.2s}.pts i::after{content:"";position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}.pts[aria-checked=true] i{background:var(--purple)}.pts[aria-checked=true] i::after{transform:translateX(-20px)}
+.sum{padding:4px 20px 20px}.sum p{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;font-size:17px}.sum p b{font-weight:800;font-size:34px;letter-spacing:-.02em}
+.trip.in .row,.trip.in .hint{animation:up .5s backwards cubic-bezier(.2,.8,.2,1)}.trip.in .row:nth-child(2){animation-delay:.08s}.trip.in .row:nth-child(3){animation-delay:.16s}.trip.in .row:nth-child(4){animation-delay:.24s}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.note{margin-top:12px;text-align:center;font-size:14px;color:var(--mut)}
+/* what she noticed: a letter with a few big subjects, not shelves */
+.feed{margin-top:56px;display:grid;gap:14px}.feed>h2{margin-bottom:8px;font-weight:300;font-size:34px;line-height:1.1;letter-spacing:-.02em}.feed>h2 b{font-weight:700}
+.c{position:relative;overflow:hidden;border-radius:32px;background:#fff;padding:24px 22px}.c h3{font-weight:700;font-size:28px;line-height:1.08;letter-spacing:-.015em}.c h3+p{margin-top:7px;font-size:17px;color:var(--mut)}
+.c.ph{min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#0B0F22}.c.ph>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c.ph::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to top,rgba(6,7,22,.9) 8%,rgba(6,7,22,.35) 55%,transparent)}.c.ph>*{position:relative;z-index:1}.c.ph>:is(img,video){position:absolute;z-index:0}.c.ph h3{font-size:36px}.c.ph h3+p{color:#fff}
+.wh{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;margin-top:18px;border-radius:26px;background:#fff;color:var(--blue);font-weight:700;font-size:17px;width:100%}.wh .i{width:19px;height:19px;stroke-width:2.200}
+.mk{direction:ltr;align-self:flex-start;margin-bottom:10px;font-weight:800;font-size:24px;letter-spacing:-.02em}.mk small{font-weight:500;font-size:15px;letter-spacing:0}
+.add{display:grid;gap:10px;margin-top:18px}.add li{display:grid;grid-template-columns:72px 1fr 46px;gap:14px;align-items:center}.add img{width:72px;height:72px;border-radius:20px;object-fit:cover}.add b{display:block;font-size:18px;font-weight:700;line-height:1.2}.add span{font-size:16px;color:var(--mut)}
+.add button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#EFEAFB;color:var(--ink);transition:.2s}.add button[aria-pressed=true]{background:var(--purple);color:#fff}
+.rm{display:grid;grid-template-columns:1fr 124px;gap:16px;align-items:center;width:100%;text-align:right}.rm img{width:124px;height:140px;border-radius:24px;object-fit:cover}.rm .g{color:#0F7A47;font-weight:700}.rm .lk{display:flex;align-items:center;gap:6px;margin-top:12px;color:var(--blue);font-weight:700}.rm .lk .i{width:18px;height:18px}
+.cov{background:radial-gradient(80% 90% at 0 0,#F63DE4,transparent 65%),radial-gradient(90% 100% at 100% 100%,#1B5ECE,transparent 70%),#6B3BE0;color:#fff}.cov h3+p{color:#fff}.cov h3 b{display:block;font-weight:800;font-size:62px;line-height:1;letter-spacing:-.03em}.cov ul{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.cov img{width:100%;height:104px;border-radius:20px;object-fit:cover}.cov li{font-size:15px;font-weight:600;line-height:1.2}.cov li img{margin-bottom:8px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.shop button{padding:0 0 4px;text-align:right}.shop img{width:100%;aspect-ratio:1;border-radius:22px;object-fit:contain;background:#F7F5FB}.shop b{display:block;margin-top:9px;font-size:17px}.shop span{color:var(--mut)}
+.cardc{background:#0B0F22;color:#fff;padding-bottom:24px}.cardc h3+p{color:#fff}.cardc .im{height:176px;margin:-8px 0 14px;display:grid;place-items:center}.cardc .im span{position:relative;width:118px;height:189px;overflow:hidden;transform:rotate(-78deg)}.cardc .im img{position:absolute;left:-88px;top:-21px;width:243px;max-width:none}
+.fine{margin-top:14px;font-size:12px;opacity:.8}
+.vs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.vs div{flex:1;padding:15px 16px;border-radius:20px;background:#F1EDF8;font-size:16px}.vs b{display:block;font-size:28px;font-weight:800;line-height:1.1}.vs s{text-decoration-color:#D6246E;text-decoration-thickness:3px;font-weight:600}.vs .f{background:var(--grad);color:#fff}
+.bar{position:fixed;z-index:20;inset:auto 0 0;display:flex;align-items:center;gap:14px;padding:12px 20px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -10px 30px rgba(58,26,124,.1);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.bar.on{transform:none}.bar p{flex:1;font-size:15px;line-height:1.2}.bar b{display:block;font-size:22px;font-weight:800}.bar .go{width:auto;height:50px;padding:0 24px}
+@media (min-width:900px){.say{font-size:62px}}
+</style></head><body>
+<header class="hd"><img src="../assets/header-desktop/logo.svg" alt="FlyAll"><button type="button" class="me"></button></header>
+<main>
+  <div class="sol"><span class="face"><video muted loop playsinline poster="sol/live.jpg" data-src="sol/live.mp4" aria-hidden="true"></video></span><p class="hi"></p></div>
+  <h1 class="say"></h1>
+  <div class="opts" role="group" hidden></div>
+  <div class="kinds" role="group" aria-label="מה להכניס לטיול"></div>
+  <form class="ask"><input aria-label="לכתוב לסול" placeholder="או לכתוב לסול במילים שלך" autocomplete="off"><button aria-label="שליחה לסול"></button></form>
+  <section class="trip" aria-live="polite" aria-label="הטיול שסול בנתה"></section>
+  <p class="note">המחירים להדגמה</p>
+  <section class="feed"></section>
+</main>
+<div class="bar"><p><span></span><b></b></p><button type="button" class="go">להזמנה</button></div>
+<script src="concept.js?v=1798027306"></script>
+<script>
+const CITY = {
+  'אתונה': { img: 'photos/athens.jpg', air: 'אייר חיפה', hfa: 1, fly: 612, stay: 210, was: 300, hint: 'רק היום יש 30% הנחה על המלונות באתונה, אז הכנסתי אותה.' },
+  'פריז': { img: 'photos/paris.jpg', air: 'אל על', x2: 1, fly: 1180, stay: 380, show: ['סלין דיון', 5700, '0_Concert_Crowd_720x1280'], hint: 'בטיסות אל על צוברים פי 2 נקודות.' },
+  'רומא': { img: 'photos/rome.jpg', air: 'טיסה ישירה', fly: 690, stay: 389, hint: 'המלון ירד ב־₪40 מאז החיפוש האחרון.' },
+  'סנטוריני': { img: 'photos/santorini.jpg', air: 'טיסה ישירה', fly: 890, stay: 187, hint: 'בחרתי מלון עם נוף לים.' },
+  'בנגקוק': { img: 'photos/bangkok.jpg', air: 'אל על', x2: 1, fly: 2900, stay: 139, hint: 'בתאילנד הנקודות שוות עכשיו פי 1.5.' },
+  'מדריד': { img: DS + 'posters/0_Football_Soccer_720x1280.jpg', air: 'טיסה ישירה', fly: 980, stay: 320, show: ['אל קלאסיקו', 6200, '0_Football_Soccer_720x1280'], hint: 'אפשר להוסיף גם כרטיס לאל קלאסיקו.' },
+};
+const WHEN = ['בינואר', 'בפברואר', 'בפסח', 'במאי', 'באוגוסט'], WHO = { 'זוג': 2, 'לבד': 1, 'עם הילדים': 4 }, NIGHTS = 3, MINE = 1340;
+const S = { to: 'אתונה', when: 'בינואר', who: 'זוג', stay: true, fly: true, show: false, pts: false }; let open = '', told = '', total = 0;
+const KINDS = [['stay', 'bed', 'מלון'], ['fly', 'fly', 'טיסה'], ['show', 'show', 'חוויה']];
+const word = (k, t) => `<button type="button" data-w="${k}" aria-expanded="${open === k}">${t}</button>`;
+const sentence = () => {
+  $('.say').innerHTML = `טסים ל${word('to', S.to)}<br>${word('when', S.when)}, ${word('who', S.who)}`;
+  const o = $('.opts'), L = open === 'to' ? Object.keys(CITY) : open === 'when' ? WHEN : open === 'who' ? Object.keys(WHO) : []; o.hidden = !L.length;
+  o.innerHTML = L.map(x => `<button type="button" data-v="${x}" aria-pressed="${S[open] === x}">${x}</button>`).join('');
+  $('.kinds').innerHTML = KINDS.map(([k, i, t]) => `<button type="button" data-k="${k}" aria-pressed="${S[k]}">${ic(i)}${t}</button>`).join('') + `<button type="button" class="soon" aria-disabled="true">${ic('car')}<span>רכב<small> בקרוב</small></span></button>`;
+};
+const trip = () => {
+  const c = CITY[S.to], n = WHO[S.who], pack = S.show && c.show, box = $('.trip'); total = 0; const R = [];
+  if (pack) { total = c.show[1] * n; R.push(`<div class="row"><img src="${DS}posters/${c.show[2]}.jpg" alt=""><span><b>${c.show[0]}</b><small>חבילת Allstars${S.fly || S.stay ? ', כולל טיסה ומלון' : ''}</small></span><strong>${ils(total)}</strong></div>`); }
+  if (S.fly) { const p = c.fly * n; if (!pack) total += p; R.push(`<div class="row">${c.hfa ? '<img class="hfa" src="photos/airhaifa.webp" alt="">' : `<i>${ic('fly')}</i>`}<span><b>${c.air === 'טיסה ישירה' ? c.air : `טסים עם ${c.air}`}</b><small${c.hfa || c.x2 ? ' class="g"' : ''}>${c.hfa ? guest ? 'עם הכרטיס אפשר לשלם בנקודות' : 'אפשר לשלם בנקודות' : c.x2 ? 'צוברים פי 2 נקודות' : 'הלוך ושוב'}</small></span><strong>${pack ? 'כלול' : ils(p)}</strong></div>`); }
+  if (S.stay) { const p = c.stay * n * NIGHTS; if (!pack) total += p; R.push(`<div class="row"><img src="${c.img}" alt=""><span><b>מלון במרכז העיר</b><small>${NIGHTS} לילות, ${n === 1 ? 'אורח אחד' : `${n} אורחים`}</small></span><strong>${c.was && !pack ? `<s>${ils(c.was * n * NIGHTS)}</s>` : ''}${pack ? 'כלול' : ils(p)}</strong></div>`); }
+  const off = S.pts && !guest ? Math.min(MINE, total) : 0; total -= off;
+  box.innerHTML = `<div class="tp">${pack ? `<video muted loop playsinline poster="${DS}posters/${c.show[2]}.jpg" data-src="${FILM}${c.show[2]}.mp4"></video>` : `<img src="${c.img}" alt="">`}<div><h2>${S.to}</h2><p>${S.when}, ${S.who}</p></div></div>
+    <p class="hint"><img src="sol/smile.jpg" alt=""><span>${told || c.hint}</span></p>${R.join('')}
+    ${total + off ? guest ? '' : `<button type="button" class="pts" role="switch" aria-checked="${S.pts}"><span>להשתמש ב־<b>${num(MINE)} הנקודות</b> שלי</span><i></i></button>` : ''}
+    <div class="sum" style="${guest ? 'padding-top:16px' : ''}">${total + off ? `<p><span>${n === 1 ? 'סה״כ' : `סה״כ ל־${n} נוסעים`}</span><b>${ils(total)}</b></p><button type="button" class="go">להמשיך להזמנה${ic('back')}</button>` : '<p>בוחרים למעלה מה להכניס לטיול</p>'}</div>`;
+  box.classList.remove('in'); void box.offsetWidth; box.classList.add('in'); filmsIn(box);
+  $('.bar span').textContent = `${S.to}, ${S.when}`; $('.bar b').textContent = ils(total);
+};
+const set = (o, line = '') => { Object.assign(S, o); told = line; if (S.show && !CITY[S.to].show) S.show = false; sentence(); trip(); };
+$('.say').onclick = e => { const b = e.target.closest('button'); if (!b) return; open = open === b.dataset.w ? '' : b.dataset.w; sentence(); const f = $(`.say [data-w="${b.dataset.w}"]`); f && f.focus({ preventScroll: true }); };
+$('.opts').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = open; open = ''; set({ [k]: b.dataset.v }); $(`.say [data-w="${k}"]`).focus({ preventScroll: true }); };
+$('.kinds').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; if (b.matches('.soon')) { toast('השכרת רכב תגיע בקרוב'); return; } const k = b.dataset.k;
+  if (k === 'show' && !S.show && !CITY[S.to].show) set({ show: true, to: 'פריז', when: 'במאי' }, 'מצאתי את סלין דיון בפריז, במאי. הכרטיס, הטיסה והמלון כבר בפנים.');
+  else if (k === 'show' && !S.show) set({ show: true, when: 'במאי' }, `${CITY[S.to].show[0]} ב${S.to}, במאי. הכרטיס, הטיסה והמלון כבר בפנים.`); else set({ [k]: !S[k] });
+  $(`.kinds [data-k=${k}]`).focus({ preventScroll: true });
+};
+$('.trip').onclick = e => { if (e.target.closest('.pts')) { S.pts = !S.pts; trip(); $('.pts').focus({ preventScroll: true }); } else if (e.target.closest('.go')) toast('מכאן ממשיכים לפרטים ולתשלום'); };
+$('.bar .go').onclick = () => toast('מכאן ממשיכים לפרטים ולתשלום');
+$('.ask button').innerHTML = ic('back');
+$('.ask').onsubmit = e => {
+  e.preventDefault(); const i = $('.ask input'), t = i.value.trim(); if (!t) { i.focus(); return; } i.blur(); i.value = '';
+  const o = {}, c = Object.keys(CITY).find(x => t.includes(x)), m = WHEN.find(x => t.includes(x.slice(1))); if (c) o.to = c; if (m) o.when = m;
+  if (/ילד|משפח/.test(t)) o.who = 'עם הילדים'; else if (/לבד/.test(t)) o.who = 'לבד'; else if (/זוג/.test(t)) o.who = 'זוג';
+  if (/הופעה|סלין|מוזיקה/.test(t)) Object.assign(o, { show: true, to: 'פריז', when: 'במאי' }); else if (/משחק|כדורגל|קלאסיקו/.test(t)) Object.assign(o, { show: true, to: 'מדריד', when: 'במאי' }); else if (/ים|חוף|שמש/.test(t) && !c) o.to = 'סנטוריני'; else if (/זול/.test(t) && !c) o.to = 'אתונה';
+  const ok = Object.keys(o).length; set(o, ok ? 'הנה מה שהכנתי. אפשר להחליף כל מילה במשפט.' : 'אפשר לכתוב לי יעד, חודש, עם מי טסים או איזו הופעה בא לכם.'); $('.trip').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+};
+const ADD = [['eSIM לגלישה', 90, 'photos/addon-esim.jpg'], ['טרקלין בנתב״ג', 180, DS + 'perks/premium-lounge.jpg'], ['העברה לשדה ובחזרה', 390, DS + 'perks/vip-transfer.jpg']];
+const star = `<a class="c ph" href="../allstars/pov-reels-v2.html"><video muted loop playsinline poster="${DS}posters/0_Atmosphere_Vibrant_720x1280.jpg" data-src="${FILM}0_Atmosphere_Vibrant_720x1280.mp4"></video><p class="mk">Allstars <small>by FlyAll</small></p><h3>הכוכבים הגדולים בעולם, במרחק נגיעה</h3><p>כרטיס, טיסה ומלון בחבילה אחת</p><span class="wh">לכל החוויות${ic('back')}</span></a>`;
+const shop = `<section class="c"><h3>מוכנים לדרך</h3><p>מזמינים עכשיו, ומקבלים עד הבית</p><div class="shop"><button type="button"><img src="photos/goods-suitcase.jpg" alt=""><b>טרולי FlyAll</b><span>₪1,200</span></button><button type="button"><img src="photos/goods-kit.jpg" alt=""><b>ערכת נסיעה</b><span>₪320</span></button></div><button type="button" class="wh" style="background:#EFEAFB">לחנות המוצרים${ic('back')}</button></section>`;
+const feed = () => {
+  $('.me').innerHTML = guest ? `${ic('me')}כניסה` : `${num(MINE)} נק׳`; $('.hi').innerHTML = guest ? 'היי, אני סול.<small>כותבים משפט, ואני בונה את הטיול</small>' : 'היי מור, אני סול.<small>כותבים משפט, ואני בונה את הטיול</small>';
+  $('.feed').innerHTML = guest ? `<h2>עוד דברים <b>שכדאי לדעת</b></h2>
+    <section class="c"><h3>זול יותר מ־Booking. בהתחייבות.</h3><p>אותו מלון, אותם תאריכים</p><div class="vs"><div>Booking<b><s>₪1,240</s></b></div><div class="f">FlyAll<b>₪1,090</b></div></div></section>
+    <section class="c cardc"><div class="im"><span><img src="photos/flyall-card.webp" alt=""></span></div><h3>הקניות של היום הן הטיסה הבאה</h3><p>כרטיס FlyAll צובר נקודות לחופשה. דמי כרטיס ₪0 בשנה הראשונה, מותנה בחיוב של ₪1 בחודש.</p><button type="button" class="wh">להזמין את הכרטיס${ic('back')}</button><p class="fine">אי עמידה בפירעון ההלוואה או האשראי עלולה לגרור חיוב בריבית פיגורים והליכי הוצאה לפועל. המלווה: כאל מימון בע״מ. הנפקת הכרטיס ומסגרתו כפופה לאישור המנפיק.</p></section>${star}${shop}`
+  : `<h2>מור, <b>שמתי לב לכמה דברים</b></h2>
+    <section class="c"><h3>עוד 5 ימים לפריז</h3><p>הטיסה והמלון מסודרים. אולי חסר עוד משהו?</p><ul class="add">${ADD.map(a => `<li><img src="${a[2]}" alt=""><span><b>${a[0]}</b>${ils(a[1])}</span><button type="button" aria-pressed="false" aria-label="להוסיף ${a[0]}">${ic('plus')}</button></li>`).join('')}</ul></section>
+    <section class="c"><button type="button" class="rm" data-to="רומא"><span><h3>רומא ירדה ב־₪40</h3><p>14–18 בינואר, 2 אורחים</p><p class="g">מ־₪389 לאדם ללילה</p><span class="lk">להמשיך מכאן${ic('back')}</span></span><img src="photos/rome.jpg" alt=""></button></section>
+    <section class="c cov"><h3><b>${num(MINE)}</b>נקודות, וזה מה שהן מכסות</h3><ul><li><img src="photos/bangkok.jpg" alt="">3 לילות בבנגקוק</li><li><img src="${DS}perks/premium-lounge.jpg" alt="">טרקלין ו־eSIM</li><li><img src="photos/airhaifa.webp" style="object-fit:contain;background:#fff" alt="">טיסה לאתונה</li></ul></section>${star}${shop}`;
+  filmsIn($('.feed')); trip();
+};
+$('.feed').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.to) { set({ to: b.dataset.to, when: 'בינואר', who: 'זוג' }); scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+  if (b.closest('.add')) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.innerHTML = ic(on ? 'ok' : 'plus'); toast(on ? 'נוסף לטיול לפריז' : 'הוסר'); return; }
+  toast(b.closest('.shop') ? 'נוסף לעגלה' : b.closest('.cardc') ? 'מכאן ממשיכים להזמנת הכרטיס' : 'מכאן ממשיכים לחנות');
+};
+new IntersectionObserver(([x]) => $('.bar').classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0 && total > 0)).observe($('.trip'));
+filmsIn($('.sol')); sentence(); feed(); onWho(feed);
+</script></body></html>
