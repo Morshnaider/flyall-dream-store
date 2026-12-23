@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlyAll: שלושה קונספטים לעמוד הבית</title>
-<link rel="stylesheet" href="concept.css?v=1798027306">
+<link rel="stylesheet" href="concept.css?v=1798027998">
 <style>
 body{min-height:100dvh;background:#E9EBF2}
 .w{max-width:1560px;margin:0 auto;padding:22px 40px 56px}
@@ -25,23 +25,23 @@ dl{width:var(--pw);margin:24px 0 0;display:grid;gap:14px}dt{font-size:15px;color
 }
 </style></head><body><div class="w">
 <header class="hd"><h1>עמוד הבית של FlyAll, <b>בשלוש דרכים</b></h1><div class="sw" role="group" aria-label="מי נכנס לעמוד"><button type="button" data-w="high" aria-pressed="true">לקוח מחובר</button><button type="button" data-w="guest" aria-pressed="false">אורח</button></div></header>
-<nav class="dt" aria-label="בחירת קונספט"><button type="button" aria-pressed="true">חיפוש</button><button type="button" aria-pressed="false">סול</button><button type="button" aria-pressed="false">יעדים</button></nav>
+<nav class="dt" aria-label="בחירת קונספט"><button type="button" aria-pressed="true">חיפוש</button><button type="button" aria-pressed="false">סול</button><button type="button" aria-pressed="false">תזוזה</button></nav>
 <main class="g">
   <section class="o"><h2>החיפוש במרכז</h2><p>למי שכבר יודע מה הוא מחפש, ורוצה להזמין.</p><div class="ph"><div><iframe title="החיפוש במרכז" src="index.html#a-high" allow="autoplay"></iframe></div></div>
     <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>ארבעת המוצרים והטופס פתוחים במסך הראשון</dd></div><div><dt>שיתופי פעולה</dt><dd>אייר חיפה מופיעה אחרי שמחפשים טיסה ליעד שלה</dd></div><div><dt>סול</dt><dd>שדה בתוך הטופס, וליווי בצד המסך</dd></div></dl><a class="full" href="index.html#a-high" target="_blank">לפתוח במסך מלא</a></section>
   <section class="o"><h2>סול בונה את הטיול</h2><p>למי שיש לו רעיון, ורוצה שמישהו יסדר את השאר.</p><div class="ph"><div><iframe title="סול בונה את הטיול" src="concept-sol.html#member" allow="autoplay"></iframe></div></div>
     <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>משפט אחד, ומסמנים מה נכנס לטיול</dd></div><div><dt>שיתופי פעולה</dt><dd>נכנסים לטיול עצמו: הטיסה, המבצע והנקודות</dd></div><div><dt>סול</dt><dd>היא העמוד: בונה, מסבירה ושמה לב לדברים</dd></div></dl><a class="full" href="concept-sol.html#member" target="_blank">לפתוח במסך מלא</a></section>
-  <section class="o"><h2>נכנסים דרך היעד</h2><p>למי שעוד לא החליט, ורוצה להתאהב במקום.</p><div class="ph"><div><iframe title="נכנסים דרך היעד" src="concept-world.html#member" allow="autoplay"></iframe></div></div>
-    <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>קבוע ליד האגודל, בכל יעד שרואים</dd></div><div><dt>שיתופי פעולה</dt><dd>כל אחד משתלב במסך מלא, עם מסר אחד</dd></div><div><dt>סול</dt><dd>מופיעה ביעדים, ומחכה בשדה החיפוש</dd></div></dl><a class="full" href="concept-world.html#member" target="_blank">לפתוח במסך מלא</a></section>
+  <section class="o"><h2>עמוד שזז קצת</h2><p>אותו חיפוש, והתמונות והיעדים מתעוררים כשגוללים.</p><div class="ph"><div><iframe title="עמוד שזז קצת" src="index.html?move=1#a-high" allow="autoplay"></iframe></div></div>
+    <dl><div><dt>חיפוש אחד לכל המוצרים</dt><dd>החיפוש נשאר במקום ולא זז</dd></div><div><dt>שיתופי פעולה</dt><dd>אייר חיפה מופיעה אחרי שמחפשים טיסה ליעד שלה</dd></div><div><dt>סול</dt><dd>שדה בתוך הטופס, וליווי בצד המסך</dd></div></dl><a class="full" href="index.html?move=1#a-high" target="_blank">לפתוח במסך מלא</a></section>
 </main></div>
 <script>
 {
   const all = s => [...document.querySelectorAll(s)], g = document.querySelector('.g'), sw = all('.sw button'), tabs = all('.dt button'), cols = all('.o'), fr = all('iframe'), links = all('.full');
   const fit = () => { const w = cols[0].clientWidth, k = Math.min(1, w / 412, Math.max(.68, (innerHeight - (innerWidth < 900 ? 90 : 214)) / 822)); document.body.style.cssText = `--k:${k};--pw:${412 * k}px;--phh:${822 * k}px`; };
   fit(); addEventListener('resize', fit);
-  let who = 'high'; const tell = () => fr.forEach(f => f.contentWindow.postMessage({ seg: who }, '*'));
-  sw.forEach(b => { b.onclick = () => { who = b.dataset.w; sw.forEach(x => x.setAttribute('aria-pressed', x === b)); links.forEach((a, i) => { a.href = a.getAttribute('href').split('#')[0] + (i ? who === 'guest' ? '#guest' : '#member' : `#a-${who}`); }); tell(); }; });
-  fr.forEach(f => f.addEventListener('load', () => { if (who !== 'high') setTimeout(tell, 300); }));
+  let who = 'high'; const tag = p => p.startsWith('index') ? `#a-${who}` : who === 'guest' ? '#guest' : '#member', home = fr.map(f => f.getAttribute('src').split('#')[0]), tell = () => fr.forEach((f, i) => { let there = ''; try { there = f.contentWindow.location.pathname; } catch { } if (there && !there.endsWith(home[i].split('?')[0])) f.src = `${home[i]}${home[i].includes('?') ? '&' : '?'}r=${Date.now()}${tag(home[i])}`; else f.contentWindow.postMessage({ seg: who }, '*'); });      /* a phone that moved on to another page goes back to its home page */
+  sw.forEach(b => { b.onclick = () => { who = b.dataset.w; sw.forEach(x => x.setAttribute('aria-pressed', x === b)); links.forEach(a => { const p = a.getAttribute('href').split('#')[0]; a.href = p + tag(p); }); tell(); }; });
+  fr.forEach(f => f.addEventListener('load', () => { if (who !== 'high') setTimeout(() => f.contentWindow.postMessage({ seg: who }, '*'), 300); }));
   tabs.forEach((b, i) => { b.onclick = () => cols[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) tabs.forEach((b, i) => b.setAttribute('aria-pressed', cols[i] === e.target)); }), { root: g, threshold: .6 }); cols.forEach(c => io.observe(c));
 }

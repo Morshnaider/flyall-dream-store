@@ -21,7 +21,8 @@ let want = { has: [], stars: 0, max: 0, by: '' }; const price = h => Math.ceil(n
 const keep = w => HOTELS.filter(h => w.has.every(k => h.has.includes(k)) && h.s >= w.stars && (!w.max || price(h) <= w.max)).sort((a, b) => !w.by ? 0 : w.by === 'r' ? b.r - a.r : a[w.by] - b[w.by]);
 let tt, timers = [];
 const toast = m => { const t = $('.toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
-const go = id => { location.href = `index.html${id === 'home' ? '' : `?go=${id}`}${home}`; };
+const go = id => { if (id === 'home' && q.get('via') === 'world') { location.href = `concept-world.html#${who === 'guest' ? 'guest' : 'member'}`; return; }      /* came from the destinations concept */
+  location.href = `index.html${id === 'home' ? '' : `?go=${id}`}${home}`; };
 const d = x => { const t = new Date(x); return `<bdi>${t.getUTCDate()}/${t.getUTCMonth() + 1}</bdi>`; }, nights = () => Math.round((Date.parse(S.to) - Date.parse(S.from)) / DAY), heads = () => S.adults + S.children;
 const card = h => {
   const each = Math.ceil(night * h.up), all = each * nights() * heads(), use = Math.min(BAL, Math.ceil(all / rate)), left = Math.max(0, all - use * rate);

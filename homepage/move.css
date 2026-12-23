@@ -1,0 +1,26 @@
+/* a touch of movement on the home page (Mor, 23.12.2026: "אולי שווה עמוד בית שבאמת יש בו טיפה תזוזה, לא בטוחה"). An option: the switch beside the phone, or ?move=1.
+   Three things only: the photos breathe, the destinations grow as they reach the middle, and a section rises as it comes in. The search does not move. */
+@media (prefers-reduced-motion:no-preference){
+  /* the photo behind the opening comes a little closer and goes back */
+  .is-move .scene{overflow:hidden}
+  .is-move .scene img{transform-origin:50% 40%;animation:mv-near 11s ease-in-out infinite alternate}
+  @keyframes mv-near{to{transform:scale(1.2) translate(-2%,-2%)}}
+
+  /* a photo grows inside its own frame: the clip closes as much as the scale opens, so the frame stays still */
+  .is-move :is(.deal.photo>img,.d-card>img,.tk>img){animation:mv-in 14s ease-in-out infinite alternate}
+  .is-move .deal.photo.promo>img{--mr:19px}
+  .is-move .tk>img{--mr:0px}
+  @keyframes mv-in{from{scale:1;clip-path:inset(0 round var(--mr,0px))}to{scale:1.12;clip-path:inset(5.36% round calc(var(--mr,0px)*.89))}}
+
+  /* the destinations: the one in the middle is the big one, as in the swipe Mor liked. --d is how far a card is from the middle, set in home.js */
+  @media (max-width:1023px){
+    .is-move .d-row{scroll-snap-type:x mandatory;padding-inline:calc(50vw - 145px);scroll-padding:0}
+    .is-move .d-card{width:290px;height:480px;scroll-snap-align:center;scale:calc(1 - var(--a,0)*.14)}
+    .is-move .d-card>:is(img,video){width:116%;max-width:none;margin-inline:-8%;animation:none;object-position:50% 14%;translate:calc(var(--d,0)*-7%)}
+  }
+  @supports (animation-timeline:view()){
+    /* each section comes up the last bit of the way */
+    .is-move #shelves>section:not(:first-child){animation:mv-up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes mv-up{from{translate:0 56px;opacity:.35}to{translate:none;opacity:1}}
+  }
+}

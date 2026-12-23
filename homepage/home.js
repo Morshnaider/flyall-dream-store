@@ -1187,8 +1187,10 @@ const ORDER2 = {      /* "בואו לראות איך זה שם" always sits righ
   trip: ['deals', 'again', 'trip', 'dream', 'sol', 'why', 'extras', 'solband', 'faq'],
 };
 /* from the feedback page (Mor, 23.12.2026): once Allstars is live it comes right after the search, before the deals. A switch beside the phone, or ?allstars=live */
-let STAR = /[?&]allstars=live/.test(location.search);
+let STAR = /[?&]allstars=live/.test(location.search), MOVE = /[?&]move=1/.test(location.search);      /* a touch of movement: move.css */
 const HAS = { guest: 0, new: 0, basic: 120, mid: 320, high: 1340, plat: 4200 }, BUYER = { high: 1, plat: 1 };
+{ let q = 0; const row = $('.d-row'), sway = () => { q = 0; if (!MOVE) return; const w = innerWidth, L = $$('.d-card', row).map(c => { const r = c.getBoundingClientRect(); return [c, Math.max(-1, Math.min(1, (r.left + r.width / 2 - w / 2) / 300))]; }); L.forEach(([c, d]) => { c.style.setProperty('--d', d.toFixed(3)); c.style.setProperty('--a', Math.abs(d).toFixed(3)); }); }, soon = () => { q = q || requestAnimationFrame(sway); };
+  row.addEventListener('scroll', soon, { passive: true }); addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); }      /* move.css: the destination in the middle is the big one */
 let booked = true;
 let ver = 'a';
 const way_ = () => booked === !!BUYER[who] ? '' : booked ? '-trip' : '-notrip';
@@ -1196,7 +1198,7 @@ const show = () => {
   visit = null; document.body.classList.remove('visit');
   const look = mix ? 'mix' : clean ? 'clean' : thin ? 'thin' : white ? 'white' : soft ? 'soft' : ''; document.body.classList.toggle('is-white', look === 'white' || look === 'thin'); document.body.classList.toggle('is-thin', look === 'thin'); document.body.classList.toggle('is-soft', look === 'soft'); document.body.classList.toggle('is-clean', clean || mix); document.body.classList.toggle('is-mix', mix);
   if ($('#sc').dataset.k !== look) { $('#sc').value = $('#sc').dataset.k = look; $('#sg').value = look === 'clean' || look === 'soft' ? 2 : 1; $('#sg').onchange(); }      /* the quiet look gets the planet as it is */
-  if (parent !== self) parent.postMessage({ clean, soft, who, split, promo: PROMO, deals: DEALS.map(d => d.hot ? 'בעל הבית השתגע' : d.t), view: VIEW, short: SHORT, star: STAR }, '*'); paintView();
+  if (parent !== self) parent.postMessage({ clean, soft, who, split, promo: PROMO, deals: DEALS.map(d => d.hot ? 'בעל הבית השתגע' : d.t), view: VIEW, short: SHORT, star: STAR, move: MOVE }, '*'); paintView(); document.body.classList.toggle('is-move', MOVE);
   const b = ver === 'b', c = ver === 'c', host = $('#shelves'); BALANCE = HAS[who]; if (who === 'guest' || who === 'new') booked = false;
   document.body.classList.toggle('is-guest', who === 'guest'); document.body.classList.toggle('is-trip', booked); here('');
   FlyMenu.paint(who, BALANCE);
@@ -1441,7 +1443,7 @@ drawSearch(); fromHash(); hint();
 { const g = new URLSearchParams(location.search).get('go'); if (g && /^(home|hotels|ask|deals|dream|points|earn)$/.test(g)) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => go(g, true), 350); } }      /* sent here from the menu of another page */
 /* --- the buttons beside the phone switch the segment (Mor, 20.12.2026). No popup on the way in: plain cards, full-screen stories and a popup with Sol were all tried that day and all dropped --- */
 addEventListener('message', e => {
-  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (cards[e.data.promo]) { promo(e.data.promo); show(); $('#deals').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); return; } if (typeof e.data.star === 'boolean') { STAR = e.data.star; show(); scrollTo({ top: 0 }); return; } if (typeof e.data.short === 'boolean') { setShort(e.data.short); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
+  if (e.source !== parent || !e.data) return; if (/^(\d|1[01])$/.test(e.data.view)) { setView(e.data.view); scrollTo({ top: 0 }); return; } if (cards[e.data.promo]) { promo(e.data.promo); show(); $('#deals').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); return; } if (typeof e.data.move === 'boolean') { MOVE = e.data.move; show(); scrollTo({ top: 0 }); return; } if (typeof e.data.star === 'boolean') { STAR = e.data.star; show(); scrollTo({ top: 0 }); return; } if (typeof e.data.short === 'boolean') { setShort(e.data.short); scrollTo({ top: 0 }); return; } if (typeof e.data.split === 'boolean') { const sr = $('#sr'), v = e.data.split ? 'split' : ''; if (sr.value !== v) { sr.value = v; sr.dispatchEvent(new Event('change', { bubbles: true })); } scrollTo({ top: 0 }); return; }
   if (!e.data.seg) return; const w = e.data.seg, sw = $('#sw');
   if (sw.value !== w) { sw.value = w; sw.dispatchEvent(new Event('change', { bubbles: true })); }
   scrollTo({ top: 0 });
