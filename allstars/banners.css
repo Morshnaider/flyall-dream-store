@@ -146,3 +146,14 @@
   .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 116px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 116px,transparent 8.5px,#000 9px);
     mask-image:radial-gradient(circle 9px at 0 116px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 116px,transparent 8.5px,#000 9px)}
 }
+/* 28.12: most phones have room for more: longer tickets, still on one screen */
+@media (max-width:374px){.b2__h{font-size:21px}}
+@media (max-width:1023px) and (min-height:720px){
+  .b2 .bx__mark{font-size:32px}
+  .b2__deck{width:236px;height:284px}
+  .b2 .tk__f{height:194px}
+  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 194px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 194px,transparent 8.5px,#000 9px);
+    mask-image:radial-gradient(circle 9px at 0 194px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 194px,transparent 8.5px,#000 9px)}
+  .b2 .tk__t b{font-size:28px}.b2 .tk__t span{font-size:15px}
+}
+@media (min-width:385px) and (max-width:1023px) and (min-height:720px){.b2__h{font-size:24px}}
