@@ -79,7 +79,7 @@ body.is-guest .xp__deal .xp__dep .u-only,body:not(.is-guest) .xp__deal .xp__dep 
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Allstars by FlyAll — כל החוויות</title>
+<title>All-Stars by FlyAll — כל החוויות</title>
 <style>
 
 /* ---- brand face ---- */
@@ -2078,7 +2078,7 @@ html[data-bnpl="off"] body.is-guest .xp__deal,html[data-bnpl="off"][data-points=
   .lme__calc:hover{transform:translateY(-50%) scale(1.06)}
   .lme__calc svg{width:17px;height:17px}
 }
-/* 20.12: the store's new name, Allstars by FlyAll, over the page's heading */
+/* 20.12: the store's new name, All-Stars by FlyAll, over the page's heading */
 .ast{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:0 0 14px;font:800 22px/1 'Ploni',system-ui,sans-serif;letter-spacing:-.01em}
 .ast b{background:var(--ds-gradient,linear-gradient(90deg,#3F6FE0,#E153D8));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ast span{font:600 13px/1 'Ploni',system-ui,sans-serif;color:var(--ds-gray,#6B7080)}
@@ -2254,7 +2254,7 @@ const CAT = {
     ...d, f1: c.t, f2: [d.event.split(' · ')[1]],
   }))).sort((a, b) => a.m - b.m),
 };
-document.title = 'Allstars by FlyAll — ' + CAT.t;
+document.title = 'All-Stars by FlyAll — ' + CAT.t;
 const ARC   = CAT.ev;
 const CTA_LABEL = 'שמרו לי מקום';
 const ARROW    = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
@@ -2314,7 +2314,7 @@ function buildArc(){
     '<a class="lead__home" href="pov-reels-v2.html">' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
       'חזרה לעמוד הראשי</a>' +
-    '<p class="ast" dir="ltr"><b>Allstars</b><span>by FlyAll</span></p>'+
+    '<p class="ast" dir="ltr"><b>All-Stars</b><span>by FlyAll</span></p>'+
     '<h2><b>'+CAT.t+'</b></h2>'+
     '<p class="lead__sub">'+CAT.n+' חוויות<i></i>'+
       'החל מ־<b>'+FROM+' כסף FlyAll / ₪</b></p>');
@@ -2456,7 +2456,7 @@ function buildList(){
     const pool = ARC.filter(d => !sel.f1 || d.f1 === sel.f1), low = Math.min(...pool.map(d => num(d.pts))).toLocaleString('en-US');
     h.textContent = sel.f1 || 'כל החוויות';
     sub.innerHTML = pool.length + ' חוויות<i></i>החל מ־<b>' + low + ' כסף FlyAll / ₪</b>';
-    document.title = 'Allstars by FlyAll — ' + (sel.f1 || 'כל החוויות');
+    document.title = 'All-Stars by FlyAll — ' + (sel.f1 || 'כל החוויות');
   };
   box._paintTabs = paintTabs;
   wtabs.addEventListener('click', e => {

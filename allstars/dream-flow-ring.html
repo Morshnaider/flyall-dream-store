@@ -59,7 +59,7 @@ document.addEventListener('click', function (e) {
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Allstars by FlyAll — הזמנת החוויה · טבעת</title>
+<title>All-Stars by FlyAll — הזמנת החוויה · טבעת</title>
 <style>
 /* ---- brand face ---- */
 @font-face{font-family:'Ploni';src:url('assets/fonts/ploni-ultralight-aaa.otf') format('opentype');font-weight:200;font-display:swap}
@@ -775,7 +775,7 @@ body.reel-open .who{display:none}
 
 /* ============================================================
    DREAM FLOW — package · hotel · room · flight · checkout
-   The old package pages (Figma "עמוד חבילה - הופעה") in the Allstars by FlyAll
+   The old package pages (Figma "עמוד חבילה - הופעה") in the All-Stars by FlyAll
    language, with the future-points strip riding on top of every step.
    ============================================================ */
 :root{
@@ -2416,7 +2416,7 @@ function go(i) {
 function addToCalendar() {
   const ymd = d => '2027' + d.split('.').reverse().join('');
   const end = (() => { const x = DM(EV.b); x.setDate(x.getDate() + 1); return x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0'); })();
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FlyAll//Allstars by FlyAll//HE', 'BEGIN:VEVENT', 'UID:FA-270514@flyall',
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FlyAll//All-Stars by FlyAll//HE', 'BEGIN:VEVENT', 'UID:FA-270514@flyall',
     'DTSTAMP:20261018T000000Z', 'DTSTART;VALUE=DATE:' + ymd(EV.a), 'DTEND;VALUE=DATE:' + end,
     'SUMMARY:' + EV.name + (EV.city ? ' · ' + EV.city : '') + ' · FlyAll', 'DESCRIPTION:הזמנה מס׳ FA-270514', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = el('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); a.download = 'FlyAll-dream.ics';
