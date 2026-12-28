@@ -1,7 +1,8 @@
-/* 22.12: home.html?banner=1|2|3 puts one of the three new entry banners in the banner's slot. Without it, nothing changes */
+/* 22.12: home.html?banner=1|2|3 puts one of the three new entry banners in the banner's slot.
+   28.12: the chosen one is 2 (the tickets), and it shows without any setting; ?banner=0 brings back the dark film banner */
 (function () {
-  const n = new URLSearchParams(location.search).get('banner'), old = document.querySelector('.dx');
-  if (!/^[123]$/.test(n || '') || !old) return;
+  const n = new URLSearchParams(location.search).get('banner') || '2', old = document.querySelector('.dx');
+  if (!/^[123]$/.test(n) || !old) return;
   const E = {
     celine:  { f: '0_Concert_Crowd_720x1280',        t: 'סלין דיון',     w: 'פריז · מאי 2027',       p: '5,700', c: 'rgba(255,140,60,.75)' },
     clasico: { f: '0_Football_Soccer_720x1280',      t: 'אל קלאסיקו',    w: 'מדריד · מאי 2027',      p: '6,200', c: 'rgba(110,210,90,.5)' },
@@ -44,7 +45,7 @@
 
   if (n === '2') {
     const L = [E.celine, E.clasico, E.tml];
-    box.innerHTML = mark + '<h3 class="b2__h">' + STAR + '<b>עכשיו במרחק נגיעה</b><span class="b2__o">' + OFFER + '</span></h3><div class="b2__deck">' +
+    box.innerHTML = mark + '<p class="b2__k">חנות החוויות של <bdi>FlyAll</bdi></p><h3 class="b2__h">הכוכבים הגדולים של עולם המוזיקה והספורט<b>עכשיו במרחק נגיעה!</b><span class="b2__o">כרטיסים להופעות, משחקים ואירועים מיוחדים.<br>משלמים בכסף <bdi>FlyAll</bdi> או בשקלים</span></h3><div class="b2__deck">' +
       L.map((e, k) => '<div class="tk p' + k + '"><div class="tk__c"><div class="tk__f">' + vid(e) + '<p class="tk__t"><b>' + e.t + '</b><span>' + e.w + '</span></p></div><div class="tk__s">' + ITEMS + price(e.p) + '</div></div></div>').join('') + '</div>' + go;
     const tk = [...box.querySelectorAll('.tk')];
     const lay = () => tk.forEach((t, k) => { const p = (k - i + 3) % 3; t.className = 'tk p' + p; const v = t.querySelector('video'); if (p === 0) play(v); else v.pause(); });
