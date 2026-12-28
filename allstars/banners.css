@@ -213,3 +213,5 @@
   .b2 .bx__go{grid-area:5/1}
   .b2__deck{grid-area:1/2/7/3}
 }
+/* 28.12: the tickets that wait their turn, behind the three on show */
+.b2 .tk.wait{z-index:0;opacity:0;transform:translate(-14px,4px) rotate(-4deg) scale(.88)}

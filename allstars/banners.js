@@ -8,7 +8,9 @@
     clasico: { f: '0_Football_Soccer_720x1280',      t: 'אל קלאסיקו',    w: 'מדריד · מאי 2027',      p: '6,200', c: 'rgba(110,210,90,.5)' },
     tml:     { f: '0_Atmosphere_Vibrant_720x1280',   t: 'Tomorrowland',  w: 'בלגיה · יולי 2027',     p: '6,100', c: 'rgba(210,110,255,.7)' },
     f1:      { f: '0_Racing_Track_1280x720',         t: 'פורמולה 1',     w: 'מונזה · ספטמבר 2027',   p: '6,500', c: 'rgba(110,170,255,.45)' },
-    ucl:     { f: '0_Football_Stadium_720x1280',     t: 'גמר האלופות',   w: 'מדריד · יוני 2027',     p: '6,800', c: 'rgba(90,150,255,.45)' }
+    ucl:     { f: '0_Football_Stadium_720x1280',     t: 'גמר האלופות',   w: 'מדריד · יוני 2027',     p: '6,800', c: 'rgba(90,150,255,.45)' },
+    oasis:   { f: '0_Musician_Playing_Guitar_720x1280', t: 'אואזיס',     w: 'אירופה · מאי–ספט׳ 2027', p: '5,200', c: 'rgba(255,180,90,.5)' },
+    rg:      { f: '0_Tennis_Clay_Court_720x1366',    t: 'רולאן גארוס',   w: 'פריז · מאי–יוני 2027',  p: '5,900', c: 'rgba(230,120,60,.5)' }
   };
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const poster = e => 'assets/posters/' + e.f + '.jpg';
@@ -44,14 +46,15 @@
   }
 
   if (n === '2') {
-    const L = [E.celine, E.clasico, E.tml];
+    /* 28.12: seven experiences in the deck; three show at a time, the rest wait behind */
+    const L = [E.celine, E.clasico, E.oasis, E.f1, E.tml, { ...E.ucl, f: '0_Soccer_Football_720x1280' }, E.rg], N = L.length, pos = p => 'tk p' + p + (p > 2 ? ' wait' : '');
     box.innerHTML = mark + '<h3 class="b2__h"><span class="b2__big">חנות החוויות של <bdi>FlyAll</bdi></span><span class="b2__s">הכוכבים הגדולים של עולם המוזיקה והספורט&nbsp;- עכשיו במרחק נגיעה!</span></h3><div class="b2__deck">' +
-      L.map((e, k) => '<div class="tk p' + k + '"><div class="tk__c"><div class="tk__f">' + vid(e) + '<p class="tk__t"><b>' + e.t + '</b><span>' + e.w + '</span></p></div><div class="tk__s">' + ITEMS + price(e.p) + '</div></div></div>').join('') + '</div><p class="b2__o">כרטיסים להופעות, משחקים ואירועים מיוחדים.<br>משלמים בכסף <bdi>FlyAll</bdi> או בשקלים</p>' + go;
+      L.map((e, k) => '<div class="' + pos(k) + '"><div class="tk__c"><div class="tk__f">' + vid(e) + '<p class="tk__t"><b>' + e.t + '</b><span>' + e.w + '</span></p></div><div class="tk__s">' + ITEMS + price(e.p) + '</div></div></div>').join('') + '</div><p class="b2__o">כרטיסים להופעות, משחקים ואירועים מיוחדים.<br>משלמים בכסף <bdi>FlyAll</bdi> או בשקלים</p>' + go;
     const tk = [...box.querySelectorAll('.tk')];
-    const lay = () => tk.forEach((t, k) => { const p = (k - i + 3) % 3; t.className = 'tk p' + p; const v = t.querySelector('video'); if (p === 0) play(v); else v.pause(); });
-    start = lay; every = 3800;
+    const lay = () => tk.forEach((t, k) => { const p = (k - i + N) % N; t.className = pos(p); const v = t.querySelector('video'); if (p === 0) play(v); else v.pause(); });
+    start = lay; every = 3200;
     /* the front ticket is pulled away, and comes back at the end of the deck */
-    tick = () => { const f = tk[i]; f.classList.add('out'); setTimeout(() => { i = (i + 1) % 3; lay(); }, 380); };
+    tick = () => { const f = tk[i]; f.classList.add('out'); setTimeout(() => { i = (i + 1) % N; lay(); }, 380); };
   }
 
   if (n === '3') {
