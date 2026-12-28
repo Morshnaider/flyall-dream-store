@@ -118,42 +118,53 @@
 }
 @media (prefers-reduced-motion:reduce){.b1__film video,.tk,.wn__s,.b3::before{transition:none}}
 
-/* 28.12: on a phone the whole ticket banner fits on one screen, under the header; the headline has one weight */
+/* 28.12: on a phone the whole ticket banner fits on one screen, under the header; the tickets stay tall, like real ones,
+   with air around them and above the button. The headline has one weight */
 .b2__s{display:block;text-wrap:balance}
 @media (max-width:1023px){
   .b2{padding:20px 16px 16px}
   .b2 .bx__mark{font-size:30px}.b2 .bx__mark small{font-size:14px}
-  .b2__k{margin-top:5px!important;font-size:16px}
-  .b2__h{margin-top:10px!important;font-size:23px;line-height:1.14;font-weight:400}
-  .b2__o{margin-top:8px;font-size:15px;line-height:1.3}
-  .b2__deck{width:222px;height:236px;margin:20px auto 20px}
-  .b2 .tk__f{height:152px}
-  .b2 .tk__c{border-radius:17px;
-    -webkit-mask-image:radial-gradient(circle 9px at 0 152px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 152px,transparent 8.5px,#000 9px);
-    mask-image:radial-gradient(circle 9px at 0 152px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 152px,transparent 8.5px,#000 9px)}
-  .b2 .tk__t{inset:auto 14px 12px}
-  .b2 .tk__t b{font-size:26px}.b2 .tk__t span{margin-top:4px;font-size:14px}
-  .b2 .tk__s{margin:0 10px;gap:10px}
-  .b2 .tk__i{font-size:14px}.b2 .tk__i svg{width:17px;height:17px}.b2 .tk__i span{gap:4px}
-  .b2 .tk__p{font-size:14px}.b2 .tk__p b{font-size:17px}
+  .b2__k{margin-top:6px!important;font-size:16px}
+  .b2__h{margin-top:12px!important;font-size:23px;line-height:1.14;font-weight:400}
+  .b2__o{margin-top:10px;font-size:15px;line-height:1.3}
+  .b2__deck{margin:24px auto 30px}
+  .b2__deck{width:186px;height:246px}
+  .b2 .tk__f{height:168px}
+  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 168px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 168px,transparent 8.5px,#000 9px);
+    mask-image:radial-gradient(circle 9px at 0 168px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 168px,transparent 8.5px,#000 9px)}
+  .b2 .tk{filter:drop-shadow(0 10px 16px rgba(47,24,104,.24))}
+  .b2 .tk.p1{transform:translate(28px,2px) rotate(6deg) scale(.95)}
+  .b2 .tk.p2{transform:translate(-28px,2px) rotate(-8deg) scale(.92)}
+  .b2 .tk.out{transform:translate(-120%,-10px) rotate(-22deg)}
+  .b2 .tk__c{border-radius:17px}
+  .b2 .tk__t{inset:auto 14px 14px}
+  .b2 .tk__t b{font-size:26px}.b2 .tk__t span{margin-top:5px;font-size:14px}
+  .b2 .tk__s{margin:0 8px;gap:11px}
+  .b2 .tk__i{font-size:13px}.b2 .tk__i svg{width:16px;height:16px}.b2 .tk__i span{gap:3px}
+  .b2 .tk__p{font-size:13px;white-space:nowrap}.b2 .tk__p b{font-size:16px}
   .b2 .bx__go{height:48px;font-size:17px}
 }
-/* short phones: a smaller ticket */
-@media (max-width:1023px) and (max-height:640px){
-  .b2{padding-top:14px}
-  .b2__deck{height:196px;margin:14px auto}
-  .b2 .tk__f{height:116px}
-  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 116px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 116px,transparent 8.5px,#000 9px);
-    mask-image:radial-gradient(circle 9px at 0 116px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 116px,transparent 8.5px,#000 9px)}
-}
-/* 28.12: most phones have room for more: longer tickets, still on one screen */
 @media (max-width:374px){.b2__h{font-size:21px}}
+/* short phones */
+@media (max-width:1023px) and (max-height:640px){
+  .b2{padding-top:14px}.b2__deck{margin:16px auto 22px}
+  .b2__deck{width:176px;height:204px}
+  .b2 .tk__f{height:130px}
+  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 130px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 130px,transparent 8.5px,#000 9px);
+    mask-image:radial-gradient(circle 9px at 0 130px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 130px,transparent 8.5px,#000 9px)}
+}
+/* most phones: a bigger ticket */
 @media (max-width:1023px) and (min-height:720px){
+  .b2{padding:22px 16px 18px}
   .b2 .bx__mark{font-size:32px}
-  .b2__deck{width:236px;height:284px}
-  .b2 .tk__f{height:194px}
-  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 194px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 194px,transparent 8.5px,#000 9px);
-    mask-image:radial-gradient(circle 9px at 0 194px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 194px,transparent 8.5px,#000 9px)}
-  .b2 .tk__t b{font-size:28px}.b2 .tk__t span{font-size:15px}
+  .b2__deck{margin:26px auto 34px}
+  .b2__deck{width:212px;height:290px}
+  .b2 .tk__f{height:206px}
+  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 206px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 206px,transparent 8.5px,#000 9px);
+    mask-image:radial-gradient(circle 9px at 0 206px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 206px,transparent 8.5px,#000 9px)}
+  .b2 .tk__t b{font-size:29px}.b2 .tk__t span{font-size:15px}
+  .b2 .tk__i{font-size:14px}.b2 .tk__i svg{width:17px;height:17px}
+  .b2 .tk__p{font-size:14px}.b2 .tk__p b{font-size:18px}
 }
 @media (min-width:385px) and (max-width:1023px) and (min-height:720px){.b2__h{font-size:24px}}
+@media (max-width:1023px){.b2 .tk__i,.b2 .tk__p{transition:opacity .4s}.b2 .tk:not(.p0) .tk__i,.b2 .tk:not(.p0) .tk__p{opacity:0}}
