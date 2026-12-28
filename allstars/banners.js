@@ -45,8 +45,8 @@
 
   if (n === '2') {
     const L = [E.celine, E.clasico, E.tml];
-    box.innerHTML = mark + '<h3 class="b2__h"><span class="b2__big">חנות החוויות של <bdi>FlyAll</bdi></span><span class="b2__s">הכוכבים הגדולים של עולם המוזיקה והספורט&nbsp;- עכשיו במרחק נגיעה!</span><span class="b2__o">כרטיסים להופעות, משחקים ואירועים מיוחדים.<br>משלמים בכסף <bdi>FlyAll</bdi> או בשקלים</span></h3><div class="b2__deck">' +
-      L.map((e, k) => '<div class="tk p' + k + '"><div class="tk__c"><div class="tk__f">' + vid(e) + '<p class="tk__t"><b>' + e.t + '</b><span>' + e.w + '</span></p></div><div class="tk__s">' + ITEMS + price(e.p) + '</div></div></div>').join('') + '</div>' + go;
+    box.innerHTML = mark + '<h3 class="b2__h"><span class="b2__big">חנות החוויות של <bdi>FlyAll</bdi></span><span class="b2__s">הכוכבים הגדולים של עולם המוזיקה והספורט&nbsp;- עכשיו במרחק נגיעה!</span></h3><div class="b2__deck">' +
+      L.map((e, k) => '<div class="tk p' + k + '"><div class="tk__c"><div class="tk__f">' + vid(e) + '<p class="tk__t"><b>' + e.t + '</b><span>' + e.w + '</span></p></div><div class="tk__s">' + ITEMS + price(e.p) + '</div></div></div>').join('') + '</div><p class="b2__o">כרטיסים להופעות, משחקים ואירועים מיוחדים.<br>משלמים בכסף <bdi>FlyAll</bdi> או בשקלים</p>' + go;
     const tk = [...box.querySelectorAll('.tk')];
     const lay = () => tk.forEach((t, k) => { const p = (k - i + 3) % 3; t.className = 'tk p' + p; const v = t.querySelector('video'); if (p === 0) play(v); else v.pause(); });
     start = lay; every = 3800;

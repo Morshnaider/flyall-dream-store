@@ -202,3 +202,14 @@
   .b2__o{margin-top:16px}
   .b2 .bx__go{margin-top:32px}
 }
+/* 28.12: the description moved under the tickets, right above the button; on a wide screen it stays in the text column */
+@media (max-width:1023px){
+  .b2__deck{margin:24px auto 22px}
+  .bx .b2__o{margin:0 0 14px;font-size:15px}
+}
+@media (min-width:1024px){
+  .b2{grid-template-rows:1fr auto auto auto auto 1fr}
+  .bx .b2__o{grid-area:4/1;margin-top:16px}
+  .b2 .bx__go{grid-area:5/1}
+  .b2__deck{grid-area:1/2/7/3}
+}
