@@ -15,7 +15,7 @@
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const poster = e => 'assets/posters/' + e.f + '.jpg';
   const vid = e => '<video muted loop playsinline preload="none" poster="' + poster(e) + '" src="POV%20Videos/' + e.f + '.mp4"></video>';
-  const mark = '<p class="bx__mark"><b>All-Stars</b><small>by FlyAll</small></p>';
+  const mark = '<p class="bx__mark"><img class="as-logo" src="assets/logos/all-stars.svg" alt="All-Stars"><small>by FlyAll</small></p>';
   const go = '<span class="bx__go">לכל החוויות<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>';
   /* two voices, never mixed: STAR is the feeling, OFFER is what we sell */
   const STAR = 'הכוכבים הגדולים בעולם', OFFER = 'חבילות להופעות, אירועי ספורט ופסטיבלים';

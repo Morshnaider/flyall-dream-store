@@ -217,3 +217,5 @@
 .b2 .tk.wait{z-index:0;opacity:0;transform:translate(-14px,4px) rotate(-4deg) scale(.88)}
 /* 28.12: the name is written All-Stars; it never breaks at the hyphen */
 .bx__mark{white-space:nowrap}
+/* 28.12: the All-Stars logo: the All of the FlyAll logo itself, and Stars drawn to match it */
+.bx__mark .as-logo{display:block;height:.78em;width:auto;margin-bottom:-.015em}

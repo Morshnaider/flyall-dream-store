@@ -2076,6 +2076,8 @@ body.cl--open .who{display:none!important}
 /* 20.12: the store's new name, All-Stars by FlyAll, over the page's heading */
 .ast{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:0 0 14px;font:800 22px/1 'Ploni',system-ui,sans-serif;letter-spacing:-.01em}
 .ast b{background:var(--ds-gradient,linear-gradient(90deg,#3F6FE0,#E153D8));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 28.12: the All-Stars logo: the All of the FlyAll logo itself, and Stars drawn to match it */
+.ast .as-logo{display:block;height:20px;width:auto;margin-bottom:-.4px}
 .ast span{font:600 13px/1 'Ploni',system-ui,sans-serif;color:var(--ds-gray,#6B7080)}
 /* 20.12: the swipe-up hand in blue, so the eye goes to it */
 .reel__hint{color:#2F74F0}
@@ -2301,7 +2303,7 @@ function buildArc(){
     '<a class="lead__home" href="pov-reels-v2.html">' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
       'חזרה לעמוד הראשי</a>' +
-    '<p class="ast" dir="ltr"><b>All-Stars</b><span>by FlyAll</span></p>'+
+    '<p class="ast" dir="ltr"><img class="as-logo" src="assets/logos/all-stars.svg" alt="All-Stars"><span>by FlyAll</span></p>'+
     '<h2><b>'+(CAT.h || CAT.t)+'</b></h2>'+
     '<p class="lead__sub">'+CAT.n+' חוויות<i></i>החל מ־<b>'+LOW+' כסף FlyAll / ₪</b></p>');
   /* our light green confetti, out of the ring */
