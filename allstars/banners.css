@@ -171,3 +171,16 @@
 }
 @media (min-width:385px) and (max-width:1023px) and (min-height:720px){.b2__h{font-size:23px}}
 @media (max-width:1023px){.b2 .tk__i,.b2 .tk__p{transition:opacity .4s}.b2 .tk:not(.p0) .tk__i,.b2 .tk:not(.p0) .tk__p{opacity:0}}
+/* 28.12: the headline shouts once: "the biggest stars", and the rest of the line stays calm under it */
+.b2__h .b2__big{font-weight:900;font-size:40px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.b2__h .b2__s{margin-top:5px;font-size:16.5px;line-height:1.2;font-weight:500;letter-spacing:0}
+@media (max-width:374px){.b2__h .b2__big{font-size:37px}.b2__h .b2__s{font-size:15px}}
+@media (max-width:1023px) and (min-height:720px){
+  .b2{padding-bottom:12px}.b2__k{margin-top:4px!important}.b2__h{margin-top:9px!important}.b2__o{margin-top:7px}
+  .b2__deck{margin-top:19px}
+  .b2__h .b2__big{font-size:43px}
+}
+@media (min-width:1024px){
+  .b2__h .b2__big{font-size:60px}
+  .b2__h .b2__s{margin-top:10px;font-size:27px;font-weight:400}
+}
