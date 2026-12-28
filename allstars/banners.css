@@ -128,10 +128,10 @@
   .b2__h{margin-top:12px!important;font-size:23px;line-height:1.14;font-weight:400}
   .b2__o{margin-top:10px;font-size:15px;line-height:1.3}
   .b2__deck{margin:24px auto 30px}
-  .b2__deck{width:186px;height:246px}
-  .b2 .tk__f{height:168px}
-  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 168px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 168px,transparent 8.5px,#000 9px);
-    mask-image:radial-gradient(circle 9px at 0 168px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 168px,transparent 8.5px,#000 9px)}
+  .b2__deck{width:200px;height:262px}
+  .b2 .tk__f{height:182px}
+  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 182px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 182px,transparent 8.5px,#000 9px);
+    mask-image:radial-gradient(circle 9px at 0 182px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 182px,transparent 8.5px,#000 9px)}
   .b2 .tk{filter:drop-shadow(0 10px 16px rgba(47,24,104,.24))}
   .b2 .tk.p1{transform:translate(28px,2px) rotate(6deg) scale(.95)}
   .b2 .tk.p2{transform:translate(-28px,2px) rotate(-8deg) scale(.92)}
@@ -155,16 +155,19 @@
 }
 /* most phones: a bigger ticket */
 @media (max-width:1023px) and (min-height:720px){
-  .b2{padding:22px 16px 18px}
+  .b2{padding:20px 16px 14px}
+  .b2 .bx__go{height:46px}
+  .b2__o{font-size:14.5px;margin-top:8px}
+  .b2__h{margin-top:10px!important}
   .b2 .bx__mark{font-size:32px}
-  .b2__deck{margin:26px auto 34px}
-  .b2__deck{width:212px;height:290px}
-  .b2 .tk__f{height:206px}
-  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 206px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 206px,transparent 8.5px,#000 9px);
-    mask-image:radial-gradient(circle 9px at 0 206px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 206px,transparent 8.5px,#000 9px)}
-  .b2 .tk__t b{font-size:29px}.b2 .tk__t span{font-size:15px}
+  .b2__deck{margin:22px auto 32px}
+  .b2__deck{width:240px;height:318px}
+  .b2 .tk__f{height:232px}
+  .b2 .tk__c{-webkit-mask-image:radial-gradient(circle 9px at 0 232px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 232px,transparent 8.5px,#000 9px);
+    mask-image:radial-gradient(circle 9px at 0 232px,transparent 8.5px,#000 9px),radial-gradient(circle 9px at 100% 232px,transparent 8.5px,#000 9px)}
+  .b2 .tk__t b{font-size:32px}.b2 .tk__t span{font-size:15px}
   .b2 .tk__i{font-size:14px}.b2 .tk__i svg{width:17px;height:17px}
   .b2 .tk__p{font-size:14px}.b2 .tk__p b{font-size:18px}
 }
-@media (min-width:385px) and (max-width:1023px) and (min-height:720px){.b2__h{font-size:24px}}
+@media (min-width:385px) and (max-width:1023px) and (min-height:720px){.b2__h{font-size:23px}}
 @media (max-width:1023px){.b2 .tk__i,.b2 .tk__p{transition:opacity .4s}.b2 .tk:not(.p0) .tk__i,.b2 .tk:not(.p0) .tk__p{opacity:0}}
