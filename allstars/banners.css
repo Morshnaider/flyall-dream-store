@@ -219,3 +219,19 @@
 .bx__mark{white-space:nowrap}
 /* 28.12: the All-Stars logo: the All of the FlyAll logo itself, and Stars drawn to match it */
 .bx__mark .as-logo{display:block;height:.78em;width:auto;margin-bottom:-.015em}
+/* 29.12: the logo is a quiet signature over the headline, smaller than it */
+.b2 .bx__mark{align-items:baseline;gap:6px}
+.b2 .bx__mark .as-logo{height:18px;margin-bottom:-.3px}
+.b2 .bx__mark small{font-size:12px;line-height:1}
+@media (max-width:1023px){.b2 .bx__mark{font-size:18px}}
+@media (min-width:1024px){
+  .b2 .bx__mark{font-size:30px;gap:9px}
+  .b2 .bx__mark .as-logo{height:30px}
+  .b2 .bx__mark small{font-size:17px}
+  .b2__h{margin-top:20px!important}
+}
+/* a long event name stays on one line */
+.b2 .tk .tk__t b.long{font-size:var(--lt,25px);white-space:nowrap}
+@media (max-width:1023px) and (max-height:719px){.b2{--lt:20px}}
+@media (min-width:1024px){.b2{--lt:28px}}
+@media (max-width:1023px) and (max-height:640px){.b2 .tk__t b{font-size:23px}}
