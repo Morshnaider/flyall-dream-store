@@ -1255,6 +1255,21 @@ body.is-guest .sum__dep{display:none}
 .pxs summary{list-style:none;cursor:pointer;padding:14px 16px;font:700 15px/1.2 var(--ds-font)}
 .pxs summary::-webkit-details-marker{display:none}
 .pxs .fields{margin:0;padding:0 16px 16px}
+/* 29.12: passenger details: labels, gender, birth date, and what's missing */
+.pxbox__p{margin:4px 0 0;font:400 14px/1.35 var(--ds-font);color:#5B6170}
+.fields .two>.fld{min-width:0}
+.fld label,.fld__l{display:block;font:400 13px/1 var(--ds-font);color:#5B6170;margin-bottom:6px}
+.fld__e{margin:5px 0 0;font:400 13px/1.25 var(--ds-font);color:#C62A2F}
+.fld__e:empty{display:none}
+.fld.bad input,.fld.bad .sex{border-color:#E5484D}
+.fld__h{margin:-4px 0 0;font:400 13px/1.25 var(--ds-font);color:#5B6170}
+.sex{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:48px;padding:4px;border-radius:8px;border:1px solid var(--ds-light-blue-2);background:#fff}
+.sex button{border:0;border-radius:5px;background:none;cursor:pointer;font:400 15px/1 var(--ds-font);color:var(--ds-black);transition:background .2s}
+.sex button[aria-checked="true"]{background:var(--ds-light-blue-1);color:var(--ds-blue);font-weight:700}
+.sex button:focus-visible{outline:2px solid var(--ds-blue);outline-offset:1px}
+.pxs summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pxs__s{font:400 13px/1 var(--ds-font);color:#8A5300}
+.pxs__s.ok{color:#1E7B45}
 /* step 7 — confirmed */
 .booked{position:relative;text-align:center;padding:96px 22px 26px;overflow:hidden}
 /* the arc the plane draws over the card */
@@ -1857,17 +1872,34 @@ const nextLbl = () => { if (S.step >= 3) return NEXT[S.step]; let j = S.step + 1
    (its own three steps: פרטי הזמנה · תשלום · אישור) */
 const NEXT = ['המשך למלון', 'המשך לחדר', 'המשך לטיסה', 'מעבר להזמנה', 'אישור ותשלום', 'חזרה לעמוד הראשי'];
 const LAST = 5;   /* 0–4 the five steps, 5 the confirmation */
-const REQ = ['fn', 'ln', 'mail', 'tel'];
+/* 29.12: what the server needs. Every passenger: name in English, gender, date of birth. The Hebrew name (with mail and phone)
+   only from whoever makes the booking. Passenger 1 keeps the bare keys (efn), the others carry their number (efn2) */
+const REQ_ORDER = ['fn', 'ln', 'mail', 'tel'], REQ_PAX = ['efn', 'eln', 'dob', 'sex'];
+const pk = (k, n) => k + (n > 1 ? n : '');
+const reqAll = () => REQ_ORDER.concat(...Array.from({ length: S.pax }, (_, i) => REQ_PAX.map(k => pk(k, i + 1))));
+/* the birth date as typed (DD/MM/YYYY): a real day, not in the future */
+const dobOk = v => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); if (!m) return false;
+  const d = new Date(+m[3], m[2] - 1, +m[1]); return d.getDate() === +m[1] && d.getMonth() === m[2] - 1 && +m[3] >= 1900 && d <= new Date(); };
+/* what is wrong with a field, in words; empty when it is fine */
+const errOf = k => { const b = k.replace(/\d+$/, ''), v = (S.f[k] || '').trim();
+  if (!v) return { fn: 'נא למלא שם פרטי', ln: 'נא למלא שם משפחה', mail: 'נא למלא אימייל', tel: 'נא למלא טלפון נייד', efn: 'נא למלא שם פרטי באנגלית', eln: 'נא למלא שם משפחה באנגלית', dob: 'נא למלא תאריך לידה', sex: 'נא לבחור מגדר' }[b];
+  if ((b === 'efn' || b === 'eln') && !/^[A-Za-z][A-Za-z '\-]*$/.test(v)) return 'באותיות באנגלית בלבד';
+  if (b === 'dob' && !dobOk(v)) return 'תאריך לא תקין. לדוגמה: 25/04/1990';
+  return ''; };
+const paxOk = n => REQ_PAX.every(k => !errOf(pk(k, n)));
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const isGuest = () => document.body.classList.contains('is-guest');
-const ANAT = { fn: 'ענת', ln: 'ישראלי', mail: 'anatisraeli@gmail.com', tel: '052-0000000', efn: 'Anat', eln: 'Israeli' };
+const ANAT = { fn: 'ענת', ln: 'ישראלי', mail: 'anatisraeli@gmail.com', tel: '052-0000000', efn: 'Anat', eln: 'Israeli', sex: 'f', dob: '12/05/1990' };
 /* a guest's details aren't known — one tap on a field fills a demo guest, so the demo can go on */
-const GUEST = { fn: 'דניאל', ln: 'לוי', mail: 'daniel.levi@gmail.com', tel: '054-1234567', efn: 'Daniel', eln: 'Levi' };
-const EMPTY = { fn: '', ln: '', mail: '', tel: '', efn: '', eln: '' };
-const detailsOk = () => REQ.every(k => (S.f[k] || '').trim());
+const GUEST = { fn: 'דניאל', ln: 'לוי', mail: 'daniel.levi@gmail.com', tel: '054-1234567', efn: 'Daniel', eln: 'Levi', sex: 'm', dob: '03/09/1988' };
+/* the same for whoever travels along: one tap on an empty passenger fills a demo one */
+const DEMO = [['Noa', 'Cohen', 'f', '21/02/1992'], ['Yoav', 'Cohen', 'm', '14/11/1989'], ['Maya', 'Levi', 'f', '30/06/1994'], ['Omer', 'Levi', 'm', '08/01/1991'], ['Tamar', 'Katz', 'f', '17/10/1987'], ['Itay', 'Katz', 'm', '05/03/1985']];
+const EMPTY = { fn: '', ln: '', mail: '', tel: '', efn: '', eln: '', sex: '', dob: '' };
+const detailsOk = () => reqAll().every(k => !errOf(k));
 
 /* nothing is pre-picked: each step's button wakes only once its choice is made */
 const S = { step: 0, pax: 1, pack: null, hotel: null, room: null, flight: FLIGHTS.length > 1 ? null : 'f1', inst: 1, usePts: true, pay: 'dep', terms: false,
-  forWho: 'me', news: true, detailsDone: false, f: { fn: 'ענת', ln: 'ישראלי', mail: 'anatisraeli@gmail.com', tel: '052-0000000', efn: 'Anat', eln: 'Israeli' } };
+  forWho: 'me', news: true, detailsDone: false, tried: false, left: {}, f: { fn: 'ענת', ln: 'ישראלי', mail: 'anatisraeli@gmail.com', tel: '052-0000000', efn: 'Anat', eln: 'Israeli', sex: 'f', dob: '12/05/1990' } };
 const find = (arr, id) => arr.find(x => x.id === id);
 const up = (arr, id) => (find(arr, id) || { up: 0 }).up;
 const total = () => FD ? S.pax * ((roomSel() || {}).pp || (find(HOTELS, S.hotel) ? fdMin(find(HOTELS, S.hotel)) : fdBase()))
@@ -2141,24 +2173,35 @@ function arena(z) {   /* 18.10: the seating map for every dream (one map for now
 function whoHTML() {
   if (S.detailsDone) {
     return '<div class="card whodone"><span class="whodone__ic">' + IC.check + '</span><div class="whodone__tx"><b>' + (S.forWho === 'me' ? 'ההזמנה עבורי' : 'ההזמנה עבור אדם אחר') + '</b>'
-      + '<span>' + S.f.fn + ' ' + S.f.ln + '</span></div>'   /* just the name — the rest is under "עריכה" */
+      + '<span>' + (S.forWho === 'me' ? S.f.fn + ' ' + S.f.ln : '<bdi>' + esc(S.f.efn + ' ' + S.f.eln) + '</bdi>') + (S.pax > 1 ? ' ועוד ' + (S.pax === 2 ? 'נוסע אחד' : (S.pax - 1) + ' נוסעים') : '') + '</span></div>'   /* just the name — the rest is under "עריכה" */
       + '<button class="whodone__ed" type="button" data-edit>' + IC.pen + 'עריכה</button></div>';
   }
-    const v = k => (S.f[k] || '').replace(/"/g, '&quot;');
-    const inp = (k, ph, dir) => '<input data-f="' + k + '" value="' + v(k) + '" placeholder="' + ph + '" autocomplete="off"' + (dir ? ' style="direction:' + dir + ';text-align:right"' : '') + '>';
+    /* a field: its label, the input, and room for what's wrong with it (shown once it was left, or once "המשך" was pressed) */
+    const bad = k => (S.tried || S.left[k]) && errOf(k);
+    const fld = (k, lbl, at, body) => '<div class="fld' + (bad(k) ? ' bad' : '') + '" data-fld="' + k + '">' + (body || '<label for="f-' + k + '">' + lbl + '</label>'
+      + '<input id="f-' + k + '" data-f="' + k + '" value="' + esc(S.f[k] || '') + '" autocomplete="off" aria-describedby="e-' + k + '" ' + (at || '') + '>') + '<p class="fld__e" id="e-' + k + '">' + (bad(k) || '') + '</p></div>';
+    const HE = 'style="direction:rtl;text-align:right"';
+    const sex = k => fld(k, '', '', '<span class="fld__l" id="l-' + k + '">מגדר</span><div class="sex" role="radiogroup" aria-labelledby="l-' + k + '" aria-describedby="e-' + k + '">'
+      + [['f', 'נקבה'], ['m', 'זכר']].map(([x, t]) => '<button type="button" role="radio" data-sex="' + k + '" data-v="' + x + '" aria-checked="' + (S.f[k] === x) + '">' + t + '</button>').join('') + '</div>');
+    const order = () => '<div class="two">' + fld('fn', 'שם פרטי בעברית', HE) + fld('ln', 'שם משפחה בעברית', HE) + '</div>'
+      + fld('mail', 'אימייל', 'type="email"') + fld('tel', 'טלפון נייד', 'type="tel"');
+    const pax = n => '<div class="two">' + fld(pk('efn', n), 'שם פרטי באנגלית') + fld(pk('eln', n), 'שם משפחה באנגלית') + '</div>'
+      + '<p class="fld__h">כמו שמופיע בדרכון</p>'
+      + '<div class="two">' + fld(pk('dob', n), 'תאריך לידה', 'inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY"') + sex(pk('sex', n)) + '</div>';
+    const firstOpen = Array.from({ length: S.pax - 1 }, (_, i) => i + 2).find(n => !paxOk(n));
     const others = Array.from({ length: S.pax - 1 }, (_, i) => {
       const n = i + 2;
-      return '<details class="pxs"' + (n === 2 ? ' open' : '') + '><summary>נוסע ' + n + ' · מבוגר</summary><div class="fields">'
-        + '<div class="two">' + inp('fn' + n, 'שם פרטי', 'rtl') + inp('ln' + n, 'שם משפחה', 'rtl') + '</div>'
-        + '<div class="two">' + inp('efn' + n, 'שם פרטי באנגלית') + inp('eln' + n, 'שם משפחה באנגלית') + '</div></div></details>';
+      return '<details class="pxs" data-px="' + n + '"' + (n === firstOpen || (S.tried && !paxOk(n)) ? ' open' : '') + '><summary><span>נוסע ' + n + ' · מבוגר</span><em class="pxs__s' + (paxOk(n) ? ' ok' : '') + '">' + (paxOk(n) ? 'מולא' : 'חסרים פרטים') + '</em></summary><div class="fields">'
+        + pax(n) + '</div></details>';
     }).join('');
     return '<div class="card"><h2>עבור מי ההזמנה?</h2><div class="forwho" role="radiogroup" aria-label="עבור מי ההזמנה">'
       + ['me', 'other'].map(k => '<span class="forwho__o" role="radio" tabindex="0" data-pick="' + k + '" aria-checked="' + (S.forWho === k) + '"><span class="radio"></span>' + (k === 'me' ? 'ההזמנה עבורי' : 'ההזמנה עבור אדם אחר') + '</span>').join('')
       + '</div>'
-      + '<div class="pxbox"><h3>פרטי הנוסעים</h3><h4>נוסע 1 · ' + (S.forWho === 'me' ? 'המזמין' : 'מבוגר') + '</h4><div class="fields">'
-      + '<div class="two">' + inp('fn', 'שם פרטי', 'rtl') + inp('ln', 'שם משפחה', 'rtl') + '</div>'
-      + inp('mail', 'אימייל') + inp('tel', 'טלפון נייד')
-      + '<div class="two">' + inp('efn', 'שם פרטי באנגלית') + inp('eln', 'שם משפחה באנגלית') + '</div></div>'
+      /* booking for myself: I am passenger 1, one box. For someone else: my details apart, and the passenger's own */
+      + (S.forWho === 'me'
+        ? '<div class="pxbox"><h3>פרטי הנוסעים</h3><h4>נוסע 1 · המזמין</h4><div class="fields">' + order() + pax(1) + '</div>'
+        : '<div class="pxbox"><h3>פרטי המזמין</h3><p class="pxbox__p">לכאן נשלח את האישור ואת הכרטיסים.</p><div class="fields">' + order() + '</div></div>'
+          + '<div class="pxbox"><h3>פרטי הנוסעים</h3><h4>נוסע 1 · מבוגר</h4><div class="fields">' + pax(1) + '</div>')
       + '<p class="secure">' + IC.info + 'המידע ישמש למטרות המפורטות <a href="#">כאן</a></p></div>'
       + others
       + '<label class="terms"><input type="checkbox" data-news' + (S.news ? ' checked' : '') + '><span>שלחו לי מבצעים, הטבות והצעות משתלמות לחופשות. ניתן להסיר הרשמה בכל עת.</span></label>'
@@ -2371,7 +2414,7 @@ function render(scroll) {
   app.appendChild(steps);
   const cta = S.step === LAST ? '<a class="ds-btn ds-btn--secondary-grad act__back" href="pov-reels-v2.html">' + NEXT[S.step] + '</a>'
     : S.step === 4 && !S.detailsDone
-      ? '<a class="ds-btn ds-btn--primary" href="#" data-details' + (detailsOk() ? '' : ' aria-disabled="true"') + '>המשך לתשלום</a>'
+      ? '<a class="ds-btn ds-btn--primary" href="#" data-details>המשך לתשלום</a>'   /* 29.12: always live: a press with something missing marks it */
       : '<a class="ds-btn ds-btn--primary" href="#" data-next' + (canGo() ? '' : ' aria-disabled="true"') + '>' + nextLbl() + '</a>';
   const grid = el('div', 'grid');
   const side = grid.appendChild(el('aside', 'side', sideHTML()));
@@ -2428,15 +2471,16 @@ app.addEventListener('click', e => {
   if (t.closest('[data-instfold]')) { e.preventDefault(); S.instOpen = !S.instOpen; return render(); }
   if (t.closest('[data-inst]')) { S.inst = +t.closest('[data-inst]').dataset.inst; S.instOpen = false; return render(); }
   if (t.closest('.pin')) { e.preventDefault(); return; }   /* clicks inside the installments card stay there */   /* before the option it sits in */
+  const sx = t.closest('[data-sex]');
+  if (sx) { S.f[sx.dataset.sex] = sx.dataset.v; sx.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b === sx)); return checkField(sx.dataset.sex); }
   const pick = t.closest('[data-pick]');
   if (pick) {
     const id = pick.dataset.pick;
     if (S.step === 0) S.pack = id; else if (S.step === 1) S.hotel = id; else if (S.step === 2) S.room = id; else if (S.step === 3) S.flight = id;
     else if (S.step === 4 && (id === 'dep' || id === 'full')) S.pay = id;
     else if (S.step === 4) {
-      if (id !== S.forWho) Object.assign(S.f, id === 'other'
-        ? { fn: '', ln: '', efn: '', eln: '' }
-        : isGuest() ? { fn: '', ln: '', efn: '', eln: '' } : { fn: 'ענת', ln: 'ישראלי', efn: 'Anat', eln: 'Israeli' });
+      /* the one booking stays the same; only passenger 1 changes */
+      if (id !== S.forWho) { const me = id === 'me' && !isGuest(); REQ_PAX.forEach(k => { S.f[k] = me ? ANAT[k] : ''; }); S.tried = false; S.left = {}; }
       S.forWho = id;
     }
     return render();
@@ -2450,7 +2494,13 @@ app.addEventListener('click', e => {
   /* the details fold, and the payment opens under them — same step, no new page */
   if (t.closest('[data-details]')) {
     e.preventDefault();
-    if (!detailsOk()) return;
+    if (!detailsOk()) {   /* say what's missing, and go to the first one */
+      S.tried = true; render();
+      const m = app.querySelector('.fld.bad'); if (m) { const d = m.closest('details'); if (d) d.open = true;
+        m.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        const i = m.querySelector('input,button'); i && i.focus({ preventScroll: true }); }
+      return;
+    }
     S.detailsDone = true; render();
     history.pushState({ pay: 1 }, '', location.hash);   /* the browser's back returns to the summary */
     const pw = app.querySelector('.paywrap');
@@ -2469,18 +2519,41 @@ app.addEventListener('change', e => {
   if (e.target.matches('[data-terms]')) { S.terms = e.target.checked; render(); }
   if (e.target.matches('[data-news]')) S.news = e.target.checked;
 });
-/* typed details survive re-renders; the button wakes as soon as the required ones are in */
+/* typed details survive re-renders;  */
 app.addEventListener('input', e => {
   if (!e.target.matches('[data-f]')) return;
-  S.f[e.target.dataset.f] = e.target.value;
-  const b = app.querySelector('[data-details]');
-  if (b) detailsOk() ? b.removeAttribute('aria-disabled') : b.setAttribute('aria-disabled', 'true');
+  const k = e.target.dataset.f;
+  if (/^dob/.test(k) && !/^delete/.test(e.inputType || '')) {   /* the slashes come by themselves */
+    const d = e.target.value.replace(/\D/g, '').slice(0, 8);
+    e.target.value = d.slice(0, 2) + (d.length > 1 ? '/' : '') + d.slice(2, 4) + (d.length > 3 ? '/' : '') + d.slice(4);
+  }
+  S.f[k] = e.target.value;
+  checkField(k);
 });
+/* a field's message and its passenger's state, without redrawing the form under the keyboard */
+function checkField(k) {
+  const w = app.querySelector('[data-fld="' + k + '"]'), er = (S.tried || S.left[k]) ? errOf(k) : '';
+  if (w) { w.classList.toggle('bad', !!er); w.querySelector('.fld__e').textContent = er; }
+  const n = +(k.match(/\d+$/) || [1])[0], st = app.querySelector('[data-px="' + n + '"] .pxs__s');
+  if (st) { st.classList.toggle('ok', paxOk(n)); st.textContent = paxOk(n) ? 'מולא' : 'חסרים פרטים'; }
+}
+app.addEventListener('focusout', e => {
+  if (!e.target.matches('[data-f]') || !e.target.value.trim()) return;   /* an empty field is only marked when "המשך" is pressed */
+  S.left[e.target.dataset.f] = true; checkField(e.target.dataset.f);
+});
+/* demo: one tap on an empty part of the form fills it */
 app.addEventListener('pointerdown', e => {
-  const f = e.target.closest('[data-f]');
-  if (!f || !isGuest() || S.f.fn || S.f.mail) return;
+  const t = e.target.closest('[data-f],[data-sex]'); if (!t) return;
+  const k = t.dataset.f || t.dataset.sex, n = +(k.match(/\d+$/) || [1])[0], order = REQ_ORDER.includes(k);
+  const mine = order || (n === 1 && S.forWho === 'me'), none = ks => ks.every(x => !(S.f[x] || '').trim());
+  if (mine) {
+    if (!isGuest() || !none(REQ_ORDER)) return;
+    REQ_ORDER.concat(S.forWho === 'me' ? REQ_PAX : []).forEach(x => { S.f[x] = GUEST[x]; });
+  } else {
+    if (!none(REQ_PAX.map(x => pk(x, n)))) return;
+    const [efn, eln, sex, dob] = DEMO[n - 1], d = { efn, eln, sex, dob }; REQ_PAX.forEach(x => { S.f[pk(x, n)] = d[x]; });
+  }
   e.preventDefault();
-  Object.assign(S.f, S.forWho === 'other' ? Object.assign({}, GUEST, { fn: 'נועה', ln: 'כהן', efn: 'Noa', eln: 'Cohen' }) : GUEST);
   render();
 });
 app.addEventListener('keydown', e => {
@@ -2515,7 +2588,7 @@ render();
     /* a guest: no details known, no points, full payment only — a member: Anat, as before */
     if (was !== (m === 'guest')) {
       Object.assign(S.f, m === 'guest' ? EMPTY : ANAT);
-      S.forWho = 'me'; S.detailsDone = false; S.terms = false;
+      S.forWho = 'me'; S.detailsDone = false; S.terms = false; S.tried = false; S.left = {};
       S.pay = m === 'guest' ? 'full' : 'dep';
       render();
     }
